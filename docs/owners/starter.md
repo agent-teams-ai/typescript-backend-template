@@ -201,6 +201,16 @@ also rejects a changed UTF-16 semantic implementation. Read the kit's actual man
 [owner instructions](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author)
 for its platform, source limits and retained evidence.
 
+For product Host integration, start with EF's [authoring and qualification route](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#authoring-and-qualification-route)
+and [selected Review Host profile](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#integrate-the-selected-review-host-profile).
+They map private packages, catalog, planning, artifact capture and native profiles
+to their owners; ordinary semantic authors keep the contract-only route above.
+Core's [exact point and operation contracts](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/core/README.md#exact-point-and-operation-contracts)
+use `matchPointContributions` to bind each exact point ID/revision to its operation
+(`add`, `observe`, `decorate` or `replace`) and payload contract ID/revision.
+Keep these bindings distinct from the executable ABI, GM descriptor and LMU facade;
+use the matching qualified private artifact profile without claiming a stable SPI.
+
 ## Document contract semantics
 
 An absent document has revision zero. A valid write trims the title, requires one
@@ -241,6 +251,24 @@ retains the rationale for portable behavior and optional composition; the
 records the explicit GM contract and qualified live/plugin additions.
 
 ## Select infrastructure at its real boundary
+
+Follow the mandatory [Technology Stack Catalog](https://github.com/agent-teams-ai/.github/blob/main/docs/technology-stack.md)
+before selecting infrastructure: verify the newest eligible release, qualify the
+exact tuple and pin versions in the existing manifest/catalog and native lock.
+Before product capability work, read the [ecosystem ownership map](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md#ecosystem-ownership-map)
+and [shared administration boundary](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md#management-and-shared-administration).
+Reuse accepted Orchestrator, Runtime, Platform, Identity and Payments SDK
+contracts through narrow owned ports.
+
+For an applicable backend, follow [selected responsibilities](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#selected-responsibilities)
+and [transport boundaries](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#application-and-transport-boundaries):
+Fastify and Connect share the public HTTP host; NATS JetStream uses the official
+SDK behind an owned adapter with durable pull consumers and one delivery owner.
+Preserve its acknowledgment, redelivery and idempotency contracts. UI choices
+follow the owning product's accepted decisions and lockfile; React, Zustand and
+Electron selection remains product-owned. Use the headless/browser guidance
+below when that target applies. These are conditional adoption routes; the
+portable example has no HTTP, messaging or IAM implementation.
 
 **PostgreSQL:** implement the semantic store with adapter-local MikroORM under the
 [ORM-first policy](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions).

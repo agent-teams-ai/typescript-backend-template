@@ -3,11 +3,13 @@
 Status: template setting enabled; PR #5 and PR #6 delivered the published
 Foundation/FMS scaffold correction and native portable copy route. Complete
 post-main Node 24/26 checks and engineering inspection passed at
-`91a75ad997008478355958a745a7ff3f30049`. The current increment applies a genuinely
-qualified managed Docs cohort and reuses native ownership for both disposable
-and persistent portable copies. Its final source requires its own hosted checks.
-Central census, first hosted managed admission and remote enforcement remain
-separate owner gates.
+`91a75ad997008478355255958a745a7ff3f30049`. This increment includes a source-bound
+native Plan/Apply/Check for the qualified successor Docs cohort and reuses native
+ownership for disposable and persistent portable copies. Hosted execution and
+remote enforcement have their separate owner requirements. See the
+[current readiness checkpoint](#current-readiness-correction--12-december-2026)
+and [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+for the associated source and hosted results.
 Owner requests: 11 December 2026; readiness and maintenance review on 12 December 2026.
 
 ## Complete architecture and executable profiles — 12 December 2026
@@ -107,8 +109,9 @@ identical and two add only the cleanup-report re-export. The optional PostgreSQL
 Host is a separate entry and is documented through its maintained owner; the
 existing preparation adapter requires no API change. Node declarations move to
 the latest published 24.x patch, 24.19.5, preserving the supported Node 24 API
-baseline. Local consumer qualification passed native strict frozen installation,
-`check:fast`, all 33 tests on Node 26.12.1, all 12 live cases on Node 24.22.3 and
+baseline. The original adoption at `d51137cd3853e872ee13fec17fdbd1039aba7265`
+passed native strict frozen installation, `check:fast`, all 33 tests on Node
+26.12.1, all 12 live cases on Node 24.22.3 and
 all five independently packed consumers. Static GM stays free of LMU; the live
 consumer verifies public 0.4.0 and its SRI without installing PostgreSQL peers.
 
@@ -167,16 +170,45 @@ PR run used 190 runner seconds across both jobs; this correction does not justif
 a new change-selector framework. Existing conditional workflow/event ownership
 and final required-check semantics remain unchanged.
 
-Delivery also requires the existing genuine Central census, first hosted Docs
-admission and additive remote protection readback. Central #604 supplied the
-native three-file inventory handoff repair; it did not produce a census. The earlier scheduled observer could not prove complete private-repository
-visibility; the later successful attempt and current handoff are recorded in
-BOOTSTRAP.md. A separate full-fleet audit selects a later Agent Runtime nightly
-Docs run with the same job prefix as its canonical push. Its minimal correction
-belongs to Runtime's nightly caller and existing contract tests; Runtime's
-explicit owner pause currently prevents applying it. Neither observation is
-reclassified as a template source failure or bypassed by changing an authority
-record. Resolve those actual owner gates before declaring complete onboarding.
+The reviewed copy correction at `c97b643873d205ceca1a07fac86ccf571465299c`
+passed [hosted CI 49040376682](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49040376682):
+35/35 tests, five packed consumers and 14 rejecting controls in each Node lane;
+the Node 26 lane also passed the independent EF author's 28 cases and its UTF-16
+rejecting control. These results bind c97; the combined native/docs source must
+receive its own hosted execution.
+
+The earlier census and canonical-run-selection blockers are resolved through
+Central's existing owners. [Central #607](https://github.com/agent-teams-ai/.github/pull/607)
+merged at `892b51f09f8370c14ac7cc08a73d3c4959d1432b` after the actual immutable
+[Source26 r14 qualification](https://github.com/agent-teams-ai/.github/actions/runs/49036675053)
+passed all 6,777 native cases; its resulting-main CI and Node 24 lane also passed.
+[Central #606](https://github.com/agent-teams-ai/.github/pull/606) then merged at
+`c5074ca752be93a598730841a9f51c5e4750796e` after genuine complete-census comparison
+and all required checks. It completed the four-registration handoff, retained
+the four existing full-FMS requirements and left 15 census discoveries pending.
+The historical ledger and previous evidence remain unchanged. The canonical
+push selector was corrected in Central; no Runtime nightly-caller edit or
+Runtime-owner pause remains a prerequisite for this template.
+
+The successor `docs-2026-12-12-typescript-starter-v3-r2` was published by
+[Central #608](https://github.com/agent-teams-ai/.github/pull/608) at
+`df703f43b99deb966865b691644fbcc4b62bc78b` and qualified by
+[Central #609](https://github.com/agent-teams-ai/.github/pull/609) at
+`d4be946d849a813660841eaed55546166bd437e4`. From reviewed template source
+`c97b643873d205ceca1a07fac86ccf571465299c`, the refreshed native
+[Plan](plans/managed-docs-2026-12-12-r2/native-plan.json),
+[digest-bound Apply](plans/managed-docs-2026-12-12-r2/native-apply.json) and
+[Check](plans/managed-docs-2026-12-12-r2/native-check.json) completed without issues.
+Apply created the caller and managed state; Check reported all five assets current.
+This is the source-bound native checkpoint, not hosted admission or enforcement.
+The [bootstrap owner](BOOTSTRAP.md#first-managed-docs-adoption-and-hosted-admission)
+records the required order: qualified lifecycle, native first adoption,
+desired-only bootstrap admission, actual PR and resulting-main Docs jobs,
+native observed/bound admission, then additive administration with real readbacks.
+Read [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
+for the corresponding hosted state. Earlier native receipts and 7786/d511 results
+remain historical evidence of their own exact source and execution.
 
 ## Scope
 

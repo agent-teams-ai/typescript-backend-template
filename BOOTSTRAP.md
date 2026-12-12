@@ -14,12 +14,14 @@ guidance uses owner links; executed evidence binds immutable source and artifact
 | Update shared tools or the example | [Maintaining the template](#maintaining-the-template): released versions, owner qualification and fresh installed consumers |
 | Finish this template's organization onboarding | [Hosted setup](#hosted-setup-and-pending-authority) and [first managed Docs admission](#first-managed-docs-adoption-and-hosted-admission) |
 
-The source and consumer checks are usable while organization onboarding is
-pending. The current module/plugin extension is recorded in
+The module/plugin extension is recorded in
 [ADR-0002](docs/decisions/0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md)
-and the [owner guide](docs/owners/starter.md). Local success does not establish remote managed admission or required
-check enforcement. The sections below preserve those separate current gates and
-their historical execution evidence.
+and the [owner guide](docs/owners/starter.md). Source and consumer checks, hosted
+managed admission and required-check enforcement each have their own evidence.
+The [native checkpoint](#first-managed-docs-adoption-and-hosted-admission) below
+binds the reviewed source; [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
+provide the corresponding hosted state. Historical observations remain explicit.
 
 ## Identity and profile
 
@@ -48,7 +50,12 @@ organization onboarding. The owning Central bootstrap and Docs routes remain
 required. Local portable validation cannot replace either trusted hosted admission
 or remote enforcement.
 
-| Owner step | Concrete configuration or observation | Current state |
+The following table preserves the original setup checkpoint and its observations;
+it is not a live status table. The [successor checkpoint](#first-managed-docs-adoption-and-hosted-admission)
+records the later source and native operations. Read the linked PR and Central
+policy for subsequent hosted admission, then obtain actual settings readbacks.
+
+| Owner step | Concrete configuration or observation | Recorded state |
 | --- | --- | --- |
 | Repository creation | Read the actual numeric repository ID, full name, organization ownership, default branch, visibility, template flag and first source head | Repository created: ID `1493257728`, public, `main`; the [GitHub repository API](https://api.github.com/repos/agent-teams-ai/typescript-foundation-template) reported `is_template: true` on 12 December 2026 |
 | Central inventory | Register a source-bound record with that actual ID through the existing registration owner | [Central #603](https://github.com/agent-teams-ai/.github/pull/603) delivered pending classification at `c4d1e9ebd998cfebf8a783828d392ddd84e1ef1f`; that supplement grants no Docs admission or complete census |
@@ -128,8 +135,8 @@ on that same source. These are source-configuration and consumer-check results;
 the inert inspector never executes consumer code or grants Docs admission.
 
 The identity caller is on the real default branch and has passed on an actual
-later PR. Its remaining owner administration uses the current Central owner's
-existing dry-run and then its reviewed, expected-head Apply. The separate
+later PR. Administration uses the current Central owner's existing dry-run and
+then its reviewed, expected-head Apply. The separate
 [public repository event policy](#public-repository-identity-event-policy) below
 applies to each new public copy; this CLI does not read or configure Actions
 event policies:
@@ -181,9 +188,10 @@ Read back the actual policy and effective allowance before one legitimate retry
 or real PR event. Inspect the resulting identity job and the canonical status on
 the exact PR head separately from the existing owner ruleset/configuration audit.
 Saving a policy does not prove live identity qualification or enforcement.
-For this template, actual identity execution is verified; administrative policy
-readback and required-check enforcement are still pending. A new public copy must
-complete its own event-policy route. Repeated runs alone cannot configure a
+The retained template observations verify actual identity execution;
+administrative policy readback and required-check enforcement require their own
+current evidence. A new public copy must complete its own event-policy route.
+Repeated runs alone cannot configure a
 rejected event policy. See GitHub's
 [default policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target),
 [UI route](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution)
@@ -191,22 +199,54 @@ and [REST API](https://docs.github.com/en/rest/actions/policies?apiVersion=2026-
 
 ### First managed Docs adoption and hosted admission
 
-Current observation on 12 December: [inventory run 48812171920, attempt 4](https://github.com/agent-teams-ai/.github/actions/runs/48812171920/attempts/4)
-completed native retrieval of all 28 repositories and reported real drift,
-including this repository. Earlier private-visibility failures below are historical.
-The remaining path is the existing [Central #605](https://github.com/agent-teams-ai/.github/pull/605)
-source installation and atomic inventory/policy/supplement handoff. Its required
-source-successor check must pass before that handoff, then the template's real
-hosted Docs jobs and readback establish admission. The source's latest observed
-Docs refusal was `Caller repository is absent from central Docs admission` in
-[run 48976114711](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48976114711).
+The source and census prerequisites have been delivered through Central's
+existing owners. [Central #607](https://github.com/agent-teams-ai/.github/pull/607)
+merged at `892b51f09f8370c14ac7cc08a73d3c4959d1432b`. Its immutable
+[Source26 r14 run](https://github.com/agent-teams-ai/.github/actions/runs/49036675053)
+passed all 6,777 cases across 95 files and nine partitions, followed by successful
+source and publication jobs. The resulting-main
+[CI](https://github.com/agent-teams-ai/.github/actions/runs/49037845700) and
+[Node 24 compatibility](https://github.com/agent-teams-ai/.github/actions/runs/49037845744)
+lanes also passed. The canonical push selector is now corrected at its Central
+owner; the earlier Nightly ambiguity requires no Runtime caller change.
 
-The live `Protect main` ruleset 29361986 already requires the two original Node
-checks, dependency review and engineering admission through App 15368, with strict
-up-to-date checks and no bypass actors. Canonical Docs and commit identity were
-not present in that observed ruleset; classic protection could not be read through
-the integration (403). Final onboarding still needs its actual owner readback.
+[Central #606](https://github.com/agent-teams-ai/.github/pull/606) merged at
+`c5074ca752be93a598730841a9f51c5e4750796e` after actual complete-census comparison
+and all required checks. It moved four pending registrations into canonical
+policy, retained their four existing full-FMS requirements and left the 15
+census-only discoveries pending. It preserved the historical ledger. This
+registration handoff does not assert the template's managed Docs admission.
 
+The successor `docs-2026-12-12-typescript-starter-v3-r2` was published by
+[Central #608](https://github.com/agent-teams-ai/.github/pull/608) at
+`df703f43b99deb966865b691644fbcc4b62bc78b` and qualified by
+[Central #609](https://github.com/agent-teams-ai/.github/pull/609) at
+`d4be946d849a813660841eaed55546166bd437e4`. Its reusable workflow pins the
+delivered `c5074ca752be93a598730841a9f51c5e4750796e` source. The
+[saved r2 projection](plans/managed-docs-2026-12-12-r2/qualified-cohort.json)
+binds the actual qualified lifecycle; it is evidence, not another registry.
+
+From reviewed template source `c97b643873d205ceca1a07fac86ccf571465299c` and
+protected Central `d4be946d849a813660841eaed55546166bd437e4`, the refreshed native
+[Plan](plans/managed-docs-2026-12-12-r2/native-plan.json) had no issues: caller and
+managed state required creation, and the other three assets were current.
+Its reviewed digest was
+`sha256:562ff7ab6ad116e8c6a36f6205d0d9390c20bca794e9c74ec315e9cdf9e43283`.
+The actual [Apply](plans/managed-docs-2026-12-12-r2/native-apply.json) created those
+two assets; integration and lock inputs were already satisfied. The subsequent
+[Check](plans/managed-docs-2026-12-12-r2/native-check.json) returned all five assets
+`exact-current`, with no issues. The semantic `pnpm docs:protocol:check` also passed.
+This source-bound native checkpoint does not assert hosted admission or settings.
+Read [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
+for the corresponding hosted state; the owner sequence below defines its evidence.
+
+At the retained administration readback, `Protect main` ruleset 29361986 required
+the two original Node checks, dependency review and engineering admission through
+App 15368, with strict up-to-date checks and no bypass actors. Canonical Docs and
+commit identity were absent from that observed ruleset; classic protection could
+not be read through the integration (403). These are historical settings facts.
+Complete onboarding requires current owner readbacks of actual enforcement.
 
 This repository selected the existing managed generation-3 onboarding route.
 [Central #601](https://github.com/agent-teams-ai/.github/pull/601) published the
@@ -218,9 +258,9 @@ repository selector and cohort projector selected
 The [saved projection](plans/managed-docs-2026-12-12/qualified-cohort.json) binds
 that immutable authority; it is historical evidence and never a new registry.
 
-The active input is
+The repository-owned input is
 [docs-consumer-integration.json](architecture/foundation/docs-consumer-integration.json),
-with profile version 4, cohort version 3 and managed state version 3. The
+with profile version 4, cohort version 3 and managed state version 3. The original
 [native Plan](plans/managed-docs-2026-12-12/native-plan.json) was reviewed before
 its digest-bound [Apply](plans/managed-docs-2026-12-12/native-apply.json): five
 managed asset writes, no issues. The subsequent
@@ -244,13 +284,36 @@ records that calculation without claiming an applied document.
 Central's existing `verify-docs-consumer-gate.mjs run-qualification-v3` command
 owns generation-3 hosted qualification. It dispatches to the published
 `runDocsProtocolQualificationV3` API. The legacy managed `qualify` command covers
-only older profile generations. The complete Central census, source-bound
-inventory, Docs policy and pending-supplement handoff with the historical ledger
-unchanged, a legitimate `bootstrap_pending` candidate,
-actual hosted and default-branch execution, and the existing live observer remain
-necessary before admitted status. Local Plan/Apply and a green copy do not grant
-that status. The ordinary hosted caller remains fail-closed while those inputs
-are absent; no synthetic enrollment, receipt or observation substitutes for them.
+only older profile generations. The owner requirements follow this order; each
+execution must use its actual source and evidence rather than infer remote state
+from this local checkpoint:
+
+1. Select the delivered successor through Central's actual `QUALIFIED` projection
+   and retain its native qualification evidence with the template-owned input.
+2. Use native Plan, reviewed digest-bound Apply and Check for the repository-owned
+   integration input. The r2 first adoption above used the real portable Git
+   preimages at `91a75ad997008478355255958a745a7ff3f30049`: only the reviewed
+   generated caller and managed-state paths were restored to their proven absence
+   before native creation. All reviewed feature files and earlier receipts were
+   preserved. This records that initial adoption; a later managed update must use
+   its applicable native upgrade route, not repeat the absence restoration.
+3. Use the existing Central admission transition to register the actual configured
+   source as a `bootstrap_pending` candidate with the desired Cohort. Keep observed
+   qualification and admitted/bound fields unset until genuine execution exists.
+4. Require all four owned jobs on the final PR source: `trusted-authorize`,
+   `trusted-structural`, `trusted-qualification` and `docs-protocol-check`. After
+   merging the template PR, require those jobs again on its actual resulting-main
+   push. Preserve the exact repository, commit, run and attempt bindings.
+5. Let the existing native admission observer bind the observed Cohort and its
+   genuine default-branch evidence before the Central admitted/bound transition.
+6. Complete additive repository administration with the existing owner and real
+   settings readbacks. Preserve the four original required contexts, their App
+   binding, strict checks and empty bypass list while adding canonical Docs and
+   identity enforcement. Verify the actual Actions PR-creation/approval setting.
+
+Local Plan/Apply, a green copy or an earlier source's CI does not establish these
+later states. Historical five-asset receipts and earlier 7786/d511 results remain
+unchanged; successor evidence must name its own actual source and execution.
 
 [Central #604](https://github.com/agent-teams-ai/.github/pull/604) delivered and
 qualified the native three-file handoff repair at
@@ -258,10 +321,10 @@ qualified the native three-file handoff repair at
 [scheduled inventory observation](https://github.com/agent-teams-ai/.github/actions/runs/48959199892)
 still could not prove complete private-repository visibility and emitted no
 census. The separate [full-fleet audit](https://github.com/agent-teams-ai/.github/actions/runs/48874072639)
-also found an ordinary-push identity mismatch: Agent Runtime's later nightly
-Docs checks share the canonical push contexts. The correction belongs to that
-caller's owner under Runtime's current explicit development pause. Neither
-source repair nor local template checks close these actual hosted prerequisites.
+found an ordinary-push identity mismatch when later Nightly checks shared the
+canonical push contexts. These are retained historical observations. Central
+#607 corrected canonical execution selection, and #606 completed the genuine
+census handoff; successor eligibility and template admission have separate evidence.
 
 ## Architecture and applicability
 

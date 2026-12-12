@@ -17,11 +17,11 @@
   },
   "cohort": {
     "schemaVersion": 3,
-    "cohortId": "docs-2026-12-12-typescript-starter-v3",
+    "cohortId": "docs-2026-12-12-typescript-starter-v3-r2",
     "channel": "stable",
-    "candidateDigest": "sha256:d49fff5bfce08ab2f50bbc466150c58033bddd1d5968ec160ae8f831ebe9663a",
-    "recordDigest": "sha256:81c0d88c85936cde161277cc5d68074b61abc983d010847c23ab1ef356925823",
-    "qualificationEventDigest": "sha256:587f33d8e5f36eda0166f03e9f5dd75dfeb20c692266804d7891ebf9130100f0",
+    "candidateDigest": "sha256:399e74ecad9d293d21ad464c4742992b34ba2dbf90a477a8ad97d2b4fe27fdc1",
+    "recordDigest": "sha256:ff5c8e58bdf1d3d63f2cae4cc7b10367e44f90a3e0a9de0cab28f1a4abaccc3c",
+    "qualificationEventDigest": "sha256:54d9727bb4dccf68583373436be8e6ffdffbd0b9f6557df9c0e78df5fa89e1f5",
     "eligibleAfter": "2026-12-12T03:21:36Z",
     "upgradeFrom": [
       "docs-2026-10-03-stable31"
@@ -54,12 +54,12 @@
     "workflow": {
       "repository": "agent-teams-ai/.github",
       "path": ".github/workflows/docs-protocol-check.yml",
-      "revision": "3be67a0523e4217999a052e8842393785f8e3300",
+      "revision": "c5074ca752be93a598730841a9f51c5e4750796e",
       "blobSha": "e28bc70124a83f279275d827d3a11e7bc14d2388"
     },
     "assets": {
       "skillDigest": "sha256:a86d8c9b990124f11b50b1c6703e1aeb5e3b981d51f7e8f5c163c4f5b987d7c5",
-      "callerWorkflowDigest": "sha256:7401cce43b79b48803212ff357bbacc0206dedc3a2d240bb78073b167a5a233e",
+      "callerWorkflowDigest": "sha256:8db31f7b287caeff2eae79f84ac293ef86858075e55eba1815d472f227893ecf",
       "assetCatalogDigest": "sha256:3ec380a1a6dd8534824ba82ff23affba993e19e9cb6b3c5e424ea9973ad686da",
       "transitionCatalogDigest": "sha256:605fad26bd2c836e0dcf7484910ee62ac3fba7963bc05c90f8a89f813b41cb4a"
     },
