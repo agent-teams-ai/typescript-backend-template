@@ -15,7 +15,7 @@ import {
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, sep } from "node:path";
 import { docsInfoV2, docsInitApply, docsInitPlan } from "@agent-teams/docs-protocol";
-import { prepareConsumerCopy } from "./copy-consumer.ts";
+import { assertCopyPath, prepareConsumerCopy, prepareConsumerIdentity } from "./copy-consumer.ts";
 import { qualifyConsumerInstall, repositoryRoot, runNode, runPnpm } from "./command.ts";
 import { inspectManagedCopySource } from "./managed-copy-source.ts";
 
@@ -112,6 +112,22 @@ if (destination !== undefined) {
 }
 
 const copyConsumer = await prepareConsumerCopy(persistent);
+const rewritePaths = [
+  "package.json",
+  "pnpm-workspace.yaml",
+  "foundation.config.yaml",
+  "architecture/package-catalog.yaml",
+  "architecture/foundation/scaffolding.yaml",
+  "architecture/foundation/source-dependencies.yaml",
+  "architecture/foundation/dependency-declarations.yaml",
+];
+const rewriteRoots = ["packages", "scripts", "tests", "examples"];
+for (const path of rewritePaths) {
+  await assertCopyPath(repositoryRoot, path);
+}
+for (const path of rewriteRoots) {
+  await assertCopyPath(repositoryRoot, path, "directory");
+}
 
 // This is a real managed fixture checked by the same public owner before one
 // damaged asset. A controller/runtime failure cannot satisfy the negative test.
@@ -162,6 +178,7 @@ if (!persistent && managedSource !== undefined) {
 const identity = randomUUID();
 const projectId = requestedProject ?? `qualification-${identity}`;
 const scope = requestedScope ?? `@qualification-${identity}/`;
+const replaceIdentity = await prepareConsumerIdentity(repositoryRoot, projectId, scope);
 // mkdir is exclusive: an existing entry (including a symlink) is never overwritten.
 const root = destination ?? (await mkdtemp(join(tmpdir(), "renamed-foundation-consumer-")));
 if (destination !== undefined) {
@@ -176,19 +193,15 @@ try {
     await writeFile(join(root, "package.json"), managedSource.manifestBytes);
   }
   const rewrite = async (path: string): Promise<void> => {
+    await assertCopyPath(root, path);
     const bytes = await readFile(join(root, path), "utf8");
-    await writeFile(
-      join(root, path),
-      bytes
-        .replaceAll("@agent-teams/typescript-foundation-template", `${scope}${projectId}`)
-        .replaceAll("@starter/", scope)
-        .replaceAll("typescript-foundation-template", projectId),
-    );
+    await writeFile(join(root, path), replaceIdentity(bytes, path));
     if (path.endsWith(".ts")) {
       rewrittenSources.push(path);
     }
   };
   const walk = async (path: string): Promise<void> => {
+    await assertCopyPath(root, path, "directory");
     for (const entry of await readdir(join(root, path), { withFileTypes: true })) {
       const target = join(path, entry.name);
       if (entry.isDirectory()) {
@@ -202,18 +215,10 @@ try {
   };
   // Only these owned architecture inputs change identity. Native state and
   // evidence elsewhere in architecture must never enter blanket replacement.
-  for (const path of [
-    "package.json",
-    "pnpm-workspace.yaml",
-    "foundation.config.yaml",
-    "architecture/package-catalog.yaml",
-    "architecture/foundation/scaffolding.yaml",
-    "architecture/foundation/source-dependencies.yaml",
-    "architecture/foundation/dependency-declarations.yaml",
-  ]) {
+  for (const path of rewritePaths) {
     await rewrite(path);
   }
-  for (const path of ["packages", "scripts", "tests", "examples"]) {
+  for (const path of rewriteRoots) {
     await walk(path);
   }
   await qualifyConsumerInstall(root);

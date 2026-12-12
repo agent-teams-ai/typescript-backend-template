@@ -21,3 +21,13 @@ This index describes the category. The deterministic documentation catalog is th
 Use `pnpm docs:find -- --text document` for discovery and open the returned
 Markdown before editing. The repository's [documentation skill](../.agents/skills/docs-authoring/SKILL.md)
 owns the supported metadata, authoring and validation workflow.
+
+For every document creation, bind Apply to the reviewed preview's exact
+`planDigest`. In the `pnpm docs:new --` command, replace `--dry-run` with
+`--apply --expect sha256:ACTUAL_PLAN_DIGEST_FROM_PREVIEW`, keeping the other
+authoring arguments unchanged.
+If the plan changes, obtain and review a new preview before applying. This
+repository requirement also applies when the managed skill abbreviates the
+command to `--apply`; its published full-byte asset remains owned by the selected
+Cohort. Use the installed Docs CLI's native digest check, without a second writer
+or edits to generated transaction records.

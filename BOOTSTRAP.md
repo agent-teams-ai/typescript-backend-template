@@ -354,6 +354,14 @@ all their checks succeed. On failure, the command removes only its own exclusive
 created destination; it never removes an existing user entry. Source files and
 native historical evidence remain in the source checkout.
 
+Choose a scope that is not used by an external dependency in the root or workspace
+manifests. For example, `@agent-teams/` and `@get-modular/` are already dependency
+scopes; use your own project scope. The root project name must also differ from
+the workspace package names. These identity conflicts are refused before creating
+the destination. Files selected for identity changes and their parent directories
+must be ordinary files and directories; linked rewrite paths are refused before
+copying, preserving their external targets.
+
 For a Git source, the permanent command selects tracked files using Git and reads
 their current working-tree contents. A tracked file stays selected when it matches
 a later ignore rule. Ignored untracked files are excluded; other untracked inputs

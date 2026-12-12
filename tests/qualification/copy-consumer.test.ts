@@ -13,7 +13,83 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { runGit } from "../../scripts/command.ts";
-import { prepareConsumerCopy } from "../../scripts/copy-consumer.ts";
+import { prepareConsumerCopy, prepareConsumerIdentity } from "../../scripts/copy-consumer.ts";
+
+await test("retained copies rename original identities once and preserve external dependencies", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "starter-copy-identity-"));
+  const source = join(temporary, "source");
+  const copied = join(temporary, "copied");
+  const input = {
+    "package.json": JSON.stringify({
+      name: "@source/original-project",
+      devDependencies: { "@source/feature": "workspace:*", "@external/tool": "1.0.0" },
+    }),
+    "packages/feature/package.json": JSON.stringify({
+      name: "@source/feature",
+      peerDependencies: { "@peers/runtime": "1.0.0" },
+    }),
+    "foundation.config.yaml":
+      "project:\n  id: original-project\notherPath: original-project/unchanged\n",
+    "architecture/foundation/scaffolding.yaml": "projectId: original-project\n",
+  };
+  try {
+    for (const root of [source, copied]) {
+      await mkdir(join(root, "packages/feature"), { recursive: true });
+      await mkdir(join(root, "architecture/foundation"), { recursive: true });
+    }
+    for (const [path, bytes] of Object.entries(input)) {
+      await writeFile(join(source, path), bytes);
+    }
+    for (const scope of ["@external/", "@peers/"]) {
+      await assert.rejects(
+        prepareConsumerIdentity(source, "next", scope),
+        /npm scope is already used by an external dependency/u,
+      );
+    }
+    const first = await prepareConsumerIdentity(source, "original-project-next", "@copy/");
+    for (const [path, bytes] of Object.entries(input)) {
+      await writeFile(join(copied, path), first(bytes, path));
+    }
+    const firstManifest = await readFile(join(copied, "package.json"), "utf8");
+    assert.equal(
+      firstManifest,
+      JSON.stringify({
+        name: "@copy/original-project-next",
+        devDependencies: { "@copy/feature": "workspace:*", "@external/tool": "1.0.0" },
+      }),
+    );
+    assert.equal(
+      await readFile(join(copied, "foundation.config.yaml"), "utf8"),
+      "project:\n  id: original-project-next\notherPath: original-project/unchanged\n",
+    );
+    assert.equal(
+      first('reservedScopes: ["@source/"]', "architecture/foundation/dependency-declarations.yaml"),
+      'reservedScopes: ["@copy/"]',
+    );
+    assert.equal(
+      first('import "@source/feature/node"; import "@source/feature-other";', "consumer.ts"),
+      'import "@copy/feature/node"; import "@source/feature-other";',
+    );
+    const second = await prepareConsumerIdentity(copied, "node", "@again/");
+    assert.equal(
+      second(firstManifest, "package.json"),
+      JSON.stringify({
+        name: "@again/node",
+        devDependencies: { "@again/feature": "workspace:*", "@external/tool": "1.0.0" },
+      }),
+    );
+    assert.equal(
+      second('import "node:fs"; const id = "original-project-next";', "consumer.ts"),
+      'import "node:fs"; const id = "original-project-next";',
+    );
+    await assert.rejects(
+      prepareConsumerIdentity(source, "feature", "@copy/"),
+      /Project and workspace package names must be distinct/u,
+    );
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
 
 await test("Git copies live maintained files and refuses untracked permanent inputs", async () => {
   const root = await mkdtemp(join(tmpdir(), "starter-git-copy-"));

@@ -152,3 +152,67 @@ await test("permanent CLI refuses untracked inputs before destination writes", a
     await rm(root, { recursive: true, force: true });
   }
 });
+
+await test("permanent CLI refuses linked rewrite files and parents before destination writes", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "starter-linked-copy-guard-"));
+  try {
+    for (const linkedParent of [false, true]) {
+      const root = join(temporary, linkedParent ? "parent" : "file");
+      const source = join(root, "source");
+      const external = join(root, "external");
+      const destination = join(root, "destination");
+      await mkdir(source, { recursive: true });
+      await mkdir(external);
+      await copyRenameEntrypoint(source);
+      const input = {
+        consumerRoot: source,
+        projectId: "linked-copy-control",
+        ownerId: "architecture",
+      };
+      const plan = await docsInitPlan(input);
+      const applied = await docsInitApply({ ...input, expectedPlanDigest: plan.planDigest });
+      assert.ok("receiptOutcome" in applied && applied.receiptOutcome === "applied");
+      await mkdir(join(source, "architecture/foundation"), { recursive: true });
+      for (const path of [
+        "pnpm-workspace.yaml",
+        "foundation.config.yaml",
+        "architecture/package-catalog.yaml",
+      ]) {
+        await cp(join(repositoryRoot, path), join(source, path));
+      }
+      const marker = "projectId: external-marker\n";
+      await writeFile(join(external, "scaffolding.yaml"), marker);
+      if (linkedParent) {
+        await rm(join(source, "architecture/foundation"), { recursive: true });
+        await symlink(external, join(source, "architecture/foundation"), "junction");
+      } else {
+        await symlink(
+          join(external, "scaffolding.yaml"),
+          join(source, "architecture/foundation/scaffolding.yaml"),
+        );
+      }
+      const result = await runNode(
+        [
+          "--permission",
+          "--allow-fs-read=*",
+          join(source, "scripts/renamed-consumer.ts"),
+          "--persistent",
+          destination,
+          "linked-copy-control",
+          "@guard/",
+        ],
+        source,
+        [1],
+      );
+      assert.match(
+        result.stderr,
+        /Rename inputs require ordinary (?:files|directories): architecture\/foundation\/scaffolding\.yaml/u,
+      );
+      assert.doesNotMatch(result.stderr, /ERR_ACCESS_DENIED/u);
+      await assert.rejects(lstat(destination), { code: "ENOENT" });
+      assert.equal(await readFile(join(external, "scaffolding.yaml"), "utf8"), marker);
+    }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});

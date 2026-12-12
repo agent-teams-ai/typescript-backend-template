@@ -12,6 +12,28 @@ import {
   readRecord,
 } from "../scripts/plugin-author.ts";
 
+async function retainAvailableEvidence(output: string, retained: string): Promise<void> {
+  await mkdir(retained);
+  for (const [source, name] of [
+    ["result/authoring-evidence.json", "authoring-evidence.json"],
+    [
+      "result/ef-qualification-external-review-author-0.0.0.tgz",
+      "ef-qualification-external-review-author-0.0.0.tgz",
+    ],
+    ["result/authoring-failure.json", "initial-authoring-failure.json"],
+    ["refused-result/authoring-failure.json", "authoring-failure.json"],
+    ["provenance.json", "provenance.json"],
+  ] as const) {
+    try {
+      await copyFile(join(output, source), join(retained, name));
+    } catch (error) {
+      if (!isRecord(error) || error.code !== "ENOENT") {
+        throw error;
+      }
+    }
+  }
+}
+
 await test(
   "the template author works from a retained standalone kit with an independent editable project",
   { timeout: 600_000 },
@@ -21,11 +43,41 @@ await test(
       pnpm !== undefined && isAbsolute(pnpm),
       "Set TEMPLATE_PLUGIN_PNPM to the absolute pnpm11.20.0 executable.",
     );
+    const retained = process.env.TEMPLATE_PLUGIN_EVIDENCE;
+    assert.ok(
+      retained === undefined || isAbsolute(retained),
+      "TEMPLATE_PLUGIN_EVIDENCE must be a new absolute directory.",
+    );
     const temporary = await mkdtemp(join(tmpdir(), "template-plugin-author-"));
-    context.after(() => rm(temporary, { recursive: true, force: true }));
+    const output = join(temporary, "independent-profile");
+    let completed = false;
+    context.after(async () => {
+      const failures: [string, unknown][] = [];
+      try {
+        if (retained !== undefined) {
+          await retainAvailableEvidence(output, retained);
+        }
+      } catch (error) {
+        failures.push(["Evidence retention", error]);
+      }
+      try {
+        await rm(temporary, { recursive: true, force: true });
+      } catch (error) {
+        failures.push(["Temporary cleanup", error]);
+      }
+      for (const [operation, error] of failures) {
+        context.diagnostic(`${operation} also failed: ${String(error)}`);
+      }
+      if (completed && failures.length > 0) {
+        throw new AggregateError(
+          failures.map(([, error]) => error),
+          "Plugin evidence retention or temporary cleanup failed.",
+        );
+      }
+    });
     const tools = process.env.TEMPLATE_PLUGIN_TOOLS;
     const profile = await qualifyPluginAuthor({
-      output: join(temporary, "independent-profile"),
+      output,
       node: process.env.TEMPLATE_PLUGIN_NODE ?? process.execPath,
       pnpm,
       ...(tools === undefined ? {} : { tools }),
@@ -109,22 +161,6 @@ await test(
     assert.equal(failure.reason, "semantic-case-failed");
     assert.equal(failure.contractCase, "utf16-over-limit");
     assert.deepEqual(await readdir(refused), ["authoring-failure.json"]);
-    const retained = process.env.TEMPLATE_PLUGIN_EVIDENCE;
-    if (retained !== undefined) {
-      assert.ok(isAbsolute(retained), "TEMPLATE_PLUGIN_EVIDENCE must be a new absolute directory.");
-      await mkdir(retained);
-      for (const name of [
-        "authoring-evidence.json",
-        "ef-qualification-external-review-author-0.0.0.tgz",
-      ]) {
-        await copyFile(join(profile.result, name), join(retained, name));
-      }
-      await copyFile(
-        join(refused, "authoring-failure.json"),
-        join(retained, "authoring-failure.json"),
-      );
-      await copyFile(join(profile.output, "provenance.json"), join(retained, "provenance.json"));
-    }
     context.diagnostic(
       JSON.stringify({
         profile: pluginAuthorProvenance.profile,
@@ -133,5 +169,6 @@ await test(
         knownBadControl: failure.contractCase,
       }),
     );
+    completed = true;
   },
 );
