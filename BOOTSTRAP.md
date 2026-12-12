@@ -282,7 +282,7 @@ representation and infrastructure remain in the selected adapter.
 | MikroORM/PostgreSQL | Applicable when a project selects PostgreSQL; no database is required by the portable example | [ORM-first policy](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions); implement the same store port and qualify real transactions, concurrency, isolation and recovery |
 | Sync Foundation | Applicable for offline client replicas and pending commands | [Consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md); one queue/retry owner and feature-owned settlement |
 | Extension Foundation | Independent semantic author plus exact retained standalone kit; actual installed artifact qualification | [Local author route](README.md#live-modules-and-independently-authored-plugins) and [qualified kit owner](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author); product grants and production Host adoption remain with their owners |
-| Live Module Updates | Optional live Document preparation over private retained 0.3.0, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact artifact provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
+| Live Module Updates | Optional live Document preparation over public 0.3.1, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact release provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
 | Browser/Desktop/isolated execution | Future target profiles; no current execution claim | Each consuming project selects its real Host, authority and target evidence before use |
 
 Adding a library does not add its runtime behavior. Do not copy a second updater,
@@ -298,12 +298,12 @@ contract ownership and the reviewed upstream document. Public GM core/assembly
 0.5.3 is a development tool and is absent from production closures. The semantic
 contract and ordinary library continue to install without GM.
 
-The live entry is an optional peer consumer of the exact private LMU 0.3.0
-retention. `pnpm-workspace.yaml` uses a native override to select its immutable
-owner archive; the frozen lock and independent installed consumer bind its SRI.
-The [provenance](tests/fixtures/live-module-updates-provenance.json) also preserves
-source, retention, SHA-256 and byte count. This is an explicit archive route,
-not an implied public npm publication.
+The live entry is an optional peer consumer of public LMU 0.3.1.
+`pnpm-workspace.yaml` selects the exact registry version without an LMU override;
+the frozen lock and independent installed consumer bind its version and SRI.
+The [provenance](tests/fixtures/live-module-updates-provenance.json) preserves the
+published archive URL, source, SHA-256, byte count, release run and attestation URL.
+The release keeps the exact Node 24.22.3 / 26.12.1 engine contract.
 
 The plugin author uses [a separate qualified EF kit](tests/fixtures/plugin-author/provenance.json).
 Its original private LMU 0.2.0 and Node 26.12.1 / pnpm 11.20.0 closure remain frozen:

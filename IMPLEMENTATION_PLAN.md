@@ -22,8 +22,8 @@ end. This increment continues PR #7 and preserves its native copy/Docs work.
    GM descriptors from the implementation into `document-gm-contracts`; keep the
    semantic `document-contracts` package free of GM. Use readonly function ports,
    named capability maps and original structured preparation/activation outcomes.
-2. Add the optional `document-gm/live` preparation adapter over the actual private
-   LMU 0.3.0 retained artifact and GM Resources. The Host supplies state and update
+2. Add the optional `document-gm/live` preparation adapter over the public
+   LMU 0.3.1 release and GM Resources. The Host supplies state and update
    authority. Keep LMU's native publication, drain, refusal, cleanup and recovery
    handles available; do not introduce another coordinator, registry or lease owner.
 3. Add an independent two-file plugin author and a command that uses the retained,
@@ -73,16 +73,27 @@ failure-masking command changes. It does not replace FMS/Foundation import rules
 
 The original required Node 24.22.3/26.12.1 jobs retain their identities and the
 qualified Docs controller is explicitly selected. Hosted strict installation
-rejected newer Node patches because the retained LMU artifact qualifies exactly
-this runtime tuple. Runtime updates require upstream qualification; engine checks
-remain strict. The required Node 26.12.1 lane
+rejected newer Node patches because LMU qualifies exactly this runtime tuple.
+The public 0.3.1 release retains that constraint. Runtime updates require upstream
+qualification; engine checks remain strict. The required Node 26.12.1 lane
 additionally executes the independent plugin author with its separate pinned
 pnpm and native tool installer, retaining positive and rejecting evidence.
 
-No production Host integration, public EF/LMU release, database deployment, new
+No production Host integration, upstream package publication, database deployment, new
 synchronization framework or broad upstream refactor is included. Preserve the
 qualified managed Docs controller; evaluate runtime updates separately from its
 source-bound receipt rather than silently changing the cohort.
+
+The live profile adopts the actual public LMU 0.3.1 release from source
+`51b1d9c5a56d40e87feffdbaf2f2de420b41fbb7` after its
+[successful release run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49020248510)
+and installed consumers on both supported runtimes. Its registry
+archive, SRI, source attestation and release identity are recorded in the existing
+provenance fixture. All 38 published implementation/declaration files match the
+previous qualified private 0.3.0 artifact. Native `npm audit signatures` verified
+the registry signatures and attestations during adoption. The catalog now selects
+the exact registry version; no private LMU override remains. The EF kit retains
+its independently qualified LMU 0.2.0 closure.
 
 ## Current readiness correction — 12 December 2026
 

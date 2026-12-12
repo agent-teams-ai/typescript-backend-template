@@ -18,9 +18,11 @@ catalogs:
     '@get-modular/resources':
       specifier: 0.2.3
       version: 0.2.3
+    live-module-updates:
+      specifier: 0.3.1
+      version: 0.3.1
 
 overrides:
-  live-module-updates: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
   '@ef-qualification/document-review-contract': file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
 
 importers:
@@ -70,8 +72,8 @@ importers:
         specifier: 24.13.3
         version: 24.13.3
       live-module-updates:
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz(@get-modular/resources@0.2.3)
+        specifier: 'catalog:'
+        version: 0.3.1(@get-modular/resources@0.2.3)
       node-or-bun:
         specifier: 0.3.0
         version: 0.3.0
@@ -111,8 +113,8 @@ importers:
         specifier: workspace:*
         version: link:../document-gm-contracts
       live-module-updates:
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz(@get-modular/resources@0.2.3)
+        specifier: 'catalog:'
+        version: 0.3.1(@get-modular/resources@0.2.3)
 
   packages/document-gm-contracts:
     dependencies:
@@ -1291,9 +1293,8 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  live-module-updates@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz:
-    resolution: {integrity: sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz}
-    version: 0.3.0
+  live-module-updates@0.3.1:
+    resolution: {integrity: sha512-Uac89wES6sOVehCOTEg/LQ7ZYwW6unekDb0lKXyqy+F/zgIAoccYhFWuyQIIME2QAF811Zbz+8s8MrxVFFWTNA==}
     engines: {node: 24.22.3 || 26.12.1}
     peerDependencies:
       '@get-modular/resources': ^0.2.2
@@ -2324,7 +2325,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  live-module-updates@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz(@get-modular/resources@0.2.3):
+  live-module-updates@0.3.1(@get-modular/resources@0.2.3):
     optionalDependencies:
       '@get-modular/resources': 0.2.3
 

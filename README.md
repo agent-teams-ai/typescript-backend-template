@@ -29,7 +29,7 @@ to select its public contract, composition, update and infrastructure boundaries
 The root manifest owns the exact package manager and development tools; the
 workspace catalog owns the selected GM peer versions. Use the pinned controller
 in `.node-version` for the simplest first run. CI qualifies Node 24.22.3 and
-26.12.1: the retained LMU artifact requires this exact runtime tuple. Adopt newer
+26.12.1: the public LMU release requires this exact runtime tuple. Adopt newer
 patches after its upstream owner qualifies them; keep strict engine checks.
 For the managed source,
 start on Node 26.12.1 on Linux x64; the Node 24 consumer option is described below.
@@ -116,7 +116,9 @@ Choose the profile that matches the work:
 | Live GM capability | [Host and resource exercise](tests/document-gm/live-document.test.ts), public `@starter/document-gm/live` | `pnpm test:live` |
 | Independent Review/Quota author | [Editable plugin source](examples/plugin-author), [maintained EF author-kit guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author) | `pnpm test:plugin-author` |
 
-The live adapter returns LMU's existing preparation port. The Host uses LMU's
+The live adapter uses public `live-module-updates@0.3.1`, selected by the native
+catalog and frozen lock with [exact release provenance](tests/fixtures/live-module-updates-provenance.json).
+It returns LMU's existing preparation port. The Host uses LMU's
 original authority, operation handles, publication observation, reconciliation
 and close APIs. Its canonical state stays outside replaceable generations; the
 test exercises held A work, useful B, incompatible-candidate refusal and exact

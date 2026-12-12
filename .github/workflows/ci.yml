@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The retained LMU artifact qualifies this exact runtime tuple.
+        # The public LMU release qualifies this exact runtime tuple.
         # Extend it only after the upstream owner qualifies the new runtime.
         node: [24.22.3, 26.12.1]
     steps:

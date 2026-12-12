@@ -1,12 +1,22 @@
 {
   "owner": "agent-teams-ai/live-module-updates",
-  "classification": "qualified private archive; not an npm release",
-  "version": "0.3.0",
-  "source": "90b43f060f8c1d6ff92947577202f9eb2db27771",
-  "retention": "06c1a44ca36638a49e327188693ef32bf227f4bf",
-  "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz",
-  "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
-  "integrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
-  "bytes": 32773,
+  "classification": "public npm release",
+  "name": "live-module-updates",
+  "version": "0.3.1",
+  "source": "51b1d9c5a56d40e87feffdbaf2f2de420b41fbb7",
+  "url": "https://registry.npmjs.org/live-module-updates/-/live-module-updates-0.3.1.tgz",
+  "sha256": "de6916b218894a956a5fb0a55111897426e3d76095d8c1c885fe59f08e9e4b8e",
+  "integrity": "sha512-Uac89wES6sOVehCOTEg/LQ7ZYwW6unekDb0lKXyqy+F/zgIAoccYhFWuyQIIME2QAF811Zbz+8s8MrxVFFWTNA==",
+  "bytes": 33256,
+  "published": "2026-12-12T20:09:56.271Z",
+  "engines": { "node": "24.22.3 || 26.12.1" },
+  "release": {
+    "workflow": ".github/workflows/npm-release.yml",
+    "run": 49020248510,
+    "attempt": 1,
+    "installedConsumerJobs": [150780937994, 150780938054],
+    "conclusion": "success"
+  },
+  "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/live-module-updates@0.3.1",
   "documentation": "https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md"
 }

@@ -46,17 +46,17 @@ attempts, held invocations, retirement and cleanup reporting; its original handl
 reconciliation and retry APIs remain available instead of being hidden by a new
 wrapper. The bridge does not admit arbitrary executable graphs or artifacts.
 
-Use the immutable, qualified private LMU 0.3.0 archive selected by the native
-workspace override and frozen lock. Keep it an optional peer of the live entry:
-static GM consumers do not install it. The override routes this exact private
-version to its retained owner artifact; it does not claim an npm release.
+Use public LMU 0.3.1 selected by the exact native workspace catalog and frozen
+lock. Keep it an optional peer of the live entry: static GM consumers do not
+install it. The installed live consumer verifies the public package identity and
+version-specific lock integrity against the recorded upstream release provenance.
 
 Retain EF’s exact qualified standalone development kit as an inert test input,
 with source/run/artifact/digest provenance. An independent two-file author imports
 only the pure semantic contract. The existing EF CLI owns compilation, bundling,
 artifact verification/signing, installed behavior and TEST Host lifecycle. Preserve
 the kit’s own frozen Node 26.12.1/pnpm 11.20.0 cohort, including its qualified LMU
-0.2.0; the separate ordinary LMU example adopts 0.3.0. Neither cohort is silently
+0.2.0; the separate ordinary LMU example adopts public 0.3.1. Neither cohort is silently
 rewritten or represented as a stable public plugin SPI. Product grants, registry,
 durable receipts and Host recovery remain with their actual owners.
 

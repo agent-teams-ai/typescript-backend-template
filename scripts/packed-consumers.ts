@@ -72,10 +72,16 @@ async function qualify(
     const provenance = await readObject(
       join(repositoryRoot, "tests/fixtures/live-module-updates-provenance.json"),
     );
-    assert.equal(peers["live-module-updates"], provenance.url);
+    assert.equal(peers["live-module-updates"], provenance.version);
+    const installed = await readObject(join(root, "node_modules/live-module-updates/package.json"));
+    assert.equal(installed.name, "live-module-updates");
+    assert.equal(installed.version, provenance.version);
+    assert.equal(installed.private, undefined);
     assert.equal(typeof provenance.integrity, "string");
     assert.ok(
-      (await readFile(join(root, "pnpm-lock.yaml"), "utf8")).includes(String(provenance.integrity)),
+      (await readFile(join(root, "pnpm-lock.yaml"), "utf8")).includes(
+        `\n  live-module-updates@${String(provenance.version)}:\n    resolution: {integrity: ${String(provenance.integrity)}}\n`,
+      ),
     );
   }
   const report = await runPnpm(["list", "--prod", "--depth", "Infinity", "--json"], root);
@@ -201,14 +207,14 @@ try {
   const live = await readObject(
     join(repositoryRoot, "tests/fixtures/live-module-updates-provenance.json"),
   );
-  assert.equal(typeof live.url, "string");
+  assert.equal(typeof live.version, "string");
   await qualify(
     root,
     "live",
     [contracts, gmContracts, feature, gm],
     {
       ...peers,
-      "live-module-updates": String(live.url),
+      "live-module-updates": String(live.version),
     },
     false,
   );
