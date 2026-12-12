@@ -71,9 +71,11 @@ and verifies the real required command chain. Rejecting controls cover pin/byte
 drift, undeclared GM adoption, invalid exceptions, missing mappings and no-op or
 failure-masking command changes. It does not replace FMS/Foundation import rules.
 
-The original required Node 24.22.3/26.12.1 jobs retain their identities. The same
-CI workflow also runs current consumer patches 24.24.0/26.15.0 with the original
-qualified Docs controller explicitly selected. The required Node 26.12.1 lane
+The original required Node 24.22.3/26.12.1 jobs retain their identities and the
+qualified Docs controller is explicitly selected. Hosted strict installation
+rejected newer Node patches because the retained LMU artifact qualifies exactly
+this runtime tuple. Runtime updates require upstream qualification; engine checks
+remain strict. The required Node 26.12.1 lane
 additionally executes the independent plugin author with its separate pinned
 pnpm and native tool installer, retaining positive and rejecting evidence.
 

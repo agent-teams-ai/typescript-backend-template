@@ -27,9 +27,11 @@ Before building a capability, use the [owner guide's decision path](docs/owners/
 to select its public contract, composition, update and infrastructure boundaries.
 
 The root manifest owns the exact package manager and development tools; the
-workspace catalog owns the selected GM peer versions. Use the pinned controller in `.node-version` for the simplest first run. CI
-also exercises consumer patches 24.24.0 and 26.15.0 alongside the original
-24.22.3 and 26.12.1 required contexts. For the managed source,
+workspace catalog owns the selected GM peer versions. Use the pinned controller
+in `.node-version` for the simplest first run. CI qualifies Node 24.22.3 and
+26.12.1: the retained LMU artifact requires this exact runtime tuple. Adopt newer
+patches after its upstream owner qualifies them; keep strict engine checks.
+For the managed source,
 start on Node 26.12.1 on Linux x64; the Node 24 consumer option is described below.
 If the pinned pnpm is not already installed, install it using npm from that Node
 installation. [Corepack is no longer bundled with Node 25 and newer](https://nodejs.org/download/release/v25.8.0/docs/api/corepack.html).

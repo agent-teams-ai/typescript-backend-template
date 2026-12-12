@@ -28,6 +28,44 @@ function paths(value: unknown): readonly string[] {
   return values;
 }
 
+async function checkCommands(root: string, checks: unknown): Promise<void> {
+  const manifest = await readObject(join(root, "package.json"));
+  record(manifest.scripts);
+  const commands = {
+    "architecture:check": "node scripts/check-features.ts",
+    "foundation:check": "agent-teams-foundation check",
+    test: "node --test tests/**/*.test.ts",
+    "test:packed": "node scripts/packed-consumers.ts",
+    "test:boundaries": "node scripts/boundary-consumer.ts",
+    "test:rename": "node scripts/renamed-consumer.ts",
+  };
+  assert.deepEqual(
+    paths(checks).toSorted(),
+    Object.keys(commands)
+      .map((name) => `pnpm ${name}`)
+      .toSorted(),
+    "cms.checks.incomplete",
+  );
+  for (const [name, command] of Object.entries(commands)) {
+    assert.equal(manifest.scripts[name], command, "cms.command.changed");
+  }
+  const fast = text(manifest.scripts["check:fast"]).split(" && ");
+  const complete = text(manifest.scripts.check).split(" && ");
+  assert.ok(
+    [...fast, ...complete].every((command) => /^pnpm [a-z0-9][a-z0-9:-]*$/u.test(command)),
+    "cms.chain.invalid",
+  );
+  assert.ok(fast.includes("pnpm architecture:check"), "cms.chain.incomplete");
+  for (const command of [
+    "pnpm check:fast",
+    ...Object.keys(commands)
+      .filter((name) => name !== "architecture:check")
+      .map((name) => `pnpm ${name}`),
+  ]) {
+    assert.ok(complete.includes(command), "cms.chain.incomplete");
+  }
+}
+
 /** Checks this adopted starter slice. FMS/Foundation retain source and dependency semantics. */
 export async function checkConsumerModuleStandard(root = repositoryRoot): Promise<void> {
   const local = (path: string) => {
@@ -164,41 +202,7 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
   ]) {
     assert.ok((await stat(local(path))).isFile(), "cms.path.missing");
   }
-  const manifest = await readObject(join(root, "package.json"));
-  record(manifest.scripts);
-  const commands = {
-    "architecture:check": "node scripts/check-features.ts",
-    "foundation:check": "agent-teams-foundation check",
-    test: "node --test tests/**/*.test.ts",
-    "test:packed": "node scripts/packed-consumers.ts",
-    "test:boundaries": "node scripts/boundary-consumer.ts",
-    "test:rename": "node scripts/renamed-consumer.ts",
-  };
-  assert.deepEqual(
-    paths(profile.checks).toSorted(),
-    Object.keys(commands)
-      .map((name) => `pnpm ${name}`)
-      .toSorted(),
-    "cms.checks.incomplete",
-  );
-  for (const [name, command] of Object.entries(commands)) {
-    assert.equal(manifest.scripts[name], command, "cms.command.changed");
-  }
-  const fast = text(manifest.scripts["check:fast"]).split(" && ");
-  const complete = text(manifest.scripts.check).split(" && ");
-  assert.ok(
-    [...fast, ...complete].every((command) => /^pnpm [a-z0-9][a-z0-9:-]*$/u.test(command)),
-    "cms.chain.invalid",
-  );
-  assert.ok(fast.includes("pnpm architecture:check"), "cms.chain.incomplete");
-  for (const command of [
-    "pnpm check:fast",
-    ...Object.keys(commands)
-      .filter((name) => name !== "architecture:check")
-      .map((name) => `pnpm ${name}`),
-  ]) {
-    assert.ok(complete.includes(command), "cms.chain.incomplete");
-  }
+  await checkCommands(root, profile.checks);
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
