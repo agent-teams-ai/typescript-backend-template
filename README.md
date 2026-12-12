@@ -116,7 +116,7 @@ Choose the profile that matches the work:
 | Live GM capability | [Host and resource exercise](tests/document-gm/live-document.test.ts), public `@starter/document-gm/live` | `pnpm test:live` |
 | Independent Review/Quota author | [Editable plugin source](examples/plugin-author), [maintained EF author-kit guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author) | `pnpm test:plugin-author` |
 
-The live adapter uses public `live-module-updates@0.3.1`, selected by the native
+The live adapter uses public `live-module-updates@0.4.0`, selected by the native
 catalog and frozen lock with [exact release provenance](tests/fixtures/live-module-updates-provenance.json).
 It returns LMU's existing preparation port. The Host uses LMU's
 original authority, operation handles, publication observation, reconciliation

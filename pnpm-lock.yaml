@@ -19,8 +19,8 @@ catalogs:
       specifier: 0.2.3
       version: 0.2.3
     live-module-updates:
-      specifier: 0.3.1
-      version: 0.3.1
+      specifier: 0.4.0
+      version: 0.4.0
 
 overrides:
   '@ef-qualification/document-review-contract': file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
@@ -69,11 +69,11 @@ importers:
         specifier: workspace:*
         version: link:packages/document-gm-contracts
       '@types/node':
-        specifier: 24.13.3
-        version: 24.13.3
+        specifier: 24.19.5
+        version: 24.19.5
       live-module-updates:
         specifier: 'catalog:'
-        version: 0.3.1(@get-modular/resources@0.2.3)
+        version: 0.4.0(@get-modular/resources@0.2.3)
       node-or-bun:
         specifier: 0.3.0
         version: 0.3.0
@@ -114,7 +114,7 @@ importers:
         version: link:../document-gm-contracts
       live-module-updates:
         specifier: 'catalog:'
-        version: 0.3.1(@get-modular/resources@0.2.3)
+        version: 0.4.0(@get-modular/resources@0.2.3)
 
   packages/document-gm-contracts:
     dependencies:
@@ -932,6 +932,9 @@ packages:
   '@types/node@24.13.3':
     resolution: {integrity: sha512-Dh8vAsV36ig5wa9OX4pXvMc9D3Veibfw2wix0CUwYODLD8nkj9UsLjASr49nPg+2eKzxhBV+v7L8pXvT4e639Q==}
 
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
+
   '@typescript-eslint/scope-manager@8.73.0':
     resolution: {integrity: sha512-/TjD738Iq2rzj5z0ixVOi+TsvgjAzZPLPaH1yWdDBytR/HTR5gMpyYWZeCe5WTQZLwk3ho8AV7U3muoQCRtXBQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -1293,13 +1296,19 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  live-module-updates@0.3.1:
-    resolution: {integrity: sha512-Uac89wES6sOVehCOTEg/LQ7ZYwW6unekDb0lKXyqy+F/zgIAoccYhFWuyQIIME2QAF811Zbz+8s8MrxVFFWTNA==}
+  live-module-updates@0.4.0:
+    resolution: {integrity: sha512-n4tviCqFsPwKVGVKY2Zzddo8qwxousIxhbNH2UUyCE3oh4CFht4VgkAZYr5Lgx0nANmbhc7Pr1So7Ihg8s8Vdw==}
     engines: {node: 24.22.3 || 26.12.1}
     peerDependencies:
       '@get-modular/resources': ^0.2.2
+      '@mikro-orm/core': 7.2.13
+      '@mikro-orm/postgresql': 7.2.13
     peerDependenciesMeta:
       '@get-modular/resources':
+        optional: true
+      '@mikro-orm/core':
+        optional: true
+      '@mikro-orm/postgresql':
         optional: true
 
   locate-path@6.0.0:
@@ -1472,6 +1481,9 @@ packages:
 
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
+
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
 
   universalify@2.0.1:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
@@ -2007,6 +2019,10 @@ snapshots:
     dependencies:
       undici-types: 7.18.2
 
+  '@types/node@24.19.5':
+    dependencies:
+      undici-types: 7.24.6
+
   '@typescript-eslint/scope-manager@8.73.0':
     dependencies:
       '@typescript-eslint/types': 8.73.0
@@ -2325,7 +2341,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  live-module-updates@0.3.1(@get-modular/resources@0.2.3):
+  live-module-updates@0.4.0(@get-modular/resources@0.2.3):
     optionalDependencies:
       '@get-modular/resources': 0.2.3
 
@@ -2576,6 +2592,8 @@ snapshots:
       '@typescript/typescript-win32-x64': 7.0.2
 
   undici-types@7.18.2: {}
+
+  undici-types@7.24.6: {}
 
   universalify@2.0.1: {}
 

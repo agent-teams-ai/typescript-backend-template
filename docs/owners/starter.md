@@ -181,6 +181,11 @@ work or another runtime. The
 [LMU agent reference](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/agent-module-reference.md)
 locates the maintained ordinary, composed, signed, browser and native recovery
 profiles when a stronger integration is actually selected.
+For a larger composed capability, study the owner's
+[connected 256-processor closure](https://github.com/agent-teams-ai/live-module-updates/blob/main/tests/qualification/composed-document/README.md#one-connected-256-processor-closure).
+Keep each invocation bound to one coherent generation across the whole graph;
+replacing individual helpers independently requires its own compatibility and
+ownership contract.
 
 The plugin-author project follows the separate EF kit's semantic contract.
 Authors implement `review`, `publishFinding` and `admitQueue` using ordinary local
@@ -242,6 +247,16 @@ records the explicit GM contract and qualified live/plugin additions.
 Keep entities, EntityManager, driver and transaction handles inside that adapter.
 Qualify actual conditional updates, concurrency, transaction rollback, isolation,
 schema migration and recovery; the file fixture is not database evidence.
+When the update authority itself needs durable storage, public LMU 0.4.0 supplies
+the separate [`live-module-updates/postgres` Host](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority).
+Its selected profile uses one Linux Node process, PostgreSQL 19.0, matched
+MikroORM 7.2.13 peers and an inherited exclusive lock held by that process. Follow
+the owner's `openPostgresAuthorityStore` install/open/close and native recovery
+qualification; preserve original attempt history and retain session custody until
+cleanup completes. This supplies the existing LMU authority; application effects,
+Document persistence and grants still need their own actual owner contracts.
+The starter's finite live example installs no PostgreSQL peers and makes no
+database recovery claim.
 
 **Offline clients and Sync:** use feature-owned query/watch and command/draft
 ports with the [Sync consumer route](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md).

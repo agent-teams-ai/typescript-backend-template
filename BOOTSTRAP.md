@@ -277,12 +277,12 @@ representation and infrastructure remain in the selected adapter.
 | FMS | Full v1.1 adoption over actual feature/source roles and rejecting controls | [Immutable standard and local adoption](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/feature-module-standard/README.md) |
 | Stack Toolchain | Strict TypeScript, typed lint and formatting on actual maintained sources | [Tool owner](https://github.com/agent-teams-ai/engineering-foundation/blob/main/packages/stack-toolchain/README.md) |
 | Docs Protocol | Portable repository-owned Markdown/YAML authority, search and authoring | [Portable workflow](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/open-source-docs-protocol.md) |
-| Get Modular | Actual static Node composition, separate GM contracts and a qualified private live preparation profile | [Consumer route and CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md) |
+| Get Modular | Actual static Node composition, separate GM contracts and a qualified optional live preparation profile | [Consumer route and CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md) |
 | node-or-bun | Explicit Node adapter for finite tool subprocesses in qualification | [Canonical process rule](https://github.com/agent-teams-ai/.github/blob/main/docs/development-tools.md#node-or-bun-process-execution) |
 | MikroORM/PostgreSQL | Applicable when a project selects PostgreSQL; no database is required by the portable example | [ORM-first policy](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions); implement the same store port and qualify real transactions, concurrency, isolation and recovery |
 | Sync Foundation | Applicable for offline client replicas and pending commands | [Consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md); one queue/retry owner and feature-owned settlement |
 | Extension Foundation | Independent semantic author plus exact retained standalone kit; actual installed artifact qualification | [Local author route](README.md#live-modules-and-independently-authored-plugins) and [qualified kit owner](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author); product grants and production Host adoption remain with their owners |
-| Live Module Updates | Optional live Document preparation over public 0.3.1, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact release provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
+| Live Module Updates | Optional live Document preparation over public 0.4.0, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact release provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
 | Browser/Desktop/isolated execution | Future target profiles; no current execution claim | Each consuming project selects its real Host, authority and target evidence before use |
 
 Adding a library does not add its runtime behavior. Do not copy a second updater,
@@ -298,12 +298,16 @@ contract ownership and the reviewed upstream document. Public GM core/assembly
 0.5.3 is a development tool and is absent from production closures. The semantic
 contract and ordinary library continue to install without GM.
 
-The live entry is an optional peer consumer of public LMU 0.3.1.
+The live entry is an optional peer consumer of public LMU 0.4.0.
 `pnpm-workspace.yaml` selects the exact registry version without an LMU override;
 the frozen lock and independent installed consumer bind its version and SRI.
 The [provenance](tests/fixtures/live-module-updates-provenance.json) preserves the
 published archive URL, source, SHA-256, byte count, release run and attestation URL.
 The release keeps the exact Node 24.22.3 / 26.12.1 engine contract.
+Its optional PostgreSQL Host is a separate profile with matched MikroORM peers;
+select it through the [owner route](docs/owners/starter.md#select-infrastructure-at-its-real-boundary)
+when the project needs that authority. The finite Document example keeps its
+existing Host-owned state and authority without installing database dependencies.
 
 The plugin author uses [a separate qualified EF kit](tests/fixtures/plugin-author/provenance.json).
 Its original private LMU 0.2.0 and Node 26.12.1 / pnpm 11.20.0 closure remain frozen:

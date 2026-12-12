@@ -60,6 +60,17 @@ the kit’s own frozen Node 26.12.1/pnpm 11.20.0 cohort, including its qualified
 rewritten or represented as a stable public plugin SPI. Product grants, registry,
 durable receipts and Host recovery remain with their actual owners.
 
+## Maintenance — 12 December 2026
+
+The ordinary live profile's exact public LMU selection is superseded by 0.4.0
+through the native catalog, frozen lock and
+[updated release provenance](../../tests/fixtures/live-module-updates-provenance.json).
+The preparation and authority contracts above remain the selected finite Node
+profile. The release adds an optional PostgreSQL Host with its own owner-defined
+runtime and recovery qualification; the starter does not install those peers or
+change its in-memory authority example. The independently qualified EF kit keeps
+its original LMU 0.2.0 closure.
+
 ## Consequences
 
 A pure contract/library consumer remains lightweight. GM adds one independently
