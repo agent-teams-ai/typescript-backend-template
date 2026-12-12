@@ -166,7 +166,7 @@ try {
   assert.ok(typeof scripts.check === "string");
   const unchecked = scripts.check
     .split(" && ")
-    .filter((command) => command !== "pnpm test:boundaries")
+    .filter((chainCommand) => chainCommand !== "pnpm test:boundaries")
     .join(" && ");
   await rejectCmsFile(
     packagePath,
