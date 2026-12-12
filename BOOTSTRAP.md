@@ -15,7 +15,9 @@ guidance uses owner links; executed evidence binds immutable source and artifact
 | Finish this template's organization onboarding | [Hosted setup](#hosted-setup-and-pending-authority) and [first managed Docs admission](#first-managed-docs-adoption-and-hosted-admission) |
 
 The source and consumer checks are usable while organization onboarding is
-pending. Local success does not establish remote managed admission or required
+pending. The current module/plugin extension is recorded in
+[ADR-0002](docs/decisions/0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md)
+and the [owner guide](docs/owners/starter.md). Local success does not establish remote managed admission or required
 check enforcement. The sections below preserve those separate current gates and
 their historical execution evidence.
 
@@ -189,6 +191,23 @@ and [REST API](https://docs.github.com/en/rest/actions/policies?apiVersion=2026-
 
 ### First managed Docs adoption and hosted admission
 
+Current observation on 12 December: [inventory run 48812171920, attempt 4](https://github.com/agent-teams-ai/.github/actions/runs/48812171920/attempts/4)
+completed native retrieval of all 28 repositories and reported real drift,
+including this repository. Earlier private-visibility failures below are historical.
+The remaining path is the existing [Central #605](https://github.com/agent-teams-ai/.github/pull/605)
+source installation and atomic inventory/policy/supplement handoff. Its required
+source-successor check must pass before that handoff, then the template's real
+hosted Docs jobs and readback establish admission. The source's latest observed
+Docs refusal was `Caller repository is absent from central Docs admission` in
+[run 48976114711](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48976114711).
+
+The live `Protect main` ruleset 29361986 already requires the two original Node
+checks, dependency review and engineering admission through App 15368, with strict
+up-to-date checks and no bypass actors. Canonical Docs and commit identity were
+not present in that observed ruleset; classic protection could not be read through
+the integration (403). Final onboarding still needs its actual owner readback.
+
+
 This repository selected the existing managed generation-3 onboarding route.
 [Central #601](https://github.com/agent-teams-ai/.github/pull/601) published the
 candidate, and [Central #602](https://github.com/agent-teams-ai/.github/pull/602)
@@ -258,18 +277,47 @@ representation and infrastructure remain in the selected adapter.
 | FMS | Full v1.1 adoption over actual feature/source roles and rejecting controls | [Immutable standard and local adoption](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/feature-module-standard/README.md) |
 | Stack Toolchain | Strict TypeScript, typed lint and formatting on actual maintained sources | [Tool owner](https://github.com/agent-teams-ai/engineering-foundation/blob/main/packages/stack-toolchain/README.md) |
 | Docs Protocol | Portable repository-owned Markdown/YAML authority, search and authoring | [Portable workflow](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/open-source-docs-protocol.md) |
-| Get Modular | Actual static Node composition with a Host-owned store and scope | [Consumer route and CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md) |
+| Get Modular | Actual static Node composition, separate GM contracts and a qualified private live preparation profile | [Consumer route and CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md) |
 | node-or-bun | Explicit Node adapter for finite tool subprocesses in qualification | [Canonical process rule](https://github.com/agent-teams-ai/.github/blob/main/docs/development-tools.md#node-or-bun-process-execution) |
 | MikroORM/PostgreSQL | Applicable when a project selects PostgreSQL; no database is required by the portable example | [ORM-first policy](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions); implement the same store port and qualify real transactions, concurrency, isolation and recovery |
 | Sync Foundation | Applicable for offline client replicas and pending commands | [Consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md); one queue/retry owner and feature-owned settlement |
-| Extension Foundation | Applicable for extension admission and typed contributions | [Extension owner](https://github.com/agent-teams-ai/extension-foundation); a real artifact/author journey and product-owned grants precede adoption |
-| Live Module Updates | Architecture anticipates replaceable features; initial execution is static | [Portable authoring reference](https://github.com/agent-teams-ai/live-module-updates/blob/main/tests/qualification/portable-document/README.md); retain canonical state and pending work outside generations and qualify the actual update target |
+| Extension Foundation | Independent semantic author plus exact retained standalone kit; actual installed artifact qualification | [Local author route](README.md#live-modules-and-independently-authored-plugins) and [qualified kit owner](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author); product grants and production Host adoption remain with their owners |
+| Live Module Updates | Optional live Document preparation over private retained 0.3.0, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact artifact provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
 | Browser/Desktop/isolated execution | Future target profiles; no current execution claim | Each consuming project selects its real Host, authority and target evidence before use |
 
 Adding a library does not add its runtime behavior. Do not copy a second updater,
 registry, grant store, outbox, queue or ORM API into a new project. Reuse the
 existing capability owner at a concrete need. Keep compatibility, state and
 resource ownership explicit before a public or durable boundary is introduced.
+
+### Exact optional profile inputs
+
+The [CMS adoption](architecture/consumer-module-standard.json) binds current
+contract ownership and the reviewed upstream document. Public GM core/assembly
+0.8.0 and Resources 0.2.3 stay in the exact workspace catalog. Native Conformance
+0.5.3 is a development tool and is absent from production closures. The semantic
+contract and ordinary library continue to install without GM.
+
+The live entry is an optional peer consumer of the exact private LMU 0.3.0
+retention. `pnpm-workspace.yaml` uses a native override to select its immutable
+owner archive; the frozen lock and independent installed consumer bind its SRI.
+The [provenance](tests/fixtures/live-module-updates-provenance.json) also preserves
+source, retention, SHA-256 and byte count. This is an explicit archive route,
+not an implied public npm publication.
+
+The plugin author uses [a separate qualified EF kit](tests/fixtures/plugin-author/provenance.json).
+Its original private LMU 0.2.0 and Node 26.12.1 / pnpm 11.20.0 closure remain frozen:
+newer code in another example does not requalify that kit. The exact retained
+archive is test input, never a production dependency. `plugin:author` creates an
+independent editable project, runs the owner's installed artifact/lifecycle CLI,
+and retains provenance and results. `test:plugin-author` also proves that a changed
+helper fails the semantic oracle. Its real process restart is distinct from a
+crash-recovery or production Host claim.
+
+Upgrade each owner cohort through its actual author/release qualification route.
+Review the current owner documentation, source and selected archives, then prove
+an independently installed consumer and a fresh project copy. Keep observed
+current package versions separate from source-bound qualified controller pins.
 
 ## Starting another project
 
@@ -367,6 +415,13 @@ immutable callers, security configuration and required-check readback. The copie
 project is portable; template repository IDs, managed admission, remote permissions
 and historical PASS results do not transfer. Additional product runtime profiles
 need their own actual consumer evidence.
+
+Before the first supported publication, choose the new capability's stable
+semantic namespace and update its descriptors, declarations and independent
+wiring oracle together. Project/package renaming is not a migration of an existing
+contract identity. The copied Document demonstration retains its `starter/` IDs;
+replace that demonstration with the product's owned capabilities. Preserve the
+retained upstream artifact, standard and qualification identities unchanged.
 
 ## Maintaining the template
 

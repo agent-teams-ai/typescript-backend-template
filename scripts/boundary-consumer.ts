@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { copyConsumer } from "./copy-consumer.ts";
 import { repositoryRoot, runNode } from "./command.ts";
+import { readObject } from "./artifacts.ts";
 
 function ruleIds(value: unknown): readonly string[] {
   if (
@@ -114,6 +115,73 @@ try {
   );
   await rm(join(root, "packages/unclassified"), { recursive: true });
   await runNode(command, root);
+  const cmsPath = join(root, "architecture/consumer-module-standard.json");
+  const cms = await readObject(cmsPath);
+  const cmsCommand = [join(repositoryRoot, "scripts/check-cms.ts"), "--consumer", root];
+  await runNode(cmsCommand, root);
+  const rejectCmsFile = async (path: string, candidate: string, diagnostic: string) => {
+    const original = await readFile(path, "utf8");
+    await writeFile(path, candidate);
+    try {
+      const result = await runNode(cmsCommand, root, [1]);
+      assert.ok(result.stderr.includes(diagnostic), result.stderr);
+      process.stdout.write(`CMS: ${diagnostic} rejected\n`);
+    } finally {
+      await writeFile(path, original);
+    }
+  };
+  const rejectCms = (candidate: Record<string, unknown>, diagnostic: string) =>
+    rejectCmsFile(cmsPath, JSON.stringify(candidate), diagnostic);
+  await rejectCms({ ...cms, standard: {} }, "cms.pin.drift");
+  await rejectCms({ ...cms, roots: ["packages/not-a-gm-boundary/src"] }, "cms.boundary.mismatch");
+  await rejectCms({ ...cms, exceptions: [{ paths: ["**"] }] }, "cms.exception.unsupported");
+  await rejectCms({ ...cms, staticComposition: {} }, "cms.mapping.incomplete");
+  assert.ok(Array.isArray(cms.testMapping));
+  await rejectCms(
+    { ...cms, testMapping: cms.testMapping.filter((path) => path !== "tests/consumers/live.ts") },
+    "cms.tests.incomplete",
+  );
+  const modulePath = join(root, "packages/document/package.json");
+  const module = await readObject(modulePath);
+  await rejectCmsFile(
+    modulePath,
+    JSON.stringify({ ...module, peerDependencies: { "@get-modular/assembly": "0.8.0" } }),
+    "cms.boundary.mismatch",
+  );
+  const retainedPath = join(root, "architecture/standards/get-modular-common-assembly.md");
+  await rejectCmsFile(
+    retainedPath,
+    `${await readFile(retainedPath, "utf8")}\n`,
+    "cms.retained.digest",
+  );
+  const packagePath = join(root, "package.json");
+  const packageManifest = await readObject(packagePath);
+  assert.ok(typeof packageManifest.scripts === "object" && packageManifest.scripts !== null);
+  const scripts: Record<string, unknown> = { ...packageManifest.scripts };
+  await rejectCmsFile(
+    packagePath,
+    JSON.stringify({ ...packageManifest, scripts: { ...scripts, test: "echo pass" } }),
+    "cms.command.changed",
+  );
+  assert.ok(typeof scripts.check === "string");
+  const unchecked = scripts.check
+    .split(" && ")
+    .filter((command) => command !== "pnpm test:boundaries")
+    .join(" && ");
+  await rejectCmsFile(
+    packagePath,
+    JSON.stringify({ ...packageManifest, scripts: { ...scripts, check: unchecked } }),
+    "cms.chain.incomplete",
+  );
+  await rejectCmsFile(
+    packagePath,
+    JSON.stringify({
+      ...packageManifest,
+      scripts: { ...scripts, check: `${scripts.check} && false || true` },
+    }),
+    "cms.chain.invalid",
+  );
+  await runNode(cmsCommand, root);
 } finally {
   await rm(root, { recursive: true, force: true });
 }

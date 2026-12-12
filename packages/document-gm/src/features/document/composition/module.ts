@@ -1,24 +1,14 @@
-import {
-  declareModule,
-  defineContract,
-  implement,
-  type CapabilitiesOf,
-} from "@get-modular/assembly";
+import { declareModule, implement } from "@get-modular/assembly";
 import { required } from "@get-modular/core";
 import { createDocument } from "@starter/document";
-import type { DocumentApi, DocumentStore } from "@starter/document-contracts";
+import {
+  DocumentCapability,
+  StoreCapability,
+  type DocumentCapabilities,
+} from "@starter/document-gm-contracts";
 
-export const DocumentCapability = defineContract<DocumentApi>()({
-  id: "starter/document",
-  revision: 1,
-});
-export const StoreCapability = defineContract<DocumentStore>()({
-  id: "starter/document-store",
-  revision: 1,
-});
-export type DocumentCapabilities = CapabilitiesOf<
-  typeof DocumentCapability | typeof StoreCapability
->;
+export { DocumentCapability, StoreCapability } from "@starter/document-gm-contracts";
+export type { DocumentCapabilities, DocumentContracts } from "@starter/document-gm-contracts";
 
 export const documentEntry = implement<DocumentCapabilities>()(
   declareModule({

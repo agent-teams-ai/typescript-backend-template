@@ -22,9 +22,9 @@ export type StoreRenameResult =
 
 /** One aggregate. The adapter atomically compares the revision and writes its successor. */
 export interface DocumentStore {
-  load(): Promise<ReadDocumentResult>;
+  readonly load: () => Promise<ReadDocumentResult>;
   /** Receives a normalized title and a safe nonnegative revision from the application. */
-  renameIfRevision(command: RenameDocument): Promise<StoreRenameResult>;
+  readonly renameIfRevision: (command: RenameDocument) => Promise<StoreRenameResult>;
 }
 
 export type RenameDocumentResult =
@@ -32,6 +32,6 @@ export type RenameDocumentResult =
   | { readonly status: "invalid"; readonly field: "title" | "expectedRevision" };
 
 export interface DocumentApi {
-  read(): Promise<ReadDocumentResult>;
-  rename(command: RenameDocument): Promise<RenameDocumentResult>;
+  readonly read: () => Promise<ReadDocumentResult>;
+  readonly rename: (command: RenameDocument) => Promise<RenameDocumentResult>;
 }

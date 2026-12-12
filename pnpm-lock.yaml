@@ -9,12 +9,19 @@ catalogs:
     '@get-modular/assembly':
       specifier: 0.8.0
       version: 0.8.0
+    '@get-modular/conformance':
+      specifier: 0.5.3
+      version: 0.5.3
     '@get-modular/core':
       specifier: 0.8.0
       version: 0.8.0
     '@get-modular/resources':
       specifier: 0.2.3
       version: 0.2.3
+
+overrides:
+  live-module-updates: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
+  '@ef-qualification/document-review-contract': file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
 
 importers:
 
@@ -32,9 +39,15 @@ importers:
       '@agent-teams/feature-module-standard':
         specifier: 0.4.16
         version: 0.4.16(@agent-teams/engineering-foundation@4.3.3)
+      '@ef-qualification/document-review-contract':
+        specifier: file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
+        version: file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
       '@get-modular/assembly':
         specifier: 'catalog:'
         version: 0.8.0
+      '@get-modular/conformance':
+        specifier: 'catalog:'
+        version: 0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)
       '@get-modular/core':
         specifier: 'catalog:'
         version: 0.8.0
@@ -50,9 +63,15 @@ importers:
       '@starter/document-gm':
         specifier: workspace:*
         version: link:packages/document-gm
+      '@starter/document-gm-contracts':
+        specifier: workspace:*
+        version: link:packages/document-gm-contracts
       '@types/node':
         specifier: 24.13.3
         version: 24.13.3
+      live-module-updates:
+        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
+        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz(@get-modular/resources@0.2.3)
       node-or-bun:
         specifier: 0.3.0
         version: 0.3.0
@@ -85,6 +104,24 @@ importers:
       '@starter/document':
         specifier: workspace:*
         version: link:../document
+      '@starter/document-contracts':
+        specifier: workspace:*
+        version: link:../document-contracts
+      '@starter/document-gm-contracts':
+        specifier: workspace:*
+        version: link:../document-gm-contracts
+      live-module-updates:
+        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
+        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz(@get-modular/resources@0.2.3)
+
+  packages/document-gm-contracts:
+    dependencies:
+      '@get-modular/assembly':
+        specifier: 'catalog:'
+        version: 0.8.0
+      '@get-modular/core':
+        specifier: 'catalog:'
+        version: 0.8.0
       '@starter/document-contracts':
         specifier: workspace:*
         version: link:../document-contracts
@@ -129,6 +166,10 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
+  '@ef-qualification/document-review-contract@file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz':
+    resolution: {integrity: sha512-mHy6atgfx/YH/z0aHqQ4dd8dR+Zo89T6X9oUG0gay5vQGRP7uR/+e1ihLNNV88/OgWodtV1FGc0qi0YOytuP9w==, tarball: file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz}
+    version: 0.0.0
+
   '@emnapi/core@1.11.2':
     resolution: {integrity: sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA==}
 
@@ -171,6 +212,14 @@ packages:
   '@get-modular/assembly@0.8.0':
     resolution: {integrity: sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+
+  '@get-modular/conformance@0.5.3':
+    resolution: {integrity: sha512-jY4PesoXSNjQcMUkAIsVWArYzwEEujBV/5P3RHcmTvaKhnxb3O+joFZNJ4j1Opmh2yrdL1mnPnHLgAYYMhUwjA==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/assembly': ^0.8.0
+      '@get-modular/core': ^0.8.0
+      '@get-modular/resources': ^0.2.3
 
   '@get-modular/core@0.8.0':
     resolution: {integrity: sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==}
@@ -1242,6 +1291,16 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
+  live-module-updates@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz:
+    resolution: {integrity: sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz}
+    version: 0.3.0
+    engines: {node: 24.22.3 || 26.12.1}
+    peerDependencies:
+      '@get-modular/resources': ^0.2.2
+    peerDependenciesMeta:
+      '@get-modular/resources':
+        optional: true
+
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
     engines: {node: '>=10'}
@@ -1497,6 +1556,8 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
+  '@ef-qualification/document-review-contract@file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz': {}
+
   '@emnapi/core@1.11.2':
     dependencies:
       '@emnapi/wasi-threads': 1.2.2
@@ -1546,6 +1607,12 @@ snapshots:
   '@get-modular/assembly@0.8.0':
     dependencies:
       '@get-modular/core': 0.8.0
+
+  '@get-modular/conformance@0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)':
+    dependencies:
+      '@get-modular/assembly': 0.8.0
+      '@get-modular/core': 0.8.0
+      '@get-modular/resources': 0.2.3
 
   '@get-modular/core@0.8.0': {}
 
@@ -2256,6 +2323,10 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
       type-check: 0.4.0
+
+  live-module-updates@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz(@get-modular/resources@0.2.3):
+    optionalDependencies:
+      '@get-modular/resources': 0.2.3
 
   locate-path@6.0.0:
     dependencies:

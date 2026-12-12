@@ -16,6 +16,10 @@
     "./host": {
       "types": "./dist/composition/run-document.d.ts",
       "import": "./dist/composition/run-document.js"
+    },
+    "./live": {
+      "types": "./dist/composition/live-document.d.ts",
+      "import": "./dist/composition/live-document.js"
     }
   },
   "scripts": {
@@ -25,12 +29,19 @@
   },
   "dependencies": {
     "@starter/document": "workspace:*",
-    "@starter/document-contracts": "workspace:*"
+    "@starter/document-contracts": "workspace:*",
+    "@starter/document-gm-contracts": "workspace:*"
   },
   "peerDependencies": {
     "@get-modular/assembly": "catalog:",
     "@get-modular/core": "catalog:",
-    "@get-modular/resources": "catalog:"
+    "@get-modular/resources": "catalog:",
+    "live-module-updates": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "live-module-updates": {
+      "optional": true
+    }
   },
   "agentTeamsArchitecture": {
     "role": "composition-adapter",

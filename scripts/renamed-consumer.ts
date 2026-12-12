@@ -206,7 +206,7 @@ try {
   ]) {
     await rewrite(path);
   }
-  for (const path of ["packages", "scripts", "tests"]) {
+  for (const path of ["packages", "scripts", "tests", "examples"]) {
     await walk(path);
   }
   await qualifyConsumerInstall(root);

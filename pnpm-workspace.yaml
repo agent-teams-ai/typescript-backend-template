@@ -4,9 +4,15 @@ catalogMode: strict
 catalog:
   '@get-modular/assembly': 0.8.0
   '@get-modular/core': 0.8.0
+  '@get-modular/conformance': 0.5.3
   '@get-modular/resources': 0.2.3
+  'live-module-updates': 0.3.0
+  '@ef-qualification/document-review-contract': 0.0.0
 strictPeerDependencies: true
 autoInstallPeers: true
 minimumReleaseAgeExclude:
   - '@agent-teams/engineering-foundation@4.3.3'
   - '@agent-teams/feature-module-standard@0.4.16'
+overrides:
+  'live-module-updates': https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz
+  '@ef-qualification/document-review-contract': file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz

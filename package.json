@@ -44,7 +44,10 @@
     "docs:find": "agent-teams-docs find --consumer . --profile architecture/foundation/docs-protocol.yaml",
     "docs:info": "agent-teams-docs info --consumer . --profile architecture/foundation/docs-protocol.yaml",
     "docs:new": "agent-teams-docs new --consumer . --profile architecture/foundation/docs-protocol.yaml",
-    "docs:recover": "agent-teams-docs recover --consumer . --profile architecture/foundation/docs-protocol.yaml"
+    "docs:recover": "agent-teams-docs recover --consumer . --profile architecture/foundation/docs-protocol.yaml",
+    "test:live": "node --test tests/document-gm/live-document.test.ts",
+    "plugin:author": "node scripts/plugin-author.ts",
+    "test:plugin-author": "node --test tests/plugin-author.e2e.ts"
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.7.3",
@@ -60,6 +63,10 @@
     "typescript": "7.0.2",
     "@starter/document-contracts": "workspace:*",
     "@starter/document": "workspace:*",
-    "@starter/document-gm": "workspace:*"
+    "@starter/document-gm": "workspace:*",
+    "@starter/document-gm-contracts": "workspace:*",
+    "live-module-updates": "catalog:",
+    "@ef-qualification/document-review-contract": "catalog:",
+    "@get-modular/conformance": "catalog:"
   }
 }

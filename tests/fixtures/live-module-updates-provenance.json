@@ -1,0 +1,12 @@
+{
+  "owner": "agent-teams-ai/live-module-updates",
+  "classification": "qualified private archive; not an npm release",
+  "version": "0.3.0",
+  "source": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+  "retention": "06c1a44ca36638a49e327188693ef32bf227f4bf",
+  "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz",
+  "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+  "integrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
+  "bytes": 32773,
+  "documentation": "https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md"
+}

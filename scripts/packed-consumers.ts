@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { packPackages, packedPackage, readObject, type PackedPackage } from "./artifacts.ts";
@@ -40,6 +40,7 @@ async function qualify(
   const root = join(parent, id);
   await mkdir(root);
   const rootManifest = await readObject(join(repositoryRoot, "package.json"));
+  const nodeTypes = await readObject(join(repositoryRoot, "node_modules/@types/node/package.json"));
   const archives = Object.fromEntries(
     packages.map(({ name, archive }) => [name, `file:${archive}`]),
   );
@@ -52,6 +53,7 @@ async function qualify(
         type: "module",
         packageManager: rootManifest.packageManager,
         dependencies: { ...archives, ...peers },
+        ...(!portable ? { devDependencies: { "@types/node": nodeTypes.version } } : {}),
       },
       null,
       2,
@@ -66,13 +68,32 @@ async function qualify(
       .join("\n")}\n`,
   );
   await qualifyConsumerInstall(root);
+  if (id === "live") {
+    const provenance = await readObject(
+      join(repositoryRoot, "tests/fixtures/live-module-updates-provenance.json"),
+    );
+    assert.equal(peers["live-module-updates"], provenance.url);
+    assert.equal(typeof provenance.integrity, "string");
+    assert.ok(
+      (await readFile(join(root, "pnpm-lock.yaml"), "utf8")).includes(String(provenance.integrity)),
+    );
+  }
   const report = await runPnpm(["list", "--prod", "--depth", "Infinity", "--json"], root);
   const parsed: unknown = JSON.parse(report.stdout);
   assert.deepEqual(
     dependencyNames(parsed),
     [...Object.keys(archives), ...Object.keys(peers)].toSorted(),
   );
-  await copyFile(join(repositoryRoot, "tests/consumers", `${id}.ts`), join(root, "consumer.ts"));
+  const consumer = id === "live" ? "consumers/consumer.ts" : "consumer.ts";
+  if (id === "live") {
+    await mkdir(join(root, "consumers"));
+    await mkdir(join(root, "fixtures"));
+    await copyFile(
+      join(repositoryRoot, "tests/fixtures/live-authority.ts"),
+      join(root, "fixtures/live-authority.ts"),
+    );
+  }
+  await copyFile(join(repositoryRoot, "tests/consumers", `${id}.ts`), join(root, consumer));
   await writeFile(
     join(root, "tsconfig.json"),
     `${JSON.stringify(
@@ -87,10 +108,11 @@ async function qualify(
           noUncheckedIndexedAccess: true,
           skipLibCheck: false,
           noEmit: true,
-          types: [],
+          types: portable ? [] : ["node"],
+          allowImportingTsExtensions: true,
           verbatimModuleSyntax: true,
         },
-        files: ["consumer.ts"],
+        files: [consumer],
       },
       null,
       2,
@@ -110,7 +132,30 @@ async function qualify(
   if (portable) {
     await copyFile(join(repositoryRoot, "tests/consumers/portable-hook.ts"), hook);
   }
-  await runNode([...(portable ? ["--import", hook] : []), join(root, "consumer.ts")], root);
+  await runNode([...(portable ? ["--import", hook] : []), join(root, consumer)], root);
+  if (id === "contracts") {
+    await writeFile(
+      join(root, "consumer.ts"),
+      [
+        'import type { DocumentStore, RenameDocument } from "@starter/document-contracts";',
+        'const narrower: (value: RenameDocument & { readonly title: "Only" }) => Promise<never> = () => Promise.reject();',
+        'export const invalid: DocumentStore = { load: () => Promise.resolve({ status: "empty" }), renameIfRevision: narrower };',
+      ].join("\n"),
+    );
+    const refused = await runNode(
+      [
+        join(repositoryRoot, "node_modules/typescript/bin/tsc"),
+        "--project",
+        join(root, "tsconfig.json"),
+        "--pretty",
+        "false",
+      ],
+      root,
+      [1],
+    );
+    assert.match(refused.stdout, /TS2322/u);
+    assert.match(refused.stdout, /renameIfRevision|Only/u);
+  }
   process.stdout.write(
     `${id}: native archive, frozen install, declarations, runtime and closure PASS\n`,
   );
@@ -122,12 +167,18 @@ try {
   const contracts = packedPackage(packages, "document-contracts");
   const feature = packedPackage(packages, "document");
   const gm = packedPackage(packages, "document-gm");
+  const gmContracts = packedPackage(packages, "document-gm-contracts");
   const peers: Record<string, string> = {};
   const manifest = await readObject(join(repositoryRoot, "packages/document-gm/package.json"));
   if (typeof manifest.peerDependencies !== "object" || manifest.peerDependencies === null) {
     throw new Error("The GM adapter must declare its compatible peers.");
   }
   for (const name of Object.keys(manifest.peerDependencies)) {
+    // A static consumer deliberately has no live runtime. Its selected public
+    // entry and declarations must work without the optional peer installed.
+    if (name === "live-module-updates") {
+      continue;
+    }
     const installed = await readObject(join(repositoryRoot, "node_modules", name, "package.json"));
     if (typeof installed.version !== "string") {
       throw new Error(`Missing installed peer version: ${name}`);
@@ -136,7 +187,31 @@ try {
   }
   await qualify(root, "contracts", [contracts], {}, true);
   await qualify(root, "plain", [contracts, feature], {}, true);
-  await qualify(root, "gm", [contracts, feature, gm], peers, false);
+  await qualify(
+    root,
+    "gm-contracts",
+    [contracts, gmContracts],
+    {
+      "@get-modular/assembly": peers["@get-modular/assembly"] ?? "",
+      "@get-modular/core": peers["@get-modular/core"] ?? "",
+    },
+    false,
+  );
+  await qualify(root, "gm", [contracts, gmContracts, feature, gm], peers, false);
+  const live = await readObject(
+    join(repositoryRoot, "tests/fixtures/live-module-updates-provenance.json"),
+  );
+  assert.equal(typeof live.url, "string");
+  await qualify(
+    root,
+    "live",
+    [contracts, gmContracts, feature, gm],
+    {
+      ...peers,
+      "live-module-updates": String(live.url),
+    },
+    false,
+  );
 } finally {
   await rm(root, { recursive: true, force: true });
 }

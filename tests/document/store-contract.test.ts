@@ -3,73 +3,44 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { declareModule } from "@get-modular/assembly";
+import { checkNamespaces, runContractSuite } from "@get-modular/conformance";
 import { createDocument } from "@starter/document";
-import { createMemoryDocumentStore } from "@starter/document/memory";
 import { createFileDocumentStore } from "@starter/document/node";
 import type { DocumentStore } from "@starter/document-contracts";
+import { StoreCapability } from "@starter/document-gm-contracts";
+import { createDocumentStoreFake, documentStoreSuite } from "./store-contract.ts";
 
 const adapters: Readonly<Record<string, (path: string) => DocumentStore>> = {
-  memory: () => createMemoryDocumentStore(),
+  "memory-reference": () => createDocumentStoreFake(),
   file: (path) => createFileDocumentStore(path),
 };
 
 for (const [name, createStore] of Object.entries(adapters)) {
-  await test(`${name}: the store snapshots a mutable command before deferring work`, async (context) => {
-    const root = await mkdtemp(join(tmpdir(), "starter-command-snapshot-"));
-    context.after(() => rm(root, { recursive: true, force: true }));
-    const store = createStore(join(root, "document.json"));
-    const command = { title: "Accepted input", expectedRevision: 0 };
-    const pending = store.renameIfRevision(command);
-    command.title = "Changed after invocation";
-    command.expectedRevision = 50;
-    assert.deepEqual(await pending, {
-      status: "saved",
-      document: { title: "Accepted input", revision: 1 },
-    });
-    assert.deepEqual(await store.load(), {
-      status: "found",
-      document: { title: "Accepted input", revision: 1 },
-    });
+  const declaration = declareModule({
+    moduleId: "starter/document-store",
+    implementationId: `starter/document-store/${name}`,
+    owner: { authority: "starter", path: ["document-store"] },
+    provides: [StoreCapability.provide()],
+    slots: [],
   });
-
-  await test(`${name}: the same public contract rejects stale writes and retains one successor`, async (context) => {
-    const root = await mkdtemp(join(tmpdir(), "starter-store-contract-"));
-    context.after(() => rm(root, { recursive: true, force: true }));
-    const api = createDocument(createStore(join(root, "document.json")));
-    assert.deepEqual(await api.read(), { status: "empty" });
-    assert.deepEqual(await api.rename({ title: "  ", expectedRevision: 0 }), {
-      status: "invalid",
-      field: "title",
-    });
-    assert.deepEqual(await api.rename({ title: "First", expectedRevision: -1 }), {
-      status: "invalid",
-      field: "expectedRevision",
-    });
-    assert.deepEqual(await api.read(), { status: "empty" });
-
-    const initial = await api.rename({ title: " First ", expectedRevision: 0 });
-    assert.ok(initial.status === "saved");
-    assert.deepEqual(initial.document, { title: "First", revision: 1 });
-    Reflect.set(initial.document, "title", "mutated outside the adapter");
-    assert.deepEqual(await api.read(), {
-      status: "found",
-      document: { title: "First", revision: 1 },
-    });
-    assert.deepEqual(await api.rename({ title: "Stale", expectedRevision: 0 }), {
-      status: "conflict",
-      actualRevision: 1,
-    });
-
-    const concurrent = await Promise.all([
-      api.rename({ title: "Next A", expectedRevision: 1 }),
-      api.rename({ title: "Next B", expectedRevision: 1 }),
-    ]);
-    assert.deepEqual(concurrent.map((result) => result.status).toSorted(), ["conflict", "saved"]);
-    const snapshot = await api.read();
-    assert.ok(snapshot.status === "found");
-    assert.equal(snapshot.document.revision, 2);
-    assert.ok(["Next A", "Next B"].includes(snapshot.document.title));
-  });
+  checkNamespaces({ namespace: "starter", declarations: [declaration] });
+  runContractSuite(
+    documentStoreSuite,
+    {
+      name,
+      declaration,
+      create: async ({ resources }) => {
+        const root = await resources.setup({
+          name: "store-case-directory",
+          setup: () => mkdtemp(join(tmpdir(), "starter-store-contract-")),
+          cleanup: (directory) => rm(directory, { recursive: true, force: true }),
+        });
+        return createStore(join(root, "document.json"));
+      },
+    },
+    test,
+  );
 }
 
 await test("invalid input is rejected before the application calls storage", async () => {

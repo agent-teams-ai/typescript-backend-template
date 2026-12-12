@@ -3,7 +3,7 @@ import test from "node:test";
 import { assemblyFor, declareModule, implement } from "@get-modular/assembly";
 import { createMemoryDocumentStore } from "@starter/document/memory";
 import { documentEntry, type DocumentCapabilities } from "@starter/document-gm";
-import { runDocument } from "@starter/document-gm/host";
+import { borrowedStoreInput, runDocument } from "@starter/document-gm/host";
 
 await test("the GM Host snapshots a mutable command before preparation", async () => {
   const store = createMemoryDocumentStore();
@@ -33,7 +33,7 @@ await test("two GM activations borrow the same Host-owned store and preserve its
   });
 });
 
-await test("missing required store wiring is refused before any factory executes", async () => {
+await test("missing or wrong required store wiring is refused before any factory executes", async () => {
   let factoryCalls = 0;
   const probe = implement<DocumentCapabilities>()(
     declareModule({
@@ -55,5 +55,21 @@ await test("missing required store wiring is refused before any factory executes
     inputs: {},
   });
   assert.equal(result.status, "failed");
+  assert.equal(factoryCalls, 0);
+  const wrong = await assemblyFor<DocumentCapabilities>().prepare({
+    profileId: "test/wrong-store",
+    modules: [documentEntry, probe],
+    roots: { document: documentEntry, probe },
+    inputs: { store: borrowedStoreInput },
+    bindings: [
+      {
+        consumerImplementationId: "starter/document/portable",
+        slotId: "store",
+        providerImplementationIds: ["test/probe/default"],
+      },
+    ],
+  });
+  assert.ok(wrong.status === "failed");
+  assert.equal(wrong.error.code, "assembly.prepare.core-rejected");
   assert.equal(factoryCalls, 0);
 });

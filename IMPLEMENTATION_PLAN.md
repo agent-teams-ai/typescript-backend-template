@@ -64,6 +64,19 @@ end. This increment continues PR #7 and preserves its native copy/Docs work.
 Estimated added/changed handwritten runtime and tooling: 450–650 LOC; meaningful
 consumer/E2E checks: 300–500 LOC; maintained guidance: 250–400 LOC. Complexity 6/10,
 expected reliability after qualification 8/10, confidence 8/10 (planning judgments).
+Independent implementation reviews added native GM contract suites and a bounded
+CMS adoption check in the existing architecture route. The check binds retained
+whole-document bytes, adopted scope and paths to the actual FMS/package inventory,
+and verifies the real required command chain. Rejecting controls cover pin/byte
+drift, undeclared GM adoption, invalid exceptions, missing mappings and no-op or
+failure-masking command changes. It does not replace FMS/Foundation import rules.
+
+The original required Node 24.22.3/26.12.1 jobs retain their identities. The same
+CI workflow also runs current consumer patches 24.24.0/26.15.0 with the original
+qualified Docs controller explicitly selected. The required Node 26.12.1 lane
+additionally executes the independent plugin author with its separate pinned
+pnpm and native tool installer, retaining positive and rejecting evidence.
+
 No production Host integration, public EF/LMU release, database deployment, new
 synchronization framework or broad upstream refactor is included. Preserve the
 qualified managed Docs controller; evaluate runtime updates separately from its
@@ -126,9 +139,9 @@ and final required-check semantics remain unchanged.
 
 Delivery also requires the existing genuine Central census, first hosted Docs
 admission and additive remote protection readback. Central #604 supplied the
-native three-file inventory handoff repair; it did not produce a census. The
-latest scheduled observer still cannot prove complete private-repository
-visibility. A separate full-fleet audit selects a later Agent Runtime nightly
+native three-file inventory handoff repair; it did not produce a census. The earlier scheduled observer could not prove complete private-repository
+visibility; the later successful attempt and current handoff are recorded in
+BOOTSTRAP.md. A separate full-fleet audit selects a later Agent Runtime nightly
 Docs run with the same job prefix as its canonical push. Its minimal correction
 belongs to Runtime's nightly caller and existing contract tests; Runtime's
 explicit owner pause currently prevents applying it. Neither observation is

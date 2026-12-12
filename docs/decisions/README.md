@@ -13,3 +13,5 @@ MADR-compatible decision records capture durable architectural choices, their co
 ## Accepted decisions
 
 - [ADR-0001: Portable library and optional composition](0001-portable-library-and-optional-composition.md)
+
+- [ADR-0002: Explicit module contracts and qualified live and plugin profiles](0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md)
