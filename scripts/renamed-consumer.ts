@@ -35,8 +35,8 @@ const [destination, requestedProject, requestedScope] = copyArguments;
 const managedSource = await inspectManagedCopySource();
 
 const authoringPath = ".docs-protocol/document-authoring.yaml";
-const indexPath = "docs/decisions/README.md";
-const createdDocs = [authoringPath, indexPath];
+const indexPaths = ["docs/README.md", "docs/decisions/README.md"];
+const createdDocs = [authoringPath, ...indexPaths];
 if (managedSource !== undefined) {
   createdDocs.unshift(managedSource.skillPath);
 }
@@ -57,8 +57,10 @@ const sourcePlan = await docsInitPlan({
   ownerId: "architecture",
 });
 // Native init owns its fixed targets. The managed owner has already checked its
-// exact skill and route; only those assets and the consumer-owned ADR index differ.
-const sourceConflicts = new Map([[indexPath, "PORTABLE_BOOTSTRAP_CONFLICT"]]);
+// exact skill and route; only those assets and the consumer-owned indexes differ.
+const sourceConflicts = new Map<string, string>(
+  indexPaths.map((path) => [path, "PORTABLE_BOOTSTRAP_CONFLICT"]),
+);
 if (managedSource !== undefined) {
   sourceConflicts.set(managedSource.skillPath, "PORTABLE_BOOTSTRAP_CONFLICT");
   sourceConflicts.set("AGENTS.md", "PORTABLE_BOOTSTRAP_INVALID_AGENTS_MARKERS");
@@ -72,11 +74,16 @@ assert.ok(
           file.ownership === (file.path === "AGENTS.md" ? "managed-block" : "create-only") &&
           file.writeState === "blocked"),
     ) &&
-    sourcePlan.issues.every((issue) => sourceConflicts.get(issue.path) === issue.code) &&
-    (await lstat(join(repositoryRoot, indexPath))).isFile(),
+    sourcePlan.issues.every((issue) => sourceConflicts.get(issue.path) === issue.code),
   "Portable Docs source contains unreviewed bootstrap changes.",
 );
-const indexBytes = await readFile(join(repositoryRoot, indexPath));
+const indexes = await Promise.all(
+  indexPaths.map(async (path) => {
+    const target = join(repositoryRoot, path);
+    assert.ok((await lstat(target)).isFile());
+    return { path, bytes: await readFile(target) };
+  }),
+);
 
 if (destination !== undefined) {
   assert.ok(isAbsolute(destination), "The copy destination must be absolute.");
@@ -256,10 +263,12 @@ try {
   assert.equal(initReceipt.planDigest, initPlan.planDigest);
   assert.deepEqual(initReceipt.issues, []);
   process.stdout.write(`${JSON.stringify({ projectId, docsInitReceipt: initReceipt })}\n`);
-  // Explicit reachability is consumer-owned. Preserve this exact reviewed index
+  // Explicit navigation is consumer-owned. Preserve these exact reviewed indexes
   // after native init; native state, receipts and journals never enter this edit.
-  await writeFile(join(root, indexPath), indexBytes);
-  assert.deepEqual(await readFile(join(root, indexPath)), indexBytes);
+  for (const index of indexes) {
+    await writeFile(join(root, index.path), index.bytes);
+    assert.deepEqual(await readFile(join(root, index.path)), index.bytes);
+  }
   await runPnpm(["clean"], root);
   await runPnpm(["exec", "stack-toolchain", "fix", "--", ...rewrittenSources], root);
   await runPnpm(["quality:topology:write"], root);
