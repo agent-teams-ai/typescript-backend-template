@@ -10,6 +10,65 @@ Central census, first hosted managed admission and remote enforcement remain
 separate owner gates.
 Owner requests: 11 December 2026; readiness and maintenance review on 12 December 2026.
 
+## Complete architecture and executable profiles — 12 December 2026
+
+Owner request: make this starter a complete, understandable basis for agents,
+including current shared module/plugin/update capabilities, and qualify it end to
+end. This increment continues PR #7 and preserves its native copy/Docs work.
+
+### Bounded implementation
+
+1. Adopt a source-pinned Consumer Module Standard through ADR-0002. Separate the
+   GM descriptors from the implementation into `document-gm-contracts`; keep the
+   semantic `document-contracts` package free of GM. Use readonly function ports,
+   named capability maps and original structured preparation/activation outcomes.
+2. Add the optional `document-gm/live` preparation adapter over the actual private
+   LMU 0.3.0 retained artifact and GM Resources. The Host supplies state and update
+   authority. Keep LMU's native publication, drain, refusal, cleanup and recovery
+   handles available; do not introduce another coordinator, registry or lease owner.
+3. Add an independent two-file plugin author and a command that uses the retained,
+   exact EF qualified standalone kit. Preserve its Linux x64 / Node 26.12.1 /
+   pnpm 11.20.0 profile and original artifact/signature/Host tests. The kit is an
+   inert test input, outside production package archives and dependencies.
+4. Make AGENTS a short entry route and the existing owner guide the decision path:
+   applicable foundation owners, contracts, state/pending work, permissions,
+   resources/cancellation, update/recovery, and optional database/offline/UI profiles.
+   Current upstream links provide navigation; manifests and exact provenance bind
+   executed versions. Do not copy another capability catalog into the template.
+5. Extend actual FMS/source/quality ownership, native packed consumers, the fresh
+   renamed-copy route and CI. Preserve required gates and genuine managed admission;
+   do not convert missing authorization or a skipped job into qualification.
+
+### Acceptance and review
+
+- A fresh contract-only installed consumer resolves no Document implementation or
+  Host. The portable semantic consumer resolves no GM or Node dependency. A too-
+  narrow storage adapter is rejected by the real strict compiler.
+- A useful A invocation remains held while B publishes and accepts a new call;
+  canonical store state survives. Incompatible input is refused before acquisition.
+  The old scope releases only after its in-flight work settles. Native authority
+  conformance and cleanup/close outcomes remain visible.
+- A copied independent author compiles against only its semantic contract, builds
+  and signs an actual artifact, and executes the owner kit's installed semantic,
+  live update, disable/remove and separate-process restart checks. A deliberately
+  changed author is rejected by the semantic oracle. No producer source checkout
+  supplies the author or Host at execution time.
+- Both existing Node consumer lanes run the complete native template gate. The
+  plugin profile has its own explicit qualified toolchain and required successful
+  run; ordinary tests do not count it as a skipped success. A permanent renamed
+  copy retains all maintained examples, artifacts and commands with its own identity.
+- Independent review covers contracts/ownership, implementation and final executed
+  evidence. Repeat review/fix/verification for actionable findings. Report exact
+  source and hosted results, including unresolved external authority separately.
+
+Estimated added/changed handwritten runtime and tooling: 450–650 LOC; meaningful
+consumer/E2E checks: 300–500 LOC; maintained guidance: 250–400 LOC. Complexity 6/10,
+expected reliability after qualification 8/10, confidence 8/10 (planning judgments).
+No production Host integration, public EF/LMU release, database deployment, new
+synchronization framework or broad upstream refactor is included. Preserve the
+qualified managed Docs controller; evaluate runtime updates separately from its
+source-bound receipt rather than silently changing the cohort.
+
 ## Current readiness correction — 12 December 2026
 
 The new review checks first use, copy boundaries, released tool provenance,
