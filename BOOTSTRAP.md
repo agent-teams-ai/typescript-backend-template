@@ -401,13 +401,15 @@ semantic refusal and the real selection/configuration/update/custody evidence.
 The compiled Host's orderly restart does not certify durability for the new
 in-memory project owner; each profile keeps its own claims.
 
-The current EF owner delivered [#99](https://github.com/agent-teams-ai/extension-foundation/pull/99) after this retained cohort.
-Its [two-domain integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project)
-adds independent Review/Quota execution and bounded dependency-aware authoring.
-The local archive and provenance still bind the earlier one-executable-domain
-packet. The [current adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
-owns the remaining refresh and independent installed-consumer proof; do not
-rewrite the older qualification receipts or infer newer support from these links.
+The retained cohort now selects the exact EF [#100](https://github.com/agent-teams-ai/extension-foundation/pull/100)
+packet, following [#99](https://github.com/agent-teams-ai/extension-foundation/pull/99).
+Its pinned project guide and the [current two-domain reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project)
+describe independent Review/Quota execution. The native plugin gate observes
+old-executable compatibility, independent lifecycle and the bounded
+`strip-ansi-v1` dependency profile. The upstream PostgreSQL reconstruction
+and scale qualification is provider evidence, not a template durability claim.
+The [adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
+retains original source/receipt identities and the actual delivery status.
 
 At the 13 December source review, LMU 0.5.0 adds a source-qualified browser
 authority while the recorded published release remains 0.4.0. The root's 0.4.0

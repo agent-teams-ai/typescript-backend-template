@@ -2,14 +2,37 @@
 
 ## Current EF multi-plugin adoption — 13 December 2026
 
-**Status: OPEN — source impact review, not template execution evidence.**
-The retained baseline is [Template #8](https://github.com/agent-teams-ai/typescript-foundation-template/pull/8)
-at `9607f88c953e607d1a61fabf6ed307898ee99ceb`. Its existing provenance selects EF
+**Status: OPEN — matched successor and executable acceptance implemented;
+exact native template qualification and merge remain required.**
+The historical baseline is [Template #8](https://github.com/agent-teams-ai/typescript-foundation-template/pull/8)
+at `9607f88c953e607d1a61fabf6ed307898ee99ceb`. Its provenance selected EF
 `246fb4b1fd34623d2733ad72d7640e7318384c5d`, which includes EF #96 and #98.
 Do not discard that successful one-executable-domain evidence or mix private
 `0.0.0` archives from different cohorts.
 
-### Observed delta and scope
+### Selected successor: EF #100
+
+The owner merged [#100](https://github.com/agent-teams-ai/extension-foundation/pull/100)
+at `7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d`. Its actual-main CI, Package
+conformance, Plugin qualification and Docs workflows all succeeded.
+The [source-bound package run](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49129526105)
+produced artifact `16683276057`, ZIP SHA-256
+`5d25ab8198da8b32b30cae73b6312ff1bd7764a328273a6a24f35455dbf0ebc4`.
+The original ZIP and retained kit were verified; 39 manifest-listed
+archive/file digests match. A read-only GitHub transfer independently verified
+both digests; the resulting Git blob matches the original local kit.
+The [new exact provenance](tests/fixtures/plugin-author/provenance.json) binds
+the retained kit and unchanged contract image. Provider PostgreSQL
+reconstruction and scale results remain provider-only observations.
+
+The implemented acceptance now observes both independent domains, the original
+old archive/contract identity with a newly signed envelope, the exact
+dependency closure and a forbidden runtime-import refusal. The disposable
+copy also exercises native Foundation Plan/review/Apply, two new package
+boundaries, the Export read port and the independent CSV library. These are
+source changes until the native exact-head runs succeed.
+
+### Historical #99 observation and scope
 
 EF [#99](https://github.com/agent-teams-ai/extension-foundation/pull/99) merged at
 `4e094b3437f9c585a8447b9b43cb8974374570f9`. Its actual-main
@@ -20,7 +43,7 @@ nonexpired artifact `16679091837` (`qualified-extension-packages`),
 ZIP digest `sha256:e28c0ffd7a16815a467c3613e6224576e1be011ca981f0cb1ad5b82374972f18`.
 The original provider ZIP was downloaded and its SHA-256 matched GitHub.
 The previous original ZIP (artifact `16647558246`) was also downloaded and
-matched its retained provenance. The template still references that older kit. The new provider
+matched its retained provenance. At this earlier observation the template still referenced that older kit. The new provider
 [reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project) adds two useful owner domains
 and a shared inert artifact, preserved old artifact compatibility evidence
 and an opt-in pinned dependency authoring profile. It does not qualify a
@@ -63,7 +86,7 @@ requires installed-consumer coverage, and retains the original CMS routes
 while checking additional FMS-declared composition through native layout.
 New positive/refusing controls cover growth, cleanup preflight and missing
 consumer registration; the additional root exercises the native CMS path.
-This is not yet a full second-feature installed qualification.
+The later growth increment adds the real second feature/library scenario; its exact-head execution is recorded separately.
 No new resolver, generator, runtime framework, policy engine or owner registry.
 
 ### Required adoption steps

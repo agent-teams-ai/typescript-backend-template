@@ -181,20 +181,24 @@ cd /absolute/new-plugin-host
 ```
 
 Edit its ordinary `src/` and connect the project-owned selection, configuration,
-state, authority and resource ports. The [retained packet's exact guide](https://github.com/agent-teams-ai/extension-foundation/blob/246fb4b1fd34623d2733ad72d7640e7318384c5d/fixtures/composed-review-consumer/README.md)
+state, authority and resource ports. The [retained packet's exact guide](https://github.com/agent-teams-ai/extension-foundation/blob/7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d/fixtures/composed-review-consumer/README.md)
 explains the graph actually supplied by this template. `check` and `build`
 compile that source; its executed selected-plan/update/custody journey is recorded
-separately by `test:plugin-author`. The graph executes Review; Quota metadata is
-checked, while scheduler behavior remains in the separate author conformance.
-Use the supplied packet rather than copying the compiled qualification Host.
+separately by `test:plugin-author`. The selected EF #100 packet contains independent
+Review and Quota domains and a shared inert dependency. The native gate checks
+sibling independence, old executable/declaration compatibility with a reissued
+signed envelope, and the opt-in locked `strip-ansi-v1` dependency profile.
+The default template author stays semantic-contract-only. For the optional
+dependency profile use the retained kit's native `review-author.mjs` command with
+`--dependency-profile strip-ansi-v1`; the exact owner guide owns its flags and
+scope. Do not add another plugin coordinator or general npm loader.
 
 The [current EF two-domain guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project)
-now describes independent Review and Quota execution. The retained kit above
-predates that increment; its single-Review project evidence does not qualify
-multi-domain execution, old-artifact compatibility in the new graph or the
-new optional npm dependency authoring profile. Follow the
-[open cohort adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
-before selecting that newer packet. Do not add a second plugin coordinator.
+is a separate moving owner reference. EF #100 also has a provider-only PostgreSQL
+reconstruction qualification; the template's Node journey does not establish
+that production durability guarantee. See the
+[cohort adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
+for source-bound evidence and delivery status.
 
 The [owner guide](docs/owners/starter.md#use-the-complete-supported-lifecycle)
 explains state, grants, effects, cancellation, resource custody and migrations.
@@ -213,8 +217,8 @@ reduced facade would hide the operation and recovery contracts agents need.
 | `pnpm test:plugin-author` | The independent semantic author and exact private EF author-kit journey |
 | `pnpm plugin:author --output PATH --node PATH --pnpm PATH` | Retain an editable independent author project, its isolated kit and newly executed artifact evidence |
 | `pnpm test:boundaries` | Native source policy rejects forbidden portable/root imports and missing source/package ownership |
-| `pnpm test:rename` | Disposable native managed-to-portable or portable copy, real runtime checks and a damaged managed-asset refusal |
-| `pnpm template:copy -- DESTINATION PROJECT_ID @scope/` | The same native copy path, retaining a successful permanent project at an absent absolute destination |
+| `pnpm test:rename` | Native disposable copy, damaged managed-asset refusal, native Foundation scaffold and independent feature/library growth |
+| `pnpm template:copy -- DESTINATION PROJECT_ID @scope/` | Native copy and baseline checks, retaining a permanent project without the disposable growth fixture |
 | `pnpm check` / `pnpm sdk:check` | Complete ordinary source/consumer/copy route; the isolated plugin author gate is separate |
 | `pnpm sdk:pack` | Clean compiler output and actual native package archives |
 | `pnpm docs:find -- --text document` | Portable Docs discovery before reading or changing an owned document |
