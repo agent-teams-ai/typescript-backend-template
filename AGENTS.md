@@ -7,6 +7,14 @@ Follow the canonical
 [Engineering Quality Standard](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md)
 and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#new-repository-bootstrap).
 
+Before placing new code, read the [feature-to-library decision path](docs/owners/starter.md#choose-a-feature-module-or-library)
+and the [Document feature card](packages/document/src/features/document/README.md).
+Apply the original [library-first rule](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#library-first-design-and-deliberate-evolution),
+[FMS hierarchy and extraction rules](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/feature-module-standard/README.md)
+and [contract-first module/plugin authoring](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#contract-first-module-and-plugin-authoring).
+Use [the concrete growth recipe](docs/owners/starter.md#add-a-second-feature-and-extract-a-library)
+to update actual ownership, public exports, dependency facts and installed consumers.
+
 **Live-update-first:** read the
 [owned rule and executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here)
 before applicable module work. Select the [actual execution profile](docs/owners/starter.md#choose-the-work-and-profile)

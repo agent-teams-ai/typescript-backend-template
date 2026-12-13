@@ -1,15 +1,78 @@
 # TypeScript Foundation starter — implementation plan
 
-Status: the modular starter and its managed Docs admission are delivered through
-[PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
-and [Central #611](https://github.com/agent-teams-ai/.github/pull/611).
-The [current EF adoption](#receiver-free-ef-author-cohort--13-december-2026)
-updates the separately qualified author kit. Earlier sections retain their dated
-source and executed evidence. Remote identity/Actions enforcement remains a
-separate administrative operation.
-Owner requests: 11 December 2026; readiness and maintenance reviews on 12–13 December 2026.
+## Current modularity and plugin refresh — 13 December 2026
+
+Owner request: recheck current organization rules, FMS/CMS, reusable libraries,
+SOLID/Clean Architecture/DRY/DDD and actively evolving plugin contracts. Make the
+starter easy for an agent to extend, with direct links to the actual owners.
+
+Delivered baseline: [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7),
+template main `8527179c373237981e805ab771e22079809329f6`, with actual Node 24/26,
+installed-consumer, copy and plugin checks. Central
+[PR #611](https://github.com/agent-teams-ai/.github/pull/611) admitted and bound that
+exact source at `36b1c64d235cfe5a1e9b3474dc35aed63e9b1611`. The dated sections below
+retain their original evidence and do not qualify this follow-up before execution.
+
+### Findings and bounded changes
+
+1. **Preserve the complete native FMS facts.** The current decoder and adapter
+   drop feature-use edges, republications and ownership surfaces before calling
+   the public checker. Missing `useEdges` lets it omit its undeclared-use check.
+   Forward applicable facts, represent an empty graph explicitly, and qualify a
+   temporary two-feature fixture through this same adapter. Distinguish public
+   black-box tests from feature-owned tests. Reuse FMS; no second rule engine.
+2. **Use the currently qualified EF author artifact.** Parallel
+   [PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+   delivered main `718b97aa249d9fcc7f5269845e8e0a8a4d283757` with EF source
+   `246fb4b1fd34623d2733ad72d7640e7318384c5d`
+   ([run 49047313705](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49047313705)).
+   Preserve its original kit, contract bytes and provenance; the kit and contract
+   are byte-identical to the previously reviewed `27c744b` artifact. Extend the
+   existing adapter/E2E with receiver-free callback controls and the native
+   editable project journey on LMU 0.4.0. Retain its output and explain its
+   supported route without writing another Host. Public EF publication remains
+   separate. [PR #10](https://github.com/agent-teams-ai/typescript-foundation-template/pull/10)
+   already corrected the inert-project description; preserve that correction and
+   make the project entrypoint and native evidence explicit in this increment.
+3. **Teach the normal feature-to-library path.** Strengthen AGENTS/README and the
+   existing owner guide. Distinguish a cohesive feature, private sub-feature,
+   sibling feature, reusable library, GM assembly seam and installed extension.
+   Explain a second capability through public contracts, inward dependencies,
+   a declared graph and existing composition. State library-first reuse and
+   contract/implementation separation at independent consumption seams. Use one
+   semantic-owner feature card and original organization/FMS/CMS/EF references.
+4. **State release boundaries accurately.** Keep root LMU 0.4.0 while source-
+   qualified 0.5.0/browser lacks its published-artifact receipt. Link the actual
+   browser/desktop profile and publication prerequisite. Preserve FMS/CMS pins
+   with unchanged normative bytes and current qualified Foundation/FMS/Stack.
+
+### Verification and delivery
+
+- Exercise the real FMS adapter: missing/undeclared graph refusals, declared-use
+  success and applicable visibility/republication/test ownership checks.
+- Run the current EF kit with independent source, changed-author refusal,
+  installed live/disable/remove/restart and project-source journey. Prove a
+  receiver-bound callback is rejected by the actual strict compiler.
+- Reuse Docs authoring, metadata and owners. Review links and examples against
+  actual source; preserve historical receipts and accepted decisions.
+- Run focused checks, the complete consumer gate, installed packages and a real
+  renamed copy. Run the explicit plugin gate separately. Preserve both required
+  Node job identities and hosted Docs qualification.
+- Review implementation and evidence independently, fix material findings and
+  deliver one coherent PR. Existing administrative identity/Actions follow-up
+  stays separate; no protections, bypass or credentials changes.
+
+Estimate: 120–250 handwritten tooling/config LOC, 120–240 meaningful regression/
+E2E LOC and 180–300 guidance LOC; original provider artifact bytes are separate.
+Complexity 5/10, expected reliability 8/10, confidence 8/10. Out of scope: new
+production features, database/browser deployment, public EF publication, new
+registries/updaters/permission stores, generators or cross-repository rewrite.
 
 ## Receiver-free EF author cohort — 13 December 2026
+
+Delivered by [PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9).
+This dated adoption record is retained; the current follow-up above extends its
+runner, tests and guidance without replacing its qualified artifact cohort.
 
 Current baseline: [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
 delivered source `8527179c373237981e805ab771e22079809329f6`; both complete Node
@@ -65,6 +128,20 @@ Verify the description against the original CLI and installed evidence, retain
 independent review, and require the unchanged hosted checks plus resulting-main
 verification. The original kit, locks, runner and qualification assertions remain
 unchanged; this correction introduces no new installation or product guarantee.
+
+## Historical baseline before PR #7
+
+Status at that checkpoint: template setting enabled; PR #5 and PR #6 delivered the published
+Foundation/FMS scaffold correction and native portable copy route. Complete
+post-main Node 24/26 checks and engineering inspection passed at
+`91a75ad997008478355255958a745a7ff3f30049`. This increment includes a source-bound
+native Plan/Apply/Check for the qualified successor Docs cohort and reuses native
+ownership for disposable and persistent portable copies. Hosted execution and
+remote enforcement have their separate owner requirements. See the
+[current readiness checkpoint](#current-readiness-correction--12-december-2026)
+and [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+for the associated source and hosted results.
+Owner requests: 11 December 2026; readiness and maintenance review on 12 December 2026.
 
 ## Complete architecture and executable profiles — 12 December 2026
 

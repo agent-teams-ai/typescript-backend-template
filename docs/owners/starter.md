@@ -44,6 +44,51 @@ resource custody and supported old/new readers or writers. Make the intended
 success, rejection and recovery observable in the selected profile. Resolve a
 public contract or durable migration with its owner before code depends on it.
 
+## Choose a feature, module or library
+
+A feature groups behavior with one semantic owner. A package defines a reuse and
+delivery boundary. A GM module defines a composition boundary. These units need
+not correspond one-to-one: Document is one feature with four separately consumed
+package surfaces and one GM implementation. Its [feature card](../../packages/document/src/features/document/README.md)
+records that ownership once; the package split does not create four bounded contexts.
+
+Apply the organization's [library-first rule](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#library-first-design-and-deliberate-evolution):
+a concern expected to serve several projects starts as an owned library with a
+concrete contract and representative independent consumers. Do not wait for
+product-local copies to spread. Within one context, extract a shared abstraction
+when another real consumer or a concrete repeated need establishes the same
+semantics. Similar-looking code across different owners is insufficient.
+
+| Boundary | Select it when | Concrete next step |
+| --- | --- | --- |
+| Existing feature | Behavior shares its invariants, state and reason to change | Add a use case, domain rule or private helper inside that feature |
+| Sub-feature | A cohesive part moves with its parent and remains private to it | Declare the child and expose needed contracts through the parent's republication |
+| Sibling feature | A capability has its own owner, invariants or lifecycle | Publish its narrow contracts and declare visible dependency edges |
+| Reusable library | A known cross-project concern or independent consumer needs the same behavior | Give one owner the contract, package exports, migration route and installed-consumer proof |
+| GM module | Implementations are selected independently, or resources/lifecycle need an explicit seam | Add an inert declaration, implementation entry, group membership and independent wiring oracle |
+| EF plugin | An extension is independently packaged or installed under a Host contract | Use the existing artifact/contribution path and qualify the actual Host integration |
+
+Apply [Clean Architecture](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#clean-architecture-and-ownership),
+[SOLID](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#solid-in-practical-terms)
+and [DDD/DRY](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#ddd-and-dry)
+at these concrete Document boundaries:
+
+| Practice | Example to preserve |
+| --- | --- |
+| SRP and inward dependencies | `normalizeTitle` owns title rules; `createDocument` coordinates the use case; storage owns IO; the Host selects and closes resources |
+| OCP and LSP | Memory and file adapters satisfy the same conditional-write contract, including conflict and unavailable outcomes |
+| ISP and DIP | Application code receives `DocumentStore`; a future exporter receives only its read port, without a generic service bag |
+| DDD | Document owns revision and title semantics; foreign storage/transport models are translated at their adapter boundary |
+| DRY | Keep one normalization rule and one owned store contract/suite; preserve an independent expected-result oracle |
+
+Read the [original FMS v1.1](https://github.com/agent-teams-ai/.github/blob/f5653f5630057524a4ee44e50c16e138442a9b42/docs/architecture/feature-module-standard/v1.1.md)
+with the [local mapping](../../architecture/feature-module-standard.json), the
+[adopted CMS](https://github.com/agent-teams-ai/get-modular/blob/0a7d5ed2b0a95d517ffcd3dac94373d1164a5f64/docs/architecture/common-assembly.md#consumer-module-standard)
+and its [local scope](../../architecture/consumer-module-standard.json).
+The current [feature design](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#2-designing-a-feature)
+and [split recipes](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#8-when-and-how-to-split)
+provide the complete worked examples; review their delta before changing an adopted pin.
+
 ## Build the next capability
 
 1. **Start with the semantic contract.** Define useful operations, inputs, typed
@@ -109,6 +154,64 @@ bags and duplicated policy. An adapter is an architectural role; independent
 installation and lifecycle make it an extension. Follow the
 [EF extension model](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/architecture/extension-model.md)
 when that distribution boundary is needed.
+
+## Add a second feature and extract a library
+
+When a product needs document export, use that actual behavior to choose the next
+boundary. An independent Export feature can consume Document's published read
+contract while keeping format selection and delivery with its own owner:
+
+1. **Record the feature card.** Name its purpose, parent, published/consumed
+   contracts, modules, state and likely growth seams. Choose a child only when it
+   remains private to its parent; independent capabilities become siblings.
+   Use the [owner's feature-card fields](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#2-designing-a-feature).
+2. **Define the consuming port.** Export needs a read operation and defined
+   empty/unavailable outcomes, not Document's storage implementation. Map foreign
+   DTOs where semantics change. Keep domain rules and application use cases
+   inside the feature, IO in adapters and selection in outer composition.
+3. **Publish the intended surface.** Declare the narrow semantic API and actual
+   package `exports`; consumers import that public boundary. A sub-feature's
+   public or composition contract reaches outsiders through its parent, with
+   each republication recorded. Keep capability IDs tied to their semantic owner
+   when moving files; a path move alone does not change a contract revision.
+4. **Update native architecture inputs.** Extend the existing FMS module/feature
+   and layer mapping, curated surfaces, declared `useEdges` and `republications`
+   where used. Update the source-dependency policy and regenerate quality topology
+   through its existing mapper. Forward the facts to native FMS; adding a field
+   that the adapter drops does not enforce that rule.
+5. **Classify tests by ownership.** `module.testRoots` remains the complete test
+   census for quality coverage. `module.featureTests` explicitly selects native
+   FMS `testRoots` and, when needed, `testFeaturesRoot` for feature-owned tests.
+   Use native mirrored or colocated paths for private-feature tests. This
+   starter's existing public-package/Host qualification uses an empty selection;
+   that classification cannot hide a new private-feature test. A test path alias
+   must not manufacture a feature owner.
+6. **Wire an actual composition seam.** Where GM applies, follow the
+   [add-module recipe](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#3-add-a-new-module):
+   descriptor, inert declaration, wiring-only implementation, feature group and
+   root. Extend complete descriptor unions/maps and the independently written
+   oracle. Check native layout, namespaces, wiring, `isolate` and the real root's
+   `smoke`; reuse the existing live Host when the feature joins its domain.
+7. **Extract the reusable boundary deliberately.** For a cross-project export
+   concern, start its library at the agreed semantic seam. Keep product policy,
+   state, grants and transport adapters with their existing owners. Use the
+   [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md)
+   and this repository's Library profile; do not copy a second implementation
+   or assume every architectural layer needs its own package.
+8. **Prove independent use.** Pack and install the new public surface in a clean
+   consumer without workspace source aliases. Exercise useful behavior, a real
+   refusal and applicable ownership/cleanup. A cross-Host claim needs the same
+   artifact in independently wired Hosts for the claimed targets. Update the
+   accepted profile and migration notes alongside the implementation.
+
+When an independent adapter consumer needs the store contract suite, provide an
+owned development/testing entrypoint instead of copying these tests into that
+consumer. Follow [CMS contract testing](https://github.com/agent-teams-ai/get-modular/blob/main/docs/architecture/common-assembly.md#testing-modules):
+keep one reusable fake/suite, preserve the ordinary contract entry's portability,
+and keep Conformance and test-only imports out of production dependencies.
+Qualify the entry through its independently installed consumer and an adapter
+that violates a meaningful contract. A separate testing package is justified by
+that boundary, not required for every feature in advance.
 
 ## Keep each owner at the actual seam
 
@@ -211,7 +314,9 @@ ownership contract.
 
 The plugin-author project follows the separate EF kit's semantic contract.
 Authors implement `review`, `publishFinding` and `admitQueue` using ordinary local
-TypeScript helpers. The kit owns strict compilation, artifact/signature handling
+TypeScript helpers. The current semantic contract is receiver-free: export
+closures, ordinary functions or explicitly bound methods, without implicit `this`.
+The kit owns strict compilation, artifact/signature handling
 and its installed Host journey. Keep that kit's frozen tools and EF/GM/LMU cohort
 isolated from the template's root lock and its live-profile LMU artifact. A passing
 private author exercise does not publish a stable product SPI or admit a plugin
@@ -223,20 +328,28 @@ also rejects a changed UTF-16 semantic implementation. Read the kit's actual man
 [owner instructions](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author)
 for its platform, source limits and retained evidence.
 
-Semantic exports and callbacks use `this: void`: use standalone functions,
-closures or explicitly bound methods when implementation state is needed. The
-selected executable ABI/GM descriptor is `document/review-rule@2`, and the Host
-facade is `fixture/review-invocation@2`. The EF point and settings payload retain
-their separate `document/review@1` / `document/review-rule@1` revisions; use the
+The retained kit also supplies an editable `project/` source packet. Copy it to
+an independent installation before adapting its project-owned selection,
+configuration, state, authority and resource ports; follow the
+[project integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration).
+Its own frozen lock selects LMU 0.4.0 and actual public EF/GM/Effect imports.
+The compiled TEST Host keeps its separate LMU 0.2.0 qualification; neither
+installation supplies imports for the other. The native author command compiles
+and executes `project-review-integration-v1`, recording its own LMU binding and
+runtime observations under `project`. Its graph executes Review and checks Quota
+metadata; scheduler behavior remains in the separate author conformance.
+This selected private kit profile retains the owner's integration and qualification
+requirements when adopted into a product Host.
+Retain each profile's original evidence and the [single provenance record](../../tests/fixtures/plugin-author/provenance.json).
+
+Keep the selected executable ABI/GM descriptor `document/review-rule@2` and Host
+facade `fixture/review-invocation@2` separate from the EF point/settings payload
+`document/review@1` / `document/review-rule@1`. Follow the
 [owner's revision matrix](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#integrate-the-selected-review-host-profile)
-when evolving them. This Host captures flat `title` and `publish` inputs before
-the first suspension; that guarantee does not imply a general deep-copy mechanism.
-Adopt private `0.0.0` archives as one qualified kit with its matching contract
-image and provenance. The native author command also compiles and executes the
-retained `project/` packet as its `project-review-integration-v1` journey. Generated
-evidence records that packet's own LMU binding and runtime observations under
-`project`. It remains a selected private kit profile; adopting it into a product
-Host still requires the owner's integration and qualification route.
+when evolving them. The compiled TEST Host captures flat `title` and `publish`
+inputs before its first suspension; this does not establish general deep-copy
+semantics. Adopt private `0.0.0` archives as one qualified cohort, with the matching
+contract image and native provenance.
 
 The root development dependency is the unchanged workspace image of that
 retained contract in `fixtures/ef-document-review-contract`. Its package manifest,
@@ -333,6 +446,10 @@ cleanup completes. This supplies the existing LMU authority; application effects
 Document persistence and grants still need their own actual owner contracts.
 The starter's finite live example installs no PostgreSQL peers and makes no
 database recovery claim.
+For the editable EF project packet, follow its
+[optional PostgreSQL composition](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#optional-postgresql-composition):
+each new Host session gets fresh owned scratch while original durable identities
+remain unchanged; scratch creation cannot settle another owner's cleanup debt.
 
 **Offline clients and Sync:** use feature-owned query/watch and command/draft
 ports with the [Sync consumer route](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md).
@@ -348,6 +465,17 @@ ports and add the actual platform, transport or UI adapter. Follow the
 and [LMU target references](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/agent-module-reference.md#what-is-and-is-not-qualified).
 Node tests do not qualify Chromium, Electron, mobile, worker containment or
 hostile code. A process, Worker or valid signature is not isolation evidence.
+
+LMU's source-qualified 0.5.0 adds the
+[`live-module-updates/browser` authority](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority):
+native IndexedDB plus one held Web Lock per activation domain, using the same
+durable-coordination contract as the PostgreSQL adapter. Check the owner's [publication status](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/status.md)
+and select the providing artifact before adoption; this starter's public 0.4.0
+does not export `/browser`. The source-qualified targets are Chromium 159.0.8154.6
+and a sandboxed Electron 45.5.0 renderer on Linux x64. Persistence permission UX,
+stable origin/session identity, artifact availability and business data remain
+application-owned. Follow explicit create/reopen and complete session-close
+semantics; this navigation does not add a browser implementation to the starter.
 
 ## Verification and maintenance
 

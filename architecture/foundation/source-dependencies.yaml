@@ -76,7 +76,7 @@ boundaries:
   - id: repository.tools
     dependencyMode: development
     roots: [scripts]
-    entrypoints: [scripts/command.ts, scripts/copy-consumer.ts, scripts/plugin-author.ts]
+    entrypoints: [scripts/command.ts, scripts/copy-consumer.ts, scripts/plugin-author.ts, scripts/feature-profile.ts]
     allow:
       boundaries: []
       packages: ["@agent-teams/docs-protocol", "@agent-teams/docs-protocol-agent-teams", "@agent-teams/engineering-foundation", "@agent-teams/feature-module-standard", "@get-modular/conformance", node-or-bun]

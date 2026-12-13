@@ -7,15 +7,15 @@ tools. The examples use private packages and explicitly selected profiles. A
 copied project owns its product scope, authority and runtime qualification.
 
 **Maintained public template:** GitHub's **Use this template** setting is enabled.
-The published Foundation scaffold correction and portable copy route passed the
-complete hosted Node 24/26 checks after [PR #5](https://github.com/agent-teams-ai/typescript-foundation-template/pull/5)
-and [PR #6](https://github.com/agent-teams-ai/typescript-foundation-template/pull/6).
-This source now adopts its genuinely qualified managed Docs cohort through native
-Plan/Apply. The [qualification record](BOOTSTRAP.md#qualification-record) preserves
-the exact earlier source and native operation evidence. Central census, hosted
-managed admission and remote required-check enforcement remain separate gates.
-The profiles below have distinct runtime and trust contracts; the qualification
-record identifies the exact source, artifacts and executed results.
+The modular starter and native managed Docs adoption were delivered through
+[PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and admitted through [Central #611](https://github.com/agent-teams-ai/.github/pull/611).
+[PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+updated the qualified EF author cohort. The [qualification record](BOOTSTRAP.md#qualification-record)
+retains exact source, artifact and execution evidence. A new project follows the
+[copy route](BOOTSTRAP.md#starting-another-project) for its own identity and portable
+Docs, then completes its own registration and remote settings. Select the actual
+runtime and trust profile below; copying source does not transfer qualification.
 
 ## Start here
 
@@ -25,6 +25,14 @@ maintenance. Read [AGENTS.md](AGENTS.md) for the agent workflow and
 [implementation plan](IMPLEMENTATION_PLAN.md) states the bounded delivery scope.
 Before building a capability, use the [owner guide's decision path](docs/owners/starter.md#choose-the-work-and-profile)
 to select its public contract, composition, update and infrastructure boundaries.
+
+**Build features; reuse owned libraries.** Start with the
+[feature/module/library decision](docs/owners/starter.md#choose-a-feature-module-or-library),
+the [small Document feature card](packages/document/src/features/document/README.md)
+and the [recipe for adding a second capability](docs/owners/starter.md#add-a-second-feature-and-extract-a-library).
+They show where domain rules, use cases, ports, adapters and assembly belong,
+when a concern becomes a shared library, and how to prove its public contract.
+Read the linked original FMS/CMS and organization rules before choosing a boundary.
 
 The root manifest owns the exact package manager and development tools; the
 workspace catalog owns the selected GM peer versions. Use the pinned controller
@@ -121,6 +129,7 @@ Choose the profile that matches the work:
 | Static GM Host | [Installed GM consumer](tests/consumers/gm.ts) | `pnpm demo memory 0 "Composed document"` |
 | Live GM capability | [Host and resource exercise](tests/document-gm/live-document.test.ts), public `@starter/document-gm/live` | `pnpm test:live` |
 | Independent Review/Quota author | [Editable plugin source](examples/plugin-author), [maintained EF author-kit guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author) | `pnpm test:plugin-author` |
+| Project-owned plugin integration | The retained kit's editable `project/` and [EF project guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration) | The same native author command qualifies its separate installed project-source journey |
 
 The live adapter uses public `live-module-updates@0.4.0`, selected by the native
 catalog and frozen lock with [exact release provenance](tests/fixtures/live-module-updates-provenance.json).
@@ -132,8 +141,10 @@ native resource release. This is a trusted cooperative, finite-work Node profile
 
 The plugin author writes ordinary TypeScript against a pure semantic contract.
 The private EF kit checks and packs that source, verifies the resulting artifact
-and invokes it through its installed GM/LMU Host. The kit has its own frozen
-toolchain and package cohort; it is isolated from the root's pnpm/LMU selection.
+and invokes it through its installed GM/LMU Host. Its current contract is
+receiver-free: export closures, ordinary functions or explicitly bound methods;
+do not depend on an implicit `this`. The kit has its own frozen toolchain and
+package cohort, isolated from the root's pnpm/LMU selection.
 On Linux x64, provide existing absolute Node 26.12.1 and pnpm 11.20.0 executable
 paths and an absent absolute output directory:
 
@@ -144,6 +155,10 @@ pnpm plugin:author --output /absolute/new-review-profile \
 
 The retained output contains `author/` (editable source and its contract-only
 lock), `kit/` (isolated frozen tools/Host) and `result/` (archive and evidence).
+`kit/project/` is the owner's editable project integration. The native journey
+copies it into a separate install root and qualifies its real public EF/GM/Effect
+imports and LMU 0.4.0 operation. The retained compiled TEST Host continues to use
+its separate LMU 0.2.0 profile. The two locks and their evidence stay independent.
 Pass `--source /absolute/my-author/src` to qualify another ordinary author source.
 The runner installs the kit's pinned native tools unless `--tools` selects an
 existing verified tool directory. The E2E command accepts those same tool paths
@@ -153,6 +168,25 @@ through `TEMPLATE_PLUGIN_NODE`, `TEMPLATE_PLUGIN_PNPM` and optional
 Set `TEMPLATE_PLUGIN_EVIDENCE` to an absent absolute directory to retain the
 positive artifact/receipt, the rejecting-control receipt and that provenance.
 This exercise does not publish a stable product SPI or qualify hostile-code containment.
+
+To begin a project Host, copy the original packet to an absent destination with
+an existing parent. With the packet's selected Node and exact pnpm executable:
+
+```sh
+cp -R /absolute/new-review-profile/kit/project /absolute/new-plugin-host
+cd /absolute/new-plugin-host
+/absolute/pnpm11.20.0 install --frozen-lockfile --ignore-scripts --ignore-pnpmfile
+/absolute/pnpm11.20.0 check
+/absolute/pnpm11.20.0 build
+```
+
+Edit its ordinary `src/` and connect the project-owned selection, configuration,
+state, authority and resource ports. The [packet guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md)
+explains the exact supported graph and where to extend it. `check` and `build`
+compile that source; its executed selected-plan/update/custody journey is recorded
+separately by `test:plugin-author`. The graph executes Review; Quota metadata is
+checked, while scheduler behavior remains in the separate author conformance.
+Use the supplied packet rather than copying the compiled qualification Host.
 
 The [owner guide](docs/owners/starter.md#use-the-complete-supported-lifecycle)
 explains state, grants, effects, cancellation, resource custody and migrations.

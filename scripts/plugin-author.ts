@@ -34,7 +34,8 @@ function text(value: unknown): string {
 
 const fixture = join(repositoryRoot, "tests/fixtures/plugin-author");
 const raw = await readRecord(join(fixture, "provenance.json"));
-assert.ok(isRecord(raw.toolchain) && isRecord(raw.contract));
+assert.ok(isRecord(raw.toolchain) && isRecord(raw.contract) && isRecord(raw.project));
+assert.ok(isRecord(raw.project.lmu));
 const provenance = {
   profile: text(raw.profile),
   archive: text(raw.archive),
@@ -50,6 +51,15 @@ const provenance = {
     name: text(raw.contract.name),
     archive: text(raw.contract.archive),
     sha256: text(raw.contract.sha256),
+  },
+  project: {
+    profile: text(raw.project.profile),
+    manifestSha256: text(raw.project.manifestSha256),
+    lockSha256: text(raw.project.lockSha256),
+    lmu: {
+      version: text(raw.project.lmu.version),
+      sha256: text(raw.project.lmu.sha256),
+    },
   },
 };
 export const pluginAuthorProvenance = provenance;
@@ -88,6 +98,11 @@ export async function qualifyPluginAuthor(request: PluginAuthorRequest) {
   assert.equal(
     digest(await readFile(join(kit, "kit.json"))),
     `sha256:${provenance.kitManifestSha256}`,
+  );
+  const projectSource = join(kit, "project");
+  assert.equal(
+    digest(await readFile(join(projectSource, "project.json"))),
+    `sha256:${provenance.project.manifestSha256}`,
   );
   const contract = join(kit, "archives", provenance.contract.archive);
   const contractDigest = `sha256:${provenance.contract.sha256}`;
@@ -171,6 +186,7 @@ export async function qualifyPluginAuthor(request: PluginAuthorRequest) {
   return {
     output,
     project,
+    projectSource,
     kit,
     tools,
     result,
@@ -217,6 +233,7 @@ if (import.meta.main) {
         status: "passed",
         profile: provenance.profile,
         project: profile.project,
+        projectSource: profile.projectSource,
         result: profile.result,
       }),
     );

@@ -12,6 +12,92 @@ import {
   readRecord,
 } from "../scripts/plugin-author.ts";
 
+type AuthorProfile = Awaited<ReturnType<typeof qualifyPluginAuthor>>;
+
+async function checkReceiverContract(profile: AuthorProfile): Promise<void> {
+  const path = join(profile.project, "src/receiver-contract-control.ts");
+  // The actual installed declarations must reject each explicit receiver while
+  // still accepting ordinary functions and explicitly bound implementations.
+  const source = `import type { QuotaPlugin, QuotaSettings, ReviewPlugin, ReviewSettings } from "@ef-qualification/document-review-contract";
+const owner = {
+  prefix: "bound: ",
+  review(this: { prefix: string }, title: string, _settings: ReviewSettings) { return this.prefix + title; },
+  format(this: { prefix: string }, finding: string) { return this.prefix + finding; },
+};
+const ordinary: ReviewPlugin["review"] = (title, _settings) => title;
+const boundReview: ReviewPlugin["review"] = owner.review.bind(owner);
+const boundFormat: NonNullable<Parameters<ReviewPlugin["review"]>[2]> = owner.format.bind(owner);
+const closureReceiver: Parameters<ReviewPlugin["publishFinding"]>[1] = finding => finding.length > 0;
+// @ts-expect-error The Host supplies no receiver to an exported review operation.
+const receiverReview: ReviewPlugin["review"] = function(this: { prefix: string }, _title: string, _settings: ReviewSettings) { return this.prefix; };
+// @ts-expect-error Finding publication also has no caller-supplied receiver.
+const receiverPublish: ReviewPlugin["publishFinding"] = function(this: { allowed: boolean }, _finding: string) { return this.allowed; };
+// @ts-expect-error Quota exports must work without a caller-supplied receiver.
+const receiverQuota: QuotaPlugin["admitQueue"] = function(this: { allowed: boolean }, _queue: string, occupied: number, settings: QuotaSettings) { return { allowed: this.allowed, free: settings.capacity - occupied }; };
+// @ts-expect-error Format callbacks must be closures or explicitly bound methods.
+const receiverFormat: NonNullable<Parameters<ReviewPlugin["review"]>[2]> = function(this: { prefix: string }, finding: string) { return this.prefix + finding; };
+// @ts-expect-error Effect receiver callbacks have the same receiver-free calling convention.
+const receiverFinding: Parameters<ReviewPlugin["publishFinding"]>[1] = function(this: { allowed: boolean }, _finding: string) { return this.allowed; };
+void [ordinary, boundReview, boundFormat, closureReceiver, receiverReview, receiverPublish, receiverQuota, receiverFormat, receiverFinding];
+`;
+  await writeFile(path, source, { flag: "wx" });
+  try {
+    await runNode(
+      [join(profile.kit, "node_modules/typescript/bin/tsc"), "--project", "tsconfig.json"],
+      profile.project,
+      [0],
+      profile.node,
+      profile.options,
+    );
+  } finally {
+    await rm(path);
+  }
+}
+
+async function checkProjectJourney(profile: AuthorProfile): Promise<void> {
+  const project = profile.evidence.project;
+  assert.ok(isRecord(project) && isRecord(project.journey));
+  const manifest = await readRecord(join(profile.projectSource, "project.json"));
+  assert.equal(project.profile, pluginAuthorProvenance.project.profile);
+  assert.deepEqual(project.lmu, {
+    version: pluginAuthorProvenance.project.lmu.version,
+    sha256: `sha256:${pluginAuthorProvenance.project.lmu.sha256}`,
+  });
+  assert.equal(project.lock, `sha256:${pluginAuthorProvenance.project.lockSha256}`);
+  assert.deepEqual(project.sources, manifest.sources);
+  const compilerInputs = project.journey.compilerInputs;
+  assert.ok(isRecord(manifest.sources) && Array.isArray(compilerInputs));
+  assert.ok(compilerInputs.every((input): input is string => typeof input === "string"));
+  assert.deepEqual(compilerInputs.toSorted(), Object.keys(manifest.sources).toSorted());
+  assert.ok(isRecord(profile.evidence.installed));
+  assert.notEqual(project.journey.pid, profile.evidence.installed.processId);
+  const observed = project.journey.observed;
+  assert.ok(isRecord(observed));
+  assert.equal(observed.completeCandidateCaptures, 3);
+  assert.equal(observed.callerSnapshotPreserved, true);
+  assert.equal(observed.plannerSnapshotPreserved, true);
+  assert.equal(observed.unsupportedEvaluations, 0);
+  assert.equal(observed.alteredPlanRefused, "refused");
+  assert.equal(observed.lateSelectionAfterStart, true);
+  assert.equal(observed.retainedA, "Title length 90 exceeds 80");
+  assert.equal(observed.activeB, "Title length 9 exceeds 5");
+  assert.equal(observed.configurationOnly, "Title length 7 exceeds 6");
+  assert.equal(observed.stalePublication, "stale-project-basis");
+  assert.equal(observed.receiverRevocationPreserved, true);
+  assert.equal(observed.sameDomainGenerationDifferentInstallations, true);
+  assert.equal(observed.disabledReason, "boundary-closed");
+  assert.equal(observed.normalRemovedFiles, 5);
+  assert.equal(observed.borrowedDataPreserved, true);
+  assert.deepEqual(observed.acceptedFindings, ["Title length 9 exceeds 5"]);
+  assert.ok(isRecord(observed.synchronousCloseFailure) && isRecord(observed.initialFailure));
+  assert.equal(observed.synchronousCloseFailure.originalCloseCalls, 1);
+  assert.equal(observed.synchronousCloseFailure.originalRejectionRetained, true);
+  assert.equal(observed.initialFailure.originalCleanup, "incomplete");
+  assert.equal(observed.initialFailure.retainedDescriptor, true);
+  assert.equal(observed.initialFailure.closeAttempts, 1);
+  assert.equal(observed.initialFailure.emergencyPhysicalCloseOnly, true);
+}
+
 async function retainAvailableEvidence(output: string, retained: string): Promise<void> {
   await mkdir(retained);
   for (const [source, name] of [
@@ -135,6 +221,8 @@ await test(
     assert.ok(isRecord(evidence.restart.restart));
     assert.equal(evidence.restart.restart.originalReceiptReplayed, true);
     assert.equal(evidence.restart.restart.stagingEmpty, true);
+    await checkReceiverContract(profile);
+    await checkProjectJourney(profile);
 
     const helper = join(profile.project, "src/title-finding.ts");
     const original = await readFile(helper, "utf8");
@@ -166,6 +254,9 @@ await test(
         profile: pluginAuthorProvenance.profile,
         kit: pluginAuthorProvenance.sha256,
         totalCases: 28,
+        receiverTypeControls: 5,
+        projectProfile: pluginAuthorProvenance.project.profile,
+        projectLmu: pluginAuthorProvenance.project.lmu.version,
         knownBadControl: failure.contractCase,
       }),
     );
