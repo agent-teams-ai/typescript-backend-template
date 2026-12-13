@@ -455,8 +455,11 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
     await selection.copy(grown);
     for (const feature of features) {
       const base = "plans/growth-" + feature.id;
-      for (const evidence of [base + ".json", base + "-receipt.json"]) {
-        assert.deepEqual(await readFile(join(grown, evidence)), await readFile(join(root, evidence)));
+      const generated = ["package.json", "src/index.ts", "tsconfig.json"].map(
+        (file) => packageRoot(feature.id) + "/" + file,
+      );
+      for (const path of [base + ".json", base + "-receipt.json", ...generated]) {
+        assert.deepEqual(await readFile(join(grown, path)), await readFile(join(root, path)));
       }
       await addPackage(grown, scope, feature);
     }
