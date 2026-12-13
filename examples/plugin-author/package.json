@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@ef-qualification/document-review-contract": "catalog:"
+    "@ef-qualification/document-review-contract": "workspace:*"
   },
   "packageManager": "pnpm@11.20.0"
 }

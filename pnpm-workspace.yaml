@@ -1,5 +1,6 @@
 packages:
   - packages/*
+  - fixtures/ef-document-review-contract
 catalogMode: strict
 catalog:
   '@get-modular/assembly': 0.8.0
@@ -7,12 +8,9 @@ catalog:
   '@get-modular/conformance': 0.5.3
   '@get-modular/resources': 0.2.3
   'live-module-updates': 0.4.0
-  '@ef-qualification/document-review-contract': 0.0.0
 strictPeerDependencies: true
 autoInstallPeers: true
 minimumReleaseAgeExclude:
   - '@agent-teams/engineering-foundation@4.3.3'
   - '@agent-teams/feature-module-standard@0.4.16'
   - live-module-updates@0.4.0
-overrides:
-  '@ef-qualification/document-review-contract': file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz

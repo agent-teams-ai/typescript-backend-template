@@ -223,6 +223,17 @@ also rejects a changed UTF-16 semantic implementation. Read the kit's actual man
 [owner instructions](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author)
 for its platform, source limits and retained evidence.
 
+The root development dependency is the unchanged workspace image of that
+retained contract in `fixtures/ef-document-review-contract`. Its package manifest,
+JavaScript and declarations are native artifact bytes; update them from the
+qualified archive together. The independent author route compares all three
+files with its separately installed archive before compilation. Keep this fixture
+outside handwritten formatting and identity-rewrite roots, and keep it
+development-only. The root uses the ordinary `workspace:` dependency protocol.
+Its dedicated source boundary permits no dependencies. The exact fixture root
+is classified as an external artifact in the native FMS quality projection;
+handwritten source, tooling and test coverage remains unchanged.
+
 For product Host integration, start with EF's [authoring and qualification route](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#authoring-and-qualification-route)
 and [selected Review Host profile](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#integrate-the-selected-review-host-profile).
 They map private packages, catalog, planning, artifact capture and native profiles

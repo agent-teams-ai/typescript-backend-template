@@ -253,6 +253,44 @@ are planning judgments. Independent review and the unchanged complete local and
 hosted gates qualify the final source. No second process runner, SDK release,
 global capture-limit relaxation or new lifecycle framework is in scope.
 
+### Native Docs and private contract fixture integration
+
+The real hosted Docs run `49049556197` on `ffe2e3e2e2d9f192ed2ef4fa04c03ef5ebca7fcb`
+reached the admitted bootstrap controller and rejected the private EF contract's
+file-valued global override. Its ordinary Node 24/26 and plugin checks passed;
+the failed Docs result remains a failure. Central requires exact registry
+override targets, and the installed pnpm/Foundation owners do not accept file
+catalog entries. Preserve those shared rules.
+
+Represent the existing private contract as a development-only workspace fixture
+using the three unchanged files from its retained native archive. Put that image
+under `fixtures/ef-document-review-contract`, outside handwritten source rewrite
+and formatting roots. Root and author metadata use the existing `workspace:`
+protocol; remove the artificial registry catalog coordinate and global override.
+Register the exact fixture package root with Foundation and regenerate the real
+lockfile through pnpm. The four product package boundaries and packing scope
+remain owned by their current FMS adoption.
+
+Give the fixture its own development source boundary with empty dependency
+allowances. Classify only this external archive image in the existing FMS
+excluded-root projection so handwritten quality tools preserve its original
+bytes. Native source boundaries and installed-archive equality still check it;
+all prior production, tooling and test paths retain their existing coverage.
+
+The existing independent author qualification compares all three fixture files
+with the separately installed native archive before compiling the author. The
+archive and kit provenance remain authoritative. This introduces neither a new
+semantic contract nor an SDK publication, validator exception or alternative
+dependency resolver.
+
+Estimated change: 15–30 handwritten code/config LOC, three verbatim artifact
+files and this documentation; complexity 3/10, expected reliability 8/10,
+confidence 9/10. Qualification requires native lock validation against the
+actual qualified cohort, frozen install, unchanged Foundation/source/quality
+checks, complete copy and installed-consumer checks, and real hosted Docs plus
+the existing EF author lifecycle. The local lock validator proves metadata
+compatibility only; it cannot replace hosted authorization or receipts.
+
 ## Scope
 
 Create a public Apache-2.0 GitHub template for Node/TypeScript projects using the

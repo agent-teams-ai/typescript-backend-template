@@ -107,7 +107,7 @@ export async function qualifyPluginAuthor(request: PluginAuthorRequest) {
   await mkdir(project);
   const metadata = await readRecord(join(example, "package.json"));
   assert.equal(metadata.packageManager, `pnpm@${provenance.toolchain.pnpm}`);
-  // The generated ordinary project has no dependency on the template's root catalog.
+  // The generated ordinary project has no dependency on the template's workspace.
   await writeFile(
     join(project, "package.json"),
     JSON.stringify(
@@ -132,6 +132,13 @@ export async function qualifyPluginAuthor(request: PluginAuthorRequest) {
     [0],
     options,
   );
+  for (const path of ["package.json", "output/index.d.ts", "output/index.js"]) {
+    const [retained, installed] = await Promise.all([
+      readFile(join(repositoryRoot, "fixtures/ef-document-review-contract", path)),
+      readFile(join(project, "node_modules", provenance.contract.name, path)),
+    ]);
+    assert.deepEqual(retained, installed, `Private contract image differs from its owner: ${path}`);
+  }
   const checked = await runNode(
     [
       join(kit, "node_modules/typescript/bin/tsc"),

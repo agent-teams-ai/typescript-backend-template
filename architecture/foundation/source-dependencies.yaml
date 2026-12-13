@@ -3,7 +3,7 @@ rootPackage: true
 workspace:
   kind: pnpm
   manifest: pnpm-workspace.yaml
-packageRoots: [packages, examples/plugin-author]
+packageRoots: [packages, examples/plugin-author, fixtures/ef-document-review-contract]
 governedRoots:
   - packages/document-contracts/src
   - packages/document-gm-contracts/src
@@ -12,6 +12,7 @@ governedRoots:
   - scripts
   - tests
   - examples/plugin-author/src
+  - fixtures/ef-document-review-contract/output
 boundaries:
   - id: document.ports
     roots: [packages/document-contracts/src]
@@ -95,7 +96,13 @@ boundaries:
     roots: [examples/plugin-author/src]
     entrypoints: [examples/plugin-author/src/index.ts]
     allow:
-      boundaries: []
+      boundaries: [repository.plugin-contract]
       packages: ["@ef-qualification/document-review-contract"]
       builtins: []
       runtimeReferences: []
+  - id: repository.plugin-contract
+    dependencyMode: development
+    roots: [fixtures/ef-document-review-contract/output]
+    packageExports: ["."]
+    entrypoints: [fixtures/ef-document-review-contract/output/index.js, fixtures/ef-document-review-contract/output/index.d.ts]
+    allow: {boundaries: [], packages: [], builtins: [], runtimeReferences: []}

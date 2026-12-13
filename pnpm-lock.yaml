@@ -22,9 +22,6 @@ catalogs:
       specifier: 0.4.0
       version: 0.4.0
 
-overrides:
-  '@ef-qualification/document-review-contract': file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
-
 importers:
 
   .:
@@ -42,8 +39,8 @@ importers:
         specifier: 0.4.16
         version: 0.4.16(@agent-teams/engineering-foundation@4.3.3)
       '@ef-qualification/document-review-contract':
-        specifier: file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
-        version: file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz
+        specifier: workspace:*
+        version: link:fixtures/ef-document-review-contract
       '@get-modular/assembly':
         specifier: 'catalog:'
         version: 0.8.0
@@ -83,6 +80,8 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+
+  fixtures/ef-document-review-contract: {}
 
   packages/document:
     dependencies:
@@ -167,10 +166,6 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
-
-  '@ef-qualification/document-review-contract@file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz':
-    resolution: {integrity: sha512-mHy6atgfx/YH/z0aHqQ4dd8dR+Zo89T6X9oUG0gay5vQGRP7uR/+e1ihLNNV88/OgWodtV1FGc0qi0YOytuP9w==, tarball: file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz}
-    version: 0.0.0
 
   '@emnapi/core@1.11.2':
     resolution: {integrity: sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA==}
@@ -1568,8 +1563,6 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
-
-  '@ef-qualification/document-review-contract@file:tests/fixtures/plugin-author/ef-qualification-document-review-contract-0.0.0.tgz': {}
 
   '@emnapi/core@1.11.2':
     dependencies:

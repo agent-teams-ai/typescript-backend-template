@@ -23,6 +23,7 @@
   "applicationRoots": [],
   "excludedRoots": [
     ".qualification",
+    "fixtures/ef-document-review-contract",
     "packages/document-contracts/dist",
     "packages/document/dist",
     "packages/document-gm/dist",
