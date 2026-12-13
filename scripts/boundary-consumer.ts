@@ -42,7 +42,10 @@ function ruleIds(value: unknown): readonly string[] {
 }
 
 /** A new declared composition root must use the same native CMS check. */
-async function qualifyAdditionalComposition(root: string, command: readonly string[]): Promise<void> {
+async function qualifyAdditionalComposition(
+  root: string,
+  command: readonly string[],
+): Promise<void> {
   const path = "packages/document-gm/src/composition/secondary.root.ts";
   const fmsPath = join(root, "architecture/feature-module-standard.json");
   const original = await readFile(fmsPath, "utf8");
@@ -62,7 +65,8 @@ async function qualifyAdditionalComposition(root: string, command: readonly stri
     join(root, "packages/document-gm/src/composition/document.root.ts"),
     "utf8",
   );
-  await writeFile(join(root, path), reference.replace("starter/node", "starter/node-secondary"));
+  const secondary = reference.replace("starter/node", "starter/node-secondary");
+  await writeFile(join(root, path), secondary);
   await writeFile(fmsPath, JSON.stringify({ ...fms, modules: extended }));
   try {
     await runNode(command, root);

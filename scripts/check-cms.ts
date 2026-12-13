@@ -65,7 +65,8 @@ function compositionPaths(
   assert.equal(new Set(composition).size, composition.length, "cms.mapping.duplicate");
   // The reference static/live routes stay mandatory. Additional feature groups,
   // modules and roots are owned by the FMS mapping and checked by native layout.
-  assert.ok(composition.every((path) => expected.includes(path)), "cms.composition.mapping");
+  const referenceMapped = composition.every((path) => expected.includes(path));
+  assert.ok(referenceMapped, "cms.composition.mapping");
   return [...new Set([text(profile.staticComposition.declaration), ...expected])];
 }
 
