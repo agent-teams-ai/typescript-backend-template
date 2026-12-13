@@ -8,6 +8,7 @@ import type {
   RenameDocument,
   StoreRenameResult,
 } from "@starter/document-contracts";
+import { nextRevision } from "../../domain/revision.js";
 import { normalizeTitle } from "../../domain/title.js";
 
 function isSnapshot(value: unknown): value is DocumentSnapshot {
@@ -56,13 +57,11 @@ export function createFileDocumentStore(filename: string): DocumentStore {
       return current;
     }
     const actualRevision = current.status === "found" ? current.document.revision : 0;
-    if (actualRevision !== command.expectedRevision) {
-      return { status: "conflict", actualRevision };
+    const next = nextRevision(actualRevision, command.expectedRevision);
+    if (next.status !== "next") {
+      return next;
     }
-    if (actualRevision === Number.MAX_SAFE_INTEGER) {
-      return { status: "unavailable" };
-    }
-    const document = { title: command.title, revision: actualRevision + 1 };
+    const document = { title: command.title, revision: next.revision };
     const temporary = `${path}.${randomUUID()}.tmp`;
     let ownsTemporary = false;
     try {

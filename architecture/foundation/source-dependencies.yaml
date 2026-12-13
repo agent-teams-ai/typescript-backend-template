@@ -30,7 +30,7 @@ boundaries:
       runtimeReferences: []
   - id: document.domain
     roots: [packages/document/src/features/document/domain]
-    entrypoints: [packages/document/src/features/document/domain/title.ts]
+    entrypoints: [packages/document/src/features/document/domain/title.ts, packages/document/src/features/document/domain/revision.ts]
     allow: {boundaries: [], packages: [], builtins: [], runtimeReferences: []}
   - id: document.application
     roots: [packages/document/src/features/document/application]
@@ -45,7 +45,7 @@ boundaries:
     roots: [packages/document/src/features/document/adapters/memory-store.ts]
     packageExports: ["./memory"]
     entrypoints: [packages/document/src/features/document/adapters/memory-store.ts]
-    allow: {boundaries: [document.ports], packages: ["@starter/document-contracts"], builtins: [], runtimeReferences: []}
+    allow: {boundaries: [document.ports, document.domain], packages: ["@starter/document-contracts"], builtins: [], runtimeReferences: []}
   - id: document.file
     roots: [packages/document/src/features/document/adapters/node]
     packageExports: ["./node"]

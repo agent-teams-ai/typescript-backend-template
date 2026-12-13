@@ -109,3 +109,22 @@ await test("an IO failure preserves the completed file and leaves no owned tempo
   assert.equal(await readFile(path, "utf8"), retained);
   assert.deepEqual(await readdir(root), [filename]);
 });
+
+await test("revision exhaustion preserves state and gives stale callers a conflict", async (context) => {
+  const root = await mkdtemp(join(tmpdir(), "starter-revision-exhaustion-"));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  const path = join(root, "document.json");
+  const snapshot = { title: "Last revision", revision: Number.MAX_SAFE_INTEGER };
+  const retained = `${JSON.stringify(snapshot)}\n`;
+  await writeFile(path, retained);
+  const api = createDocument(createFileDocumentStore(path));
+  assert.deepEqual(await api.rename({ title: "Stale", expectedRevision: snapshot.revision - 1 }), {
+    status: "conflict",
+    actualRevision: snapshot.revision,
+  });
+  assert.deepEqual(await api.rename({ title: "Exhausted", expectedRevision: snapshot.revision }), {
+    status: "unavailable",
+  });
+  assert.deepEqual(await api.read(), { status: "found", document: snapshot });
+  assert.equal(await readFile(path, "utf8"), retained);
+});
