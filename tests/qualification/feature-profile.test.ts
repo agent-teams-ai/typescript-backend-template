@@ -75,7 +75,7 @@ async function fixture(t: TestContext) {
   };
 }
 
-test("the profile requires an explicit graph and rejects unsupported ownership fields", async (t) => {
+await test("the profile requires an explicit graph and rejects unsupported ownership fields", async (t) => {
   const f = await fixture(t);
   delete f.module.useEdges;
   await assert.rejects(f.read(), /must declare useEdges/);
@@ -87,7 +87,7 @@ test("the profile requires an explicit graph and rejects unsupported ownership f
   await assert.rejects(f.read(), /must explicitly select their native featureTests/);
 });
 
-test("the real adapter enforces declared use and curated internal APIs", async (t) => {
+await test("the real adapter enforces declared use and curated internal APIs", async (t) => {
   const f = await fixture(t);
   f.module.useEdges = [];
   const refused = await f.check();
@@ -103,7 +103,7 @@ test("the real adapter enforces declared use and curated internal APIs", async (
   assert.ok((await f.check()).diagnostics.some(({ code }) => code === "feature-root-placement"));
 });
 
-test("feature-owned tests reach only native curated surfaces and keep their declared owner", async (t) => {
+await test("feature-owned tests reach only native curated surfaces and keep their declared owner", async (t) => {
   const f = await fixture(t);
   const allowed = await f.check();
   assert.equal(allowed.ok, true);
@@ -126,7 +126,7 @@ test("feature-owned tests reach only native curated surfaces and keep their decl
   await assert.rejects(f.read(), /must belong to the module testRoots census/);
 });
 
-test("native sub-feature republication and visibility survive the profile adapter", async (t) => {
+await test("native sub-feature republication and visibility survive the profile adapter", async (t) => {
   const f = await fixture(t);
   const discounts = `${orders}/features/discounts`;
   const discountApi = `${discounts}/application/api.ts`;
@@ -149,7 +149,7 @@ test("native sub-feature republication and visibility survive the profile adapte
   assert.ok((await f.check()).diagnostics.some(({ code }) => code === "not-visible"));
 });
 
-test("composition contracts stay unavailable to application code", async (t) => {
+await test("composition contracts stay unavailable to application code", async (t) => {
   const f = await fixture(t);
   f.module.features = [
     feature(orders),

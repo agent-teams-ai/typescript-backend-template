@@ -21,14 +21,18 @@ retain their original evidence and do not qualify this follow-up before executio
    Forward applicable facts, represent an empty graph explicitly, and qualify a
    temporary two-feature fixture through this same adapter. Distinguish public
    black-box tests from feature-owned tests. Reuse FMS; no second rule engine.
-2. **Adopt the currently qualified EF author artifact.** Review the original
-   artifact for EF source `27c744b160fda6542213602555ddb145cef74add`
-   ([run 49044559848](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49044559848)).
-   Update the original kit, contract bytes, provenance and affected author/E2E
-   adapter together. Cover receiver-free callbacks and changed ABI through the
-   installed oracle. The native kit already qualifies an editable project-owned
-   Host source packet on LMU 0.4.0: retain its output and explain its supported
-   route without writing another Host. Public EF publication remains separate.
+2. **Use the currently qualified EF author artifact.** Parallel
+   [PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+   delivered main `718b97aa249d9fcc7f5269845e8e0a8a4d283757` with EF source
+   `246fb4b1fd34623d2733ad72d7640e7318384c5d`
+   ([run 49047313705](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49047313705)).
+   Preserve its original kit, contract bytes and provenance; the kit and contract
+   are byte-identical to the previously reviewed `27c744b` artifact. Extend the
+   existing adapter/E2E with receiver-free callback controls and the native
+   editable project journey on LMU 0.4.0. Retain its output and explain its
+   supported route without writing another Host. Public EF publication remains
+   separate. Correct PR #9's inert-project description: its own resulting-main
+   author receipt contains the executed project journey.
 3. **Teach the normal feature-to-library path.** Strengthen AGENTS/README and the
    existing owner guide. Distinguish a cohesive feature, private sub-feature,
    sibling feature, reusable library, GM assembly seam and installed extension.
@@ -62,6 +66,52 @@ E2E LOC and 180–300 guidance LOC; original provider artifact bytes are separat
 Complexity 5/10, expected reliability 8/10, confidence 8/10. Out of scope: new
 production features, database/browser deployment, public EF publication, new
 registries/updaters/permission stores, generators or cross-repository rewrite.
+
+## Receiver-free EF author cohort — 13 December 2026
+
+Delivered by [PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9).
+This dated adoption record is retained; the current follow-up above extends its
+runner, tests and guidance without replacing its qualified artifact cohort.
+
+Current baseline: [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+delivered source `8527179c373237981e805ab771e22079809329f6`; both complete Node
+lanes, the separate EF author exercise and all four managed Docs roles passed.
+[Central #611](https://github.com/agent-teams-ai/.github/pull/611) admitted that
+exact source and passed its post-merge checks. Earlier sections retain their
+dated evidence; this increment owns the remaining private EF adoption.
+
+Adopt the complete author kit from EF
+[`246fb4b1fd34623d2733ad72d7640e7318384c5d`](https://github.com/agent-teams-ai/extension-foundation/tree/246fb4b1fd34623d2733ad72d7640e7318384c5d)
+after its [native package qualification](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49047313705).
+Replace its two original archives, matching contract image and provenance as one
+cohort. The semantic exports/callbacks declare `this: void`; the selected
+executable ABI/GM descriptor and invocation facade use their second revisions.
+The existing author API, CLI, evidence schema and 28 semantic cases remain
+compatible. Root manifest/catalog/lock, runner, author source and test assertions
+remain unchanged. The author kit retains Node 26.12.1 / pnpm 11.20.0 / LMU 0.2.0;
+the original delivery described its additional `project/` packet as inert.
+Correction in this follow-up: the invoked root `review-author.mjs` installs and
+executes that packet, and the resulting-main author receipt includes its
+`project` journey. Root workspace dependencies remain unchanged.
+
+The principal risk is mixing private `0.0.0` artifact revisions. The provider ZIP,
+kit, contract and manifest file/archive digests and bindings were verified.
+The existing E2E independently installs the contract archive, compares all three
+files with the retained image, compiles the unchanged author and checks native
+semantic refusal, live lifecycle and separate-process disabled restart.
+
+Acceptance: frozen root install and native compiler metadata preflight;
+`pnpm check:changed`, complete `pnpm check` on both existing Node lanes and
+separate Node 26 `pnpm test:plugin-author`; independent final-diff review,
+required hosted checks and resulting-main verification. Historical receipts
+retain their source identities. Rollback reverts this coherent adoption commit.
+Identity/Actions enforcement remains a separate administrative operation.
+
+Estimated handwritten runtime/test change: 0 LOC; current guidance/provenance:
+45–65 LOC, plus two original archives and the native declaration image.
+Complexity 2/10, expected reliability after qualification 9/10, confidence 9/10.
+Independent owner-contract review confirmed unchanged runner/API/evidence
+compatibility; successor execution results are recorded with its delivery.
 
 ## Historical baseline before PR #7
 

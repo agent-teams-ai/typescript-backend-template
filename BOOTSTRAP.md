@@ -10,6 +10,8 @@ guidance uses owner links; executed evidence binds immutable source and artifact
 | Your task | Maintained route |
 | --- | --- |
 | Run the starter for the first time | [README setup](README.md#start-here): Node 26.12.1 on Linux x64 and exact pnpm 11.28.10; no bundled Corepack assumption |
+| Add a feature or reusable library | [Feature-to-library recipe](docs/owners/starter.md#add-a-second-feature-and-extract-a-library), with the original FMS/CMS, contract and ownership rules |
+| Author a plugin or start its project Host | [Two independent authoring routes](README.md#live-modules-and-independently-authored-plugins): pure semantic author and editable project source from the qualified owner kit |
 | Create a permanent project | [Starting another project](#starting-another-project): clean source, separate destination, native identity and checks, then attach the new repository's history |
 | Update shared tools or the example | [Maintaining the template](#maintaining-the-template): released versions, owner qualification and fresh installed consumers |
 | Finish this template's organization onboarding | [Hosted setup](#hosted-setup-and-pending-authority) and [first managed Docs admission](#first-managed-docs-adoption-and-hosted-admission) |
@@ -22,6 +24,15 @@ The [native checkpoint](#first-managed-docs-adoption-and-hosted-admission) below
 binds the reviewed source; [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
 and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
 provide the corresponding hosted state. Historical observations remain explicit.
+
+The delivered baseline at `8527179c373237981e805ab771e22079809329f6` passed
+[both Node lanes](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49052702545)
+and all four [main Docs roles](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49052702813).
+[Central #611](https://github.com/agent-teams-ai/.github/pull/611) then recorded its
+actual `admitted/bound` state. The 13 December settings readback also found Docs
+already required in ruleset 29361986; identity enforcement and native Actions
+permissions still need their separate owner readbacks. These are observations
+of that baseline, not qualification inherited by later source changes or copies.
 
 ## Identity and profile
 
@@ -344,9 +355,9 @@ representation and infrastructure remain in the selected adapter.
 | node-or-bun | Explicit Node adapter for finite tool subprocesses in qualification | [Canonical process rule](https://github.com/agent-teams-ai/.github/blob/main/docs/development-tools.md#node-or-bun-process-execution) |
 | MikroORM/PostgreSQL | Applicable when a project selects PostgreSQL; no database is required by the portable example | [ORM-first policy](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions); implement the same store port and qualify real transactions, concurrency, isolation and recovery |
 | Sync Foundation | Applicable for offline client replicas and pending commands | [Consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md); one queue/retry owner and feature-owned settlement |
-| Extension Foundation | Independent semantic author plus exact retained standalone kit; actual installed artifact qualification | [Local author route](README.md#live-modules-and-independently-authored-plugins) and [qualified kit owner](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author); product grants and production Host adoption remain with their owners |
+| Extension Foundation | Independent semantic author and the qualified kit's editable project-owned Host packet, with separate installed profiles | [Local author/project routes](README.md#live-modules-and-independently-authored-plugins) and [qualified kit owner](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration); production state, grants and admission remain project-owned |
 | Live Module Updates | Optional live Document preparation over public 0.4.0, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact release provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
-| Browser/Desktop/isolated execution | Future target profiles; no current execution claim | Each consuming project selects its real Host, authority and target evidence before use |
+| Browser/Desktop/isolated execution | Conditional target adoption; no template execution claim | [LMU browser authority](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority) and [release status](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/status.md); select a providing artifact and qualify the actual product target |
 
 Adding a library does not add its runtime behavior. Do not copy a second updater,
 registry, grant store, outbox, queue or ORM API into a new project. Reuse the
@@ -372,14 +383,26 @@ select it through the [owner route](docs/owners/starter.md#select-infrastructure
 when the project needs that authority. The finite Document example keeps its
 existing Host-owned state and authority without installing database dependencies.
 
-The plugin author uses [a separate qualified EF kit](tests/fixtures/plugin-author/provenance.json).
-Its original private LMU 0.2.0 and Node 26.12.1 / pnpm 11.20.0 closure remain frozen:
-newer code in another example does not requalify that kit. The exact retained
-archive is test input, never a production dependency. `plugin:author` creates an
-independent editable project, runs the owner's installed artifact/lifecycle CLI,
-and retains provenance and results. `test:plugin-author` also proves that a changed
-helper fails the semantic oracle. Its real process restart is distinct from a
-crash-recovery or production Host claim.
+The plugin author uses [a separate qualified EF kit](tests/fixtures/plugin-author/provenance.json)
+with Node 26.12.1 / pnpm 11.20.0. Its receiver-free semantic contract, generated
+fixture image and archives change together. The retained compiled TEST Host
+keeps private LMU 0.2.0; the editable `kit/project/` packet uses public LMU 0.4.0
+in its own frozen installation. Neither may satisfy the other's imports. The
+starter root is a third independent installation. The original kit is test input,
+not a production dependency or a stable public EF SDK.
+
+`plugin:author` creates an editable author and runs the owner's installed
+artifact/lifecycle and project-source journeys. It retains `projectSource` and
+actual results. `test:plugin-author` checks receiver-free types, a changed-helper
+semantic refusal and the real selection/configuration/update/custody evidence.
+The compiled Host's orderly restart does not certify durability for the new
+in-memory project owner; each profile keeps its own claims.
+
+At the 13 December source review, LMU 0.5.0 adds a source-qualified browser
+authority while the recorded published release remains 0.4.0. The root's 0.4.0
+does not export `/browser`. Inspect the owner's current publication receipts
+before selecting that entry; this template does not install an unpublished
+version or infer browser/Electron qualification from Node checks.
 
 Upgrade each owner cohort through its actual author/release qualification route.
 Review the current owner documentation, source and selected archives, then prove
