@@ -18,13 +18,39 @@ EF [#99](https://github.com/agent-teams-ai/extension-foundation/pull/99) merged 
 [CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674117) succeeded. The package run reports the
 nonexpired artifact `16679091837` (`qualified-extension-packages`),
 ZIP digest `sha256:e28c0ffd7a16815a467c3613e6224576e1be011ca981f0cb1ad5b82374972f18`.
-This is provider evidence, not a downloaded or validated local kit.
-The template still references artifact `16647558246`. The new provider
+The original provider ZIP was downloaded and its SHA-256 matched GitHub.
+The previous original ZIP (artifact `16647558246`) was also downloaded and
+matched its retained provenance. The template still references that older kit. The new provider
 [reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project) adds two useful owner domains
 and a shared inert artifact, preserved old artifact compatibility evidence
 and an opt-in pinned dependency authoring profile. It does not qualify a
 generic Host, all npm packages or multi-domain transactions.
 EF release [#97](https://github.com/agent-teams-ai/extension-foundation/pull/97) remains separate and open at this observation.
+
+### Exact artifact comparison (read-only, 13 December 2026)
+
+48 manifest, source, lock, archive and receipt identity comparisons passed
+against the actual downloaded #99 kit. The original old and new contract and
+reference-author archives are byte-identical; the embedded old reference
+archive also matches both. The kit itself changed. The new producer reports:
+
+- Kit SHA-256 `9c14c91e90704545bfc27e1af714a0bcfa8ea760e5bdf5d86fdcd699e1325935`.
+- Kit manifest SHA-256 `4956f784e92c317204fd21f80231b10775339c2814159f65aef74499ca1bfc7c`.
+- Project manifest SHA-256 `e2a8e8c034dab39d52c769120ed73dee198659f4b6d3492bc4b49a90a01f9b7b`.
+- Project lock remains byte-identical to the existing selected lock; the
+  outer kit lock changed. The semantic contract archive remains byte-identical
+  to the existing template's recorded contract digest.
+
+The native `project-review-journey.json` reports two Review evaluations,
+one Quota evaluation, unchanged Quota head, retained Quota resource,
+drained Quota, useful Review after removal and three released owned files.
+The `compatibility` record reports `oldBytesUsed: true`; the old archive and
+semantic declarations are retained, while the signed envelope is reissued for
+the new single/multi-domain selection. This is executable/contract compatibility,
+not a claim that the previous signed envelope's digest remained unchanged.
+The `dependency-authoring-evidence.json` reports `passed`, 28 semantic cases,
+the exact dependency closure and license digests and orderly restart.
+These are inspected producer observations, not an executed new template run.
 
 ### Required adoption steps
 
@@ -42,9 +68,10 @@ EF release [#97](https://github.com/agent-teams-ai/extension-foundation/pull/97)
    current-authority refusal. Confirm exact selected descriptors, unchanged
    sibling closure/head and native lifecycle, not just final booleans.
    Use the existing EF kit/GM/Effect/LMU APIs, not a new registry or coordinator.
-3. Consume the producer's unchanged old artifact/declarations and compatibility
-   witness in the new installed cohort, preserving exact artifact identity
-   and actual rejection of unsupported revisions. Keep EF payload, executable
+3. Consume the producer's unchanged old executable/declarations and compatibility
+   witness in the new installed cohort. Assert the original archive and executable
+   identity separately from the reissued signed envelope and its new identity;
+   retain actual rejection of unsupported revisions. Keep EF payload, executable
    ABI, GM descriptor, LMU facade and generation identity distinct.
 4. Qualify the producer's opt-in dependency author path via its existing
    `strip-ansi-v1` option, with the exact reviewed lock, bundled closure,
