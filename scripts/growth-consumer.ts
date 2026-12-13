@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { readObject } from "./artifacts.ts";
-import { qualifyConsumerInstall, runPnpm } from "./command.ts";
+import { qualifyConsumerInstall, runGit, runPnpm } from "./command.ts";
 import { assertCopyPath } from "./copy-consumer.ts";
 
 interface GrowthFeature {
@@ -122,35 +122,73 @@ function growthFeatures(scope: string): readonly GrowthFeature[] {
   ];
 }
 
+async function scaffoldPackage(root: string, scope: string, projectId: string, feature: GrowthFeature) {
+  const target = "starter." + feature.id;
+  const path = packageRoot(feature.id);
+  const intent = "intents/create-growth-" + feature.id + ".yaml";
+  const planPath = "plans/growth-" + feature.id + ".json";
+  await writeFile(
+    join(root, intent),
+    "schemaVersion: 1\ncompositionId: library-boundary\ntargetRef: " + target + "\n",
+    { flag: "wx" },
+  );
+  const cli = ["--silent", "exec", "agent-teams-foundation"];
+  const preview = await runPnpm([...cli, "scaffold-plan", intent, "--consumer", root, "--json"], root);
+  const plan = object(JSON.parse(preview.stdout) as unknown);
+  const targetFact = object(plan.target);
+  assert.equal(plan.projectId, projectId);
+  assert.equal(targetFact.id, target);
+  assert.equal(targetFact.path, path);
+  assert.equal(targetFact.packageName, scope + feature.id);
+  assert.deepEqual(plan.diagnostics, []);
+  const expected = ["package.json", "src/index.ts", "tsconfig.json"].map((file) => path + "/" + file);
+  const operations = items(plan.operations).map(object);
+  assert.deepEqual(operations.map((operation) => operation.path).toSorted(), expected.toSorted());
+  assert.ok(operations.every((operation) => object(operation.precondition).state === "absent"));
+  assert.ok(typeof plan.planDigest === "string");
+  await writeFile(join(root, planPath), preview.stdout, { flag: "wx" });
+  const applied = await runPnpm([...cli, "scaffold-apply", planPath, "--consumer", root, "--json"], root);
+  const receipt = object(JSON.parse(applied.stdout) as unknown);
+  assert.equal(receipt.planDigest, plan.planDigest);
+  assert.equal(receipt.outcome, "applied");
+  assert.equal(object(receipt.commit).state, "committed");
+  assert.deepEqual(receipt.diagnostics, []);
+  const results = items(receipt.operations).map(object);
+  assert.deepEqual(results.map((operation) => operation.path).toSorted(), expected.toSorted());
+  assert.ok(results.every((operation) => operation.outcome === "applied"));
+  process.stdout.write(JSON.stringify({ target, planDigest: plan.planDigest, receiptDigest: receipt.receiptDigest }) + "\n");
+}
+
 async function addPackage(root: string, scope: string, feature: GrowthFeature) {
   const path = packageRoot(feature.id);
-  await mkdir(join(root, path));
+  await assertCopyPath(root, path, "directory");
   await mkdir(join(root, "tests", feature.id));
   await mkdir(join(root, dirname(apiPath(feature))), { recursive: true });
-  const template = await readObject(join(root, "packages/document-contracts/package.json"));
+  const placeholder = path + "/src/index.ts";
+  await assertCopyPath(root, placeholder);
+  assert.equal(await readFile(join(root, placeholder), "utf8"), "export {};\n");
+  await rm(join(root, placeholder));
+  const reference = await readObject(join(root, "packages/document-contracts/package.json"));
+  const template = await readObject(join(root, path, "package.json"));
   const entry = "./dist/features/" + feature.feature + "/application/api";
   const manifest = {
     ...template,
-    name: scope + feature.id,
+    license: reference.license,
+    sideEffects: false,
     exports: { ".": { types: entry + ".d.ts", import: entry + ".js" } },
-    agentTeamsArchitecture: { role: "portable-feature", ownerDocument: "architecture.starter" },
+    scripts: reference.scripts,
     ...(feature.dependencies.length === 0
       ? {}
       : { dependencies: Object.fromEntries(feature.dependencies.map((id) => [scope + id, "workspace:*"])) }),
   };
-  const compiler = await readObject(join(root, "packages/document-contracts/tsconfig.json"));
+  const compiler = await readObject(join(root, path, "tsconfig.json"));
   if (feature.dependencies.length > 0) {
     compiler.references = feature.dependencies.map((id) => ({ path: "../" + id }));
   }
-  const files = {
-    [path + "/package.json"]: JSON.stringify(manifest, null, 2) + "\n",
-    [path + "/tsconfig.json"]: JSON.stringify(compiler, null, 2) + "\n",
-    [apiPath(feature)]: feature.source,
-    [consumerPath(feature.id)]: feature.consumer,
-  };
-  for (const [file, bytes] of Object.entries(files)) {
-    await writeFile(join(root, file), bytes, { flag: "wx" });
-  }
+  await updateText(root, path + "/package.json", () => JSON.stringify(manifest, null, 2) + "\n");
+  await updateText(root, path + "/tsconfig.json", () => JSON.stringify(compiler, null, 2) + "\n");
+  await writeFile(join(root, apiPath(feature)), feature.source, { flag: "wx" });
+  await writeFile(join(root, consumerPath(feature.id)), feature.consumer, { flag: "wx" });
 }
 
 function moduleProfile(feature: GrowthFeature) {
@@ -260,6 +298,10 @@ async function addSourcePolicy(root: string, scope: string, features: readonly G
         features.map((f) => JSON.stringify(scope + f.id)).join(", ") + "]",
     );
   });
+
+}
+
+async function addCatalog(root: string, scope: string, features: readonly GrowthFeature[]) {
   await updateText(root, "architecture/package-catalog.yaml", (bytes) => bytes + features.map((f) => [
     "  - id: starter." + f.id,
     "    role: portable-feature",
@@ -295,11 +337,17 @@ async function addInstalledProfiles(root: string) {
 }
 
 /** Extend only the disposable, already qualified copy; never change a retained project. */
-export async function qualifyGrowth(root: string, scope: string): Promise<void> {
+export async function qualifyGrowth(root: string, scope: string, projectId: string): Promise<void> {
   await assertCopyPath(root, "packages", "directory");
   await assertCopyPath(root, "tests", "directory");
+  await assertCopyPath(root, "intents", "directory");
+  await assertCopyPath(root, "plans", "directory");
+  await runGit(["init"], root);
   const features = growthFeatures(scope);
+  await addCatalog(root, scope, features);
+  await runGit(["add", "--", "."], root);
   for (const feature of features) {
+    await scaffoldPackage(root, scope, projectId, feature);
     await addPackage(root, scope, feature);
   }
   await addArchitecture(root, features);

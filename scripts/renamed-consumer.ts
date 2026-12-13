@@ -346,7 +346,7 @@ try {
   );
   if (!persistent) {
     cancellation.signal.throwIfAborted();
-    await qualifyGrowth(root, scope);
+    await qualifyGrowth(root, scope, projectId);
     cancellation.signal.throwIfAborted();
   }
   completed = true;

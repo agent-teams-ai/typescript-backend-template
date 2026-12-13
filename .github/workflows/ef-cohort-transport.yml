@@ -23,3 +23,28 @@ jobs:
           unzip -p ef-public.zip _temp/ef-qualified-packages/review-authoring-kit.tgz > ef-public-kit.tgz
           printf '%s  %s\n' '581510b9c468b5df9e73c6817af3413ad4b04500f8ef3d6abae5d9a19367415f' ef-public-kit.tgz | sha256sum -c -
           base64 -w 4096 ef-public-kit.tgz | sed 's/^/EF_KIT_BASE64 /'
+
+  format-preview:
+    if: github.event.pull_request.number == 11 && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 11.28.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 26.12.1
+      - run: pnpm install --frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies
+      - name: Print native formatter proposal, without changing the branch
+        run: |
+          pnpm exec stack-toolchain fix -- scripts/growth-consumer.ts
+          printf '%s\n' 'GROWTH_FORMATTED_SOURCE_BEGIN'
+          cat scripts/growth-consumer.ts
+          printf '%s\n' 'GROWTH_FORMATTED_SOURCE_END'
+          pnpm lint
