@@ -227,6 +227,32 @@ Qualify the combined source through the unchanged complete gate and its own host
 runs. The earlier c97 CI and r2 native receipts above remain evidence of their
 original source; this review does not relabel them as the new source's results.
 
+### Copy inventory and interruption follow-up
+
+Published source `f58e2378047762f06dde51adffb3a2cb40d70c9f` passed the complete
+local gate: 41 tests, five installed consumers, fourteen rejecting controls and
+an actual managed-to-portable copy. Three further review findings concern the
+existing copy tool; this bounded follow-up does not change the module, plugin,
+managed Docs or dependency contracts.
+
+- Read Git's NUL-delimited inventory as data through the existing native process
+  adapter/executor. Preserve native exit, cancellation and cleanup ownership;
+  ordinary diagnostics retain their 2 MiB capture limit. Prove a real inventory
+  above that limit, complete UTF-8 paths and unchanged Git index bytes.
+- Apply strict Git selection whenever the result is retained at an explicit
+  destination, independent of the command spelling. Reject untracked inputs
+  before destination creation.
+- Handle interruption over the owned destination lifecycle. Let active work
+  settle, prevent successful retention after cancellation, clean only a directory
+  this invocation created and preserve the signal exit status. Exercise a real
+  signal in a controlled temporary copy; existing destinations remain untouched.
+
+Estimated handwritten change: 65–100 tooling LOC and 80–130 regression-test LOC.
+Complexity 5/10, expected reliability after qualification 8/10, confidence 8/10
+are planning judgments. Independent review and the unchanged complete local and
+hosted gates qualify the final source. No second process runner, SDK release,
+global capture-limit relaxation or new lifecycle framework is in scope.
+
 ## Scope
 
 Create a public Apache-2.0 GitHub template for Node/TypeScript projects using the

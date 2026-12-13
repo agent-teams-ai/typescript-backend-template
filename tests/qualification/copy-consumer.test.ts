@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { runGit } from "../../scripts/command.ts";
+import { readGitInventory, runGit } from "../../scripts/command.ts";
 import { prepareConsumerCopy, prepareConsumerIdentity } from "../../scripts/copy-consumer.ts";
 
 await test("retained copies rename original identities once and preserve external dependencies", async () => {
@@ -192,8 +192,43 @@ await test("portable directory copies omit owned cache; invalid Git metadata nev
 
     await mkdir(join(source, ".git"));
     await assert.rejects(prepareConsumerCopy(true, source), /Git command failed/u);
+    await assert.rejects(readGitInventory("tracked", source), /Git command failed/u);
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+});
+
+await test("Git inventory exceeds diagnostic capture without truncating NUL-delimited paths", async () => {
+  const source = await mkdtemp(join(tmpdir(), "starter-large-inventory-"));
+  const paths = Array.from(
+    { length: 9_000 },
+    (_, index) => `${"p".repeat(232)}-${String(index).padStart(4, "0")}-é\n.txt`,
+  );
+  assert.ok(Buffer.byteLength(paths.join("\0") + "\0") > 2 * 1024 * 1024);
+  try {
+    await runGit(["init"], source);
+    for (let start = 0; start < paths.length; start += 100) {
+      await Promise.all(
+        paths.slice(start, start + 100).map((path) => writeFile(join(source, path), "")),
+      );
+    }
+    await assert.rejects(runGit(["ls-files", "-z", "--others", "--exclude-standard"], source), {
+      code: "output-limit",
+    });
+    assert.deepEqual(await readGitInventory("untracked", source), paths);
+    const untracked = await prepareConsumerCopy(false, source);
+    assert.ok(paths.every((path) => untracked.includes(path)));
+    assert.equal(untracked.includes("not-selected.txt"), false);
+    await assert.rejects(prepareConsumerCopy(true, source), /no nonignored untracked files/u);
+
+    await runGit(["add", "--", "."], source);
+    const before = await readFile(join(source, ".git/index"));
+    const tracked = await prepareConsumerCopy(true, source);
+    assert.ok(paths.every((path) => tracked.includes(path)));
+    assert.equal(tracked.includes("not-selected.txt"), false);
+    assert.deepEqual(await readFile(join(source, ".git/index")), before);
+  } finally {
+    await rm(source, { recursive: true, force: true });
   }
 });
 

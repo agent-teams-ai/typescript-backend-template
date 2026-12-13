@@ -116,7 +116,7 @@ await test("unreviewed portable Docs authority refuses rename before filesystem 
   }
 });
 
-await test("permanent CLI refuses untracked inputs before destination writes", async () => {
+await test("every retained CLI destination refuses untracked inputs before writes", async () => {
   const root = await mkdtemp(join(tmpdir(), "starter-permanent-copy-guard-"));
   const source = join(root, "source");
   const destination = join(root, "destination");
@@ -137,30 +137,92 @@ await test("permanent CLI refuses untracked inputs before destination writes", a
     await writeFile(join(source, "local-note.txt"), "inert untracked marker\n");
     const index = await readFile(join(source, ".git/index"));
 
-    const result = await runNode(
-      [
-        "--permission",
-        "--allow-fs-read=*",
-        "--allow-child-process",
-        join(source, "scripts/renamed-consumer.ts"),
-        "--persistent",
-        destination,
-        "portable-copy-guard",
-        "@guard/",
-      ],
-      source,
-      [1],
-    );
-    assert.match(result.stderr, /Permanent copies require no nonignored untracked files/u);
-    assert.doesNotMatch(result.stderr, /ERR_ACCESS_DENIED/u);
-    await assert.rejects(lstat(destination), { code: "ENOENT" });
-    assert.deepEqual(await readFile(join(source, ".git/index")), index);
+    for (const flags of [["--persistent"], []]) {
+      const result = await runNode(
+        [
+          "--permission",
+          "--allow-fs-read=*",
+          "--allow-child-process",
+          join(source, "scripts/renamed-consumer.ts"),
+          ...flags,
+          destination,
+          "portable-copy-guard",
+          "@guard/",
+        ],
+        source,
+        [1],
+      );
+      assert.match(result.stderr, /Permanent copies require no nonignored untracked files/u);
+      assert.doesNotMatch(result.stderr, /ERR_ACCESS_DENIED/u);
+      await assert.rejects(lstat(destination), { code: "ENOENT" });
+      assert.deepEqual(await readFile(join(source, ".git/index")), index);
+    }
     assert.equal(
       await readFile(join(source, "local-note.txt"), "utf8"),
       "inert untracked marker\n",
     );
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+});
+
+await test("copy cancellation settles native work before owned cleanup and preserves signal status", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "starter-copy-cancellation-"));
+  const source = join(temporary, "source");
+  try {
+    await (await prepareConsumerCopy()).copy(source);
+    await runGit(["init"], source);
+    await writeFile(join(source, ".git/info/exclude"), "node_modules\n");
+    await runGit(["add", "--", "."], source);
+    await symlink(join(repositoryRoot, "node_modules"), join(source, "node_modules"), "junction");
+    const index = await readFile(join(source, ".git/index"));
+    const manifest = await readFile(join(source, "package.json"));
+    for (const [signal, status] of [
+      ["SIGTERM", 143],
+      ["SIGINT", 130],
+    ] as const) {
+      const destination = join(temporary, signal);
+      const trace = join(temporary, `${signal}.settled`);
+      const preload = join(temporary, `${signal}.mjs`);
+      await writeFile(
+        preload,
+        `import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
+const copy = fs.cp;
+fs.cp = async (...args) => {
+  if (args[1] !== ${JSON.stringify(destination)}) return copy(...args);
+  const active = copy(...args);
+  process.kill(process.pid, ${JSON.stringify(signal)});
+  await active;
+  assert.ok((await fs.lstat(${JSON.stringify(destination)})).isDirectory());
+  await fs.writeFile(${JSON.stringify(trace)}, "Native copy settled before cleanup\\n");
+};
+syncBuiltinESMExports();
+`,
+      );
+      const result = await runNode(
+        [
+          "--import",
+          preload,
+          join(source, "scripts/renamed-consumer.ts"),
+          "--persistent",
+          destination,
+          "cancellation-control",
+          "@cancel-control/",
+        ],
+        source,
+        [status],
+      );
+      assert.equal(result.exitCode, status);
+      assert.equal(await readFile(trace, "utf8"), "Native copy settled before cleanup\n");
+      assert.doesNotMatch(result.stdout, /Portable project retained|installed consumers PASS/u);
+      await assert.rejects(lstat(destination), { code: "ENOENT" });
+      assert.deepEqual(await readFile(join(source, ".git/index")), index);
+      assert.deepEqual(await readFile(join(source, "package.json")), manifest);
+    }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
   }
 });
 
@@ -304,6 +366,7 @@ await test("relative worktrees preserve native authority and independent metadat
     await (await prepareConsumerCopy()).copy(source);
     await runGit(["init", "--separate-git-dir", metadata], source);
     await writeFile(join(source, ".git"), "gitdir: ../metadata\n");
+    await writeFile(join(metadata, "info/exclude"), "node_modules\n");
     await runGit(["add", "--", "."], source);
     await symlink(join(repositoryRoot, "node_modules"), join(source, "node_modules"), "junction");
     const index = await readFile(join(metadata, "index"));

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { cp, lstat, readFile, readdir, realpath } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import { repositoryRoot, runGit } from "./command.ts";
+import { readGitInventory, repositoryRoot, runGit } from "./command.ts";
 
 function escapeIdentity(token: string): string {
   return token.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
@@ -168,34 +168,28 @@ export async function prepareConsumerCopy(persistent = false, sourceRoot = repos
       await realpath(sourceRoot),
       "The copy source must be its Git working tree root.",
     );
-    const untracked = await runGit(
-      ["ls-files", "-z", "--others", "--exclude-standard"],
-      sourceRoot,
-    );
+    const untracked = await readGitInventory("untracked", sourceRoot);
     if (persistent) {
       assert.equal(
-        untracked.stdout,
-        "",
+        untracked.length,
+        0,
         "Permanent copies require no nonignored untracked files. Stage or commit maintained project files; remove or ignore local files before template:copy.",
       );
     }
-    const index = await runGit(["ls-files", "-z", "--stage"], sourceRoot);
-    const tracked = index.stdout
-      .split("\0")
-      .filter(Boolean)
-      .map((entry) => {
-        const boundary = entry.indexOf("\t");
-        const [mode, , stage] = entry.slice(0, boundary).split(" ");
-        const path = entry.slice(boundary + 1);
-        assert.ok(
-          boundary > 0 && ["100644", "100755", "120000"].includes(String(mode)),
-          `Unsupported Git index mode ${mode} at ${path}. Gitlinks cannot be copied; replace the submodule with maintained files before copying.`,
-        );
-        assert.equal(stage, "0", `Resolve the Git index conflict before copying: ${path}`);
-        return path;
-      });
+    const index = await readGitInventory("tracked", sourceRoot);
+    const tracked = index.map((entry) => {
+      const boundary = entry.indexOf("\t");
+      const [mode, , stage] = entry.slice(0, boundary).split(" ");
+      const path = entry.slice(boundary + 1);
+      assert.ok(
+        boundary > 0 && ["100644", "100755", "120000"].includes(String(mode)),
+        `Unsupported Git index mode ${mode} at ${path}. Gitlinks cannot be copied; replace the submodule with maintained files before copying.`,
+      );
+      assert.equal(stage, "0", `Resolve the Git index conflict before copying: ${path}`);
+      return path;
+    });
     selected = new Set([""]);
-    for (const path of [...tracked, ...untracked.stdout.split("\0").filter(Boolean)]) {
+    for (const path of [...tracked, ...untracked]) {
       const parts = path.split("/");
       for (let length = 1; length <= parts.length; length += 1) {
         selected.add(parts.slice(0, length).join("/"));

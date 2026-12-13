@@ -109,7 +109,7 @@ if (destination !== undefined) {
   );
 }
 
-const copySelection = await prepareConsumerCopy(persistent);
+const copySelection = await prepareConsumerCopy(destination !== undefined);
 const rewritePaths = [
   "package.json",
   "pnpm-workspace.yaml",
@@ -184,16 +184,35 @@ const replaceIdentity = await prepareConsumerIdentity(
   scope,
   copySelection.includes,
 );
-// mkdir is exclusive: an existing entry (including a symlink) is never overwritten.
-const root =
-  canonicalDestination ?? (await mkdtemp(join(tmpdir(), "renamed-foundation-consumer-")));
-if (canonicalDestination !== undefined) {
-  await mkdir(root);
-}
+const cancellation = new AbortController();
+let cancellationStatus: number | undefined;
+const cancel = (status: number) => {
+  cancellationStatus ??= status;
+  cancellation.abort();
+};
+const interrupt = () => {
+  cancel(130);
+};
+const terminate = () => {
+  cancel(143);
+};
+process.on("SIGINT", interrupt);
+process.on("SIGTERM", terminate);
+let ownedRoot: string | undefined;
 let completed = false;
 const rewrittenSources: string[] = [];
 try {
+  // Only a successfully created directory belongs to this operation. Keep the
+  // signal owner installed until active work settles and cleanup completes.
+  const root =
+    canonicalDestination ?? (await mkdtemp(join(tmpdir(), "renamed-foundation-consumer-")));
+  if (canonicalDestination !== undefined) {
+    await mkdir(root);
+  }
+  ownedRoot = root;
+  cancellation.signal.throwIfAborted();
   await copySelection.copy(root, omittedDocs);
+  cancellation.signal.throwIfAborted();
   if (managedSource !== undefined) {
     await writeFile(join(root, "AGENTS.md"), managedSource.agentsBytes);
     await writeFile(join(root, "package.json"), managedSource.manifestBytes);
@@ -227,8 +246,11 @@ try {
   for (const path of rewriteRoots) {
     await walk(path);
   }
+  cancellation.signal.throwIfAborted();
   await qualifyConsumerInstall(root);
+  cancellation.signal.throwIfAborted();
   const actualRuntime = await runPnpm(["exec", "node", "-p", "process.versions.node"], root);
+  cancellation.signal.throwIfAborted();
   assert.equal(actualRuntime.stdout.trim(), process.versions.node);
   process.stdout.write(
     `${JSON.stringify({ role: "portable-consumer", node: actualRuntime.stdout.trim() })}\n`,
@@ -261,10 +283,12 @@ try {
     managedSource === undefined ? [] : ["AGENTS.md"],
   );
   process.stdout.write(`${JSON.stringify({ projectId, docsInitPlan: initPlan })}\n`);
+  cancellation.signal.throwIfAborted();
   const initReceipt = await docsInitApply({
     ...initInput,
     expectedPlanDigest: initPlan.planDigest,
   });
+  cancellation.signal.throwIfAborted();
   assert.ok(
     "receiptOutcome" in initReceipt &&
       initReceipt.writeState === "applied" &&
@@ -280,14 +304,22 @@ try {
     await writeFile(join(root, index.path), index.bytes);
     assert.deepEqual(await readFile(join(root, index.path)), index.bytes);
   }
+  cancellation.signal.throwIfAborted();
   await runPnpm(["clean"], root);
+  cancellation.signal.throwIfAborted();
   await runPnpm(["exec", "stack-toolchain", "fix", "--", ...rewrittenSources], root);
+  cancellation.signal.throwIfAborted();
   await assertCopyPath(root, topologyPath);
   await runPnpm(["quality:topology:write"], root);
+  cancellation.signal.throwIfAborted();
   await runPnpm(["check:fast"], root);
+  cancellation.signal.throwIfAborted();
   await runPnpm(["test"], root);
+  cancellation.signal.throwIfAborted();
   await runPnpm(["foundation:check"], root);
+  cancellation.signal.throwIfAborted();
   await runPnpm(["test:packed"], root);
+  cancellation.signal.throwIfAborted();
   process.stdout.write(
     `${projectId} ${scope}: native Docs init, lock, frozen install, full source checks and installed consumers PASS\n`,
   );
@@ -295,8 +327,23 @@ try {
   if (destination !== undefined) {
     process.stdout.write(`Portable project retained at ${root}\n`);
   }
+} catch (cause) {
+  if (cancellationStatus === undefined) {
+    throw cause;
+  }
 } finally {
-  if (destination === undefined || !completed) {
-    await rm(root, { recursive: true, force: true });
+  try {
+    if (
+      ownedRoot !== undefined &&
+      (destination === undefined || !completed || cancellation.signal.aborted)
+    ) {
+      await rm(ownedRoot, { recursive: true, force: true });
+    }
+  } finally {
+    process.removeListener("SIGINT", interrupt);
+    process.removeListener("SIGTERM", terminate);
+    if (cancellationStatus !== undefined) {
+      process.exitCode = cancellationStatus;
+    }
   }
 }
