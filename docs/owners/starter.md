@@ -232,8 +232,11 @@ their separate `document/review@1` / `document/review-rule@1` revisions; use the
 when evolving them. This Host captures flat `title` and `publish` inputs before
 the first suspension; that guarantee does not imply a general deep-copy mechanism.
 Adopt private `0.0.0` archives as one qualified kit with its matching contract
-image and provenance. The extra `project/` packet retained inside the original
-archive has its own adoption route and is not executed by this author exercise.
+image and provenance. The native author command also compiles and executes the
+retained `project/` packet as its `project-review-integration-v1` journey. Generated
+evidence records that packet's own LMU binding and runtime observations under
+`project`. It remains a selected private kit profile; adopting it into a product
+Host still requires the owner's integration and qualification route.
 
 The root development dependency is the unchanged workspace image of that
 retained contract in `fixtures/ef-document-review-contract`. Its package manifest,
