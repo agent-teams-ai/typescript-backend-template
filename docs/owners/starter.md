@@ -334,9 +334,12 @@ configuration, state, authority and resource ports; follow the
 [project integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration).
 Its own frozen lock selects LMU 0.4.0 and actual public EF/GM/Effect imports.
 The compiled TEST Host keeps its separate LMU 0.2.0 qualification; neither
-installation supplies imports for the other. The native author journey also
-qualifies the installed project source. Its graph executes Review and checks
-Quota metadata; scheduler behavior remains in the separate author conformance.
+installation supplies imports for the other. The native author command compiles
+and executes `project-review-integration-v1`, recording its own LMU binding and
+runtime observations under `project`. Its graph executes Review and checks Quota
+metadata; scheduler behavior remains in the separate author conformance.
+This selected private kit profile retains the owner's integration and qualification
+requirements when adopted into a product Host.
 Retain each profile's original evidence and the [single provenance record](../../tests/fixtures/plugin-author/provenance.json).
 
 Keep the selected executable ABI/GM descriptor `document/review-rule@2` and Host

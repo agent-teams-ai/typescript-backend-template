@@ -31,8 +31,9 @@ retain their original evidence and do not qualify this follow-up before executio
    existing adapter/E2E with receiver-free callback controls and the native
    editable project journey on LMU 0.4.0. Retain its output and explain its
    supported route without writing another Host. Public EF publication remains
-   separate. Correct PR #9's inert-project description: its own resulting-main
-   author receipt contains the executed project journey.
+   separate. [PR #10](https://github.com/agent-teams-ai/typescript-foundation-template/pull/10)
+   already corrected the inert-project description; preserve that correction and
+   make the project entrypoint and native evidence explicit in this increment.
 3. **Teach the normal feature-to-library path.** Strengthen AGENTS/README and the
    existing owner guide. Distinguish a cohesive feature, private sub-feature,
    sibling feature, reusable library, GM assembly seam and installed extension.
@@ -88,11 +89,10 @@ cohort. The semantic exports/callbacks declare `this: void`; the selected
 executable ABI/GM descriptor and invocation facade use their second revisions.
 The existing author API, CLI, evidence schema and 28 semantic cases remain
 compatible. Root manifest/catalog/lock, runner, author source and test assertions
-remain unchanged. The author kit retains Node 26.12.1 / pnpm 11.20.0 / LMU 0.2.0;
-the original delivery described its additional `project/` packet as inert.
-Correction in this follow-up: the invoked root `review-author.mjs` installs and
-executes that packet, and the resulting-main author receipt includes its
-`project` journey. Root workspace dependencies remain unchanged.
+remain unchanged. The review fixture retains Node 26.12.1 / pnpm 11.20.0 / LMU
+0.2.0. The native `review-author.mjs` also compiles and executes the embedded
+`project-review-integration-v1` journey with its own locked LMU 0.4.0. Its separate
+project evidence does not change the template's root dependency selection.
 
 The principal risk is mixing private `0.0.0` artifact revisions. The provider ZIP,
 kit, contract and manifest file/archive digests and bindings were verified.
@@ -112,6 +112,22 @@ Estimated handwritten runtime/test change: 0 LOC; current guidance/provenance:
 Complexity 2/10, expected reliability after qualification 9/10, confidence 9/10.
 Independent owner-contract review confirmed unchanged runner/API/evidence
 compatibility; successor execution results are recorded with its delivery.
+
+### Executed project journey clarification
+
+[PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+delivered this cohort; its [resulting-main run](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49112102764)
+passed both complete Node lanes and the independent EF author exercise. Final
+inspection of the native CLI and `project.journey` evidence corrected the earlier
+assumption that an empty root workspace package list made the embedded project
+inert. The native command compiles that packet and runs it in a separate process.
+
+Scope: this plan and the starter owner guide, 20–35 guidance LOC and zero
+runtime/test LOC. Complexity 1/10, expected reliability 9/10, confidence 9/10.
+Verify the description against the original CLI and installed evidence, retain
+independent review, and require the unchanged hosted checks plus resulting-main
+verification. The original kit, locks, runner and qualification assertions remain
+unchanged; this correction introduces no new installation or product guarantee.
 
 ## Historical baseline before PR #7
 
