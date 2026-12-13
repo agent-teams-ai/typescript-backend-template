@@ -1,16 +1,53 @@
 # TypeScript Foundation starter — implementation plan
 
-Status: template setting enabled; PR #5 and PR #6 delivered the published
-Foundation/FMS scaffold correction and native portable copy route. Complete
-post-main Node 24/26 checks and engineering inspection passed at
-`91a75ad997008478355255958a745a7ff3f30049`. This increment includes a source-bound
-native Plan/Apply/Check for the qualified successor Docs cohort and reuses native
-ownership for disposable and persistent portable copies. Hosted execution and
-remote enforcement have their separate owner requirements. See the
-[current readiness checkpoint](#current-readiness-correction--12-december-2026)
-and [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
-for the associated source and hosted results.
-Owner requests: 11 December 2026; readiness and maintenance review on 12 December 2026.
+Status: the modular starter and its managed Docs admission are delivered through
+[PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central #611](https://github.com/agent-teams-ai/.github/pull/611).
+The [current EF adoption](#receiver-free-ef-author-cohort--13-december-2026)
+updates the separately qualified author kit. Earlier sections retain their dated
+source and executed evidence. Remote identity/Actions enforcement remains a
+separate administrative operation.
+Owner requests: 11 December 2026; readiness and maintenance reviews on 12–13 December 2026.
+
+## Receiver-free EF author cohort — 13 December 2026
+
+Current baseline: [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+delivered source `8527179c373237981e805ab771e22079809329f6`; both complete Node
+lanes, the separate EF author exercise and all four managed Docs roles passed.
+[Central #611](https://github.com/agent-teams-ai/.github/pull/611) admitted that
+exact source and passed its post-merge checks. Earlier sections retain their
+dated evidence; this increment owns the remaining private EF adoption.
+
+Adopt the complete author kit from EF
+[`246fb4b1fd34623d2733ad72d7640e7318384c5d`](https://github.com/agent-teams-ai/extension-foundation/tree/246fb4b1fd34623d2733ad72d7640e7318384c5d)
+after its [native package qualification](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49047313705).
+Replace its two original archives, matching contract image and provenance as one
+cohort. The semantic exports/callbacks declare `this: void`; the selected
+executable ABI/GM descriptor and invocation facade use their second revisions.
+The existing author API, CLI, evidence schema and 28 semantic cases remain
+compatible. Root manifest/catalog/lock, runner, author source and test assertions
+remain unchanged. The author kit retains Node 26.12.1 / pnpm 11.20.0 / LMU 0.2.0;
+its additional `project/` packet stays inert in this exercise (`packages: []`,
+only the root `review-author.mjs` is invoked).
+
+The principal risk is mixing private `0.0.0` artifact revisions. The provider ZIP,
+kit, contract and manifest file/archive digests and bindings were verified.
+The existing E2E independently installs the contract archive, compares all three
+files with the retained image, compiles the unchanged author and checks native
+semantic refusal, live lifecycle and separate-process disabled restart.
+
+Acceptance: frozen root install and native compiler metadata preflight;
+`pnpm check:changed`, complete `pnpm check` on both existing Node lanes and
+separate Node 26 `pnpm test:plugin-author`; independent final-diff review,
+required hosted checks and resulting-main verification. Historical receipts
+retain their source identities. Rollback reverts this coherent adoption commit.
+Identity/Actions enforcement remains a separate administrative operation.
+
+Estimated handwritten runtime/test change: 0 LOC; current guidance/provenance:
+45–65 LOC, plus two original archives and the native declaration image.
+Complexity 2/10, expected reliability after qualification 9/10, confidence 9/10.
+Independent owner-contract review confirmed unchanged runner/API/evidence
+compatibility; successor execution results are recorded with its delivery.
 
 ## Complete architecture and executable profiles — 12 December 2026
 
