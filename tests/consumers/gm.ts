@@ -1,6 +1,6 @@
 import { assemblyFor } from "@get-modular/assembly";
 import { createMemoryDocumentStore } from "@starter/document/memory";
-import { documentEntry, type DocumentCapabilities } from "@starter/document-gm";
+import { documentEntry, documentGroup, type DocumentCapabilities } from "@starter/document-gm";
 import { runDocument } from "@starter/document-gm/host";
 
 const store = createMemoryDocumentStore();
@@ -11,7 +11,7 @@ if (first.status !== "saved" || second.status !== "saved" || second.document.rev
 }
 const refused = await assemblyFor<DocumentCapabilities>().prepare({
   profileId: "consumer/missing-store",
-  modules: [documentEntry],
+  modules: [documentGroup],
   roots: { document: documentEntry },
   inputs: {},
 });

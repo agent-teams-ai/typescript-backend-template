@@ -26,7 +26,7 @@ Select the narrowest existing route that exercises the intended integration:
 | Work | Start from | Executable route and boundary |
 | --- | --- | --- |
 | Define a portable capability or implement its behavior | [Semantic contract](../../packages/document-contracts/src/features/document/application/api.ts), [ordinary consumer](../../tests/consumers/plain.ts) | `pnpm test` and `pnpm test:packed`; application-owned values and ports, portable behavior and explicit storage |
-| Assemble selected implementations with GM | [Module entry](../../packages/document-gm/src/features/document/composition/module.ts), [static Host](../../packages/document-gm/src/composition/run-document.ts) | `pnpm demo memory 0 "First document"`; Host-owned store, complete preparation and one activation scope |
+| Assemble selected implementations with GM | [Declaration](../../packages/document-gm/src/features/document/composition/document.declaration.ts), [implementation](../../packages/document-gm/src/features/document/composition/document.module.ts), [feature group](../../packages/document-gm/src/features/document/composition/document.group.ts), [static root](../../packages/document-gm/src/composition/document.root.ts) | `pnpm demo memory 0 "First document"`; Host-owned store, complete preparation and one activation scope |
 | Replace a GM-built capability while work remains in flight | `@starter/document-gm/live`, [live Host exercise](../../tests/document-gm/live-document.test.ts) | `pnpm test:live`; trusted cooperative finite-work Node profile with the exact public LMU release |
 | Author an independently installed plugin | [Author project](../../examples/plugin-author), [EF author-kit contract](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author) | `pnpm test:plugin-author`; isolated private Review/Quota development profile and its existing signed artifact/GM/LMU Host |
 | Add a database, offline client or another runtime | [Conditional infrastructure below](#select-infrastructure-at-its-real-boundary) | Select the owning adapter and qualify the actual target before claiming its guarantees |
@@ -82,7 +82,18 @@ public contract or durable migration with its owner before code depends on it.
    adopted policies when the seam changes. A successful import or typecheck alone
    does not establish behavior, release, permissions or runtime qualification.
 
-The [static-root conformance tests](../../tests/document-gm/conformance.test.ts)
+Keep each inert declaration in `*.declaration.ts`, its wiring in `*.module.ts`
+and the feature's static module list in `document.group.ts`. The
+[static root](../../packages/document-gm/src/composition/document.root.ts) lists
+`documentGroup` in `modules` and uses `documentEntry` only for the `roots` mapping.
+The [Host](../../packages/document-gm/src/composition/run-document.ts) owns the
+store and lifetime; its [input](../../packages/document-gm/src/composition/host-store.inputs.ts)
+uses a separate [declaration](../../packages/document-gm/src/composition/host-store.declaration.ts).
+The package's original public specifiers remain available through its barrel.
+
+The [CMS check](../../scripts/check-cms.ts) passes Foundation's observed source
+graph for the adopted roots to native `checkModuleLayout`; it does not maintain
+another parser. The [static-root conformance tests](../../tests/document-gm/conformance.test.ts)
 call the actual `prepareDocument` through native `checkNamespaces`, `checkWiring`,
 `isolate` and `smoke`. Keep the binding oracle independent of the completed plan.
 The contract owner's [shared store suite](../../tests/document/store-contract.ts)
@@ -146,6 +157,17 @@ Canonical Document state stays in the borrowed store. The
 [memory authority fixture](../../tests/fixtures/live-authority.ts) teaches the
 publication contract with finite retained receipts; a real authority requires
 its own storage and recovery evidence.
+
+The [FMS profile](../../architecture/feature-module-standard.json) maps this file
+as a Host `moduleComposition` adapter, using the accepted CMS placement precedence.
+It composes one runtime-selected, already admitted Host entry per generation; it has no
+local `implement` module or source-owned feature group. The supplying Host keeps
+its own declaration/module layout and admission obligations. The static feature's
+`documentGroup` belongs to the separate static root shown above. Native layout
+checks inspect observed source files and imports; they do not prove `prepare`
+arguments, loader authority or production dynamic admission. This live exercise
+remains TEST, with production dynamic adoption and G1 qualification separate.
+
 
 Use the maintained [LMU Host-port and ownership contract](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md)
 for the actual operation:

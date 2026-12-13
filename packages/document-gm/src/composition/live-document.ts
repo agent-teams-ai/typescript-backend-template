@@ -1,4 +1,4 @@
-import { assemblyFor, declareModule, input, type ModuleEntry } from "@get-modular/assembly";
+import { assemblyFor, type ModuleEntry } from "@get-modular/assembly";
 import type { ModuleDeclaration } from "@get-modular/core";
 import type { Resources } from "@get-modular/resources";
 import type {
@@ -10,6 +10,7 @@ import type {
 import { StoreCapability, type DocumentCapabilities } from "@starter/document-gm-contracts";
 import type { CandidateDescription, PreparationPort } from "live-module-updates";
 import { createResourcesPreparation } from "live-module-updates/resources";
+import { liveStoreInput } from "./live-host-store.inputs.js";
 
 export type LiveDocumentEntry = ModuleEntry<DocumentCapabilities, ModuleDeclaration, DocumentApi>;
 
@@ -26,22 +27,13 @@ export function createDocumentPreparation(
     resources: Resources,
   ) => LiveDocumentEntry | PromiseLike<LiveDocumentEntry>,
 ): PreparationPort<readonly [RenameDocument], RenameDocumentResult> {
-  const borrowed = input<DocumentCapabilities>()(
-    declareModule({
-      moduleId: "starter/host-store",
-      implementationId: "starter/host-store/selected",
-      owner: { authority: "starter", path: ["live-document-host"] },
-      provides: [StoreCapability.provide()],
-      slots: [],
-    }),
-  );
   return createResourcesPreparation(async ({ request }, resources) => {
     const document = await load(request.candidate, resources);
     const preparation = await assemblyFor<DocumentCapabilities>().prepare({
       profileId: "starter/live-document",
       modules: [document],
       roots: { document },
-      inputs: { store: borrowed },
+      inputs: { store: liveStoreInput },
     });
     if (preparation.status !== "prepared") {
       throw new Error("Document generation composition was refused.", { cause: preparation });

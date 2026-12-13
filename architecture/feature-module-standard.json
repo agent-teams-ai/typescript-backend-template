@@ -149,12 +149,19 @@
       "generatedRoots": [],
       "publicApi": [],
       "compositionSurfaces": [
-        "packages/document-gm/src/features/document/composition/module.ts"
+        "packages/document-gm/src/features/document/composition/module.ts",
+        "packages/document-gm/src/features/document/composition/document.module.ts",
+        "packages/document-gm/src/features/document/composition/document.group.ts"
       ],
       "moduleComposition": [
         "packages/document-gm/src/composition/cli.ts",
+        "packages/document-gm/src/composition/document.root.ts",
+        "packages/document-gm/src/composition/host-store.declaration.ts",
+        "packages/document-gm/src/composition/host-store.inputs.ts",
         "packages/document-gm/src/composition/run-document.ts",
-        "packages/document-gm/src/composition/live-document.ts"
+        "packages/document-gm/src/composition/live-document.ts",
+        "packages/document-gm/src/composition/live-host-store.declaration.ts",
+        "packages/document-gm/src/composition/live-host-store.inputs.ts"
       ]
     }
   ]

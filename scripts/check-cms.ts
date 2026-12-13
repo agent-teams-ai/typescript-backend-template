@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { observeSourceGraph } from "@agent-teams/engineering-foundation/source-graph";
+import { checkModuleLayout } from "@get-modular/conformance";
 import { readObject } from "./artifacts.ts";
 import { repositoryRoot } from "./command.ts";
 import { readFeatureProfile } from "./feature-profile.ts";
@@ -26,6 +28,65 @@ function paths(value: unknown): readonly string[] {
   );
   assert.equal(new Set(values).size, values.length, "cms.mapping.duplicate");
   return values;
+}
+
+function compositionPaths(
+  profile: Record<string, unknown>,
+  expected: readonly string[],
+): readonly string[] {
+  record(profile.staticComposition);
+  record(profile.liveComposition);
+  const composition = [
+    profile.staticComposition.publicEntry,
+    profile.staticComposition.entry,
+    profile.staticComposition.group,
+    profile.staticComposition.root,
+    profile.staticComposition.hostDeclaration,
+    profile.staticComposition.inputs,
+    profile.staticComposition.host,
+    profile.staticComposition.cli,
+    profile.liveComposition.entry,
+    profile.liveComposition.declaration,
+    profile.liveComposition.inputs,
+  ].map(text);
+  for (const [field, suffix] of [
+    ["declaration", ".declaration.ts"],
+    ["entry", ".module.ts"],
+    ["group", ".group.ts"],
+    ["root", ".root.ts"],
+    ["hostDeclaration", ".declaration.ts"],
+    ["inputs", ".inputs.ts"],
+  ]) {
+    assert.ok(
+      text(profile.staticComposition[text(field)]).endsWith(text(suffix)),
+      "cms.static-layout.mapping",
+    );
+  }
+  assert.deepEqual(composition.toSorted(), [...expected].toSorted(), "cms.composition.mapping");
+  return [text(profile.staticComposition.declaration), ...composition];
+}
+
+async function checkNativeLayout(root: string, roots: readonly string[]): Promise<void> {
+  const graph = await observeSourceGraph({ consumerRoot: root, roots });
+  assert.deepEqual(graph.parseFailures, [], "cms.layout.parse-failure");
+  assert.deepEqual(graph.unresolved, [], "cms.layout.unresolved");
+  assert.deepEqual(graph.unresolvedRuntimeReferences, [], "cms.layout.runtime-reference");
+  const useCases = graph.runtimeExports.filter(({ path }) =>
+    path.includes("/application/use-cases/"),
+  );
+  assert.ok(
+    useCases.every(({ status }) => status === "complete"),
+    "cms.layout.export-facts-incomplete",
+  );
+  checkModuleLayout({
+    files: graph.files,
+    imports: graph.edges.map(({ from, to, mode }) => ({
+      from,
+      to,
+      mode: mode === "runtime" ? "value" : "type",
+    })),
+    useCaseExports: Object.fromEntries(useCases.map(({ path, exports }) => [path, exports])),
+  });
 }
 
 async function checkCommands(root: string, checks: unknown): Promise<void> {
@@ -164,20 +225,9 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
     fms.modules.flatMap((module) => module.publicApi).toSorted(),
     "cms.contract.mapping",
   );
-  record(profile.staticComposition);
-  record(profile.liveComposition);
-  const composition = [
-    profile.staticComposition.entry,
-    profile.staticComposition.host,
-    profile.staticComposition.cli,
-    profile.liveComposition.entry,
-  ].map(text);
-  assert.deepEqual(
-    composition.toSorted(),
-    boundaries
-      .flatMap((module) => [...module.compositionSurfaces, ...module.moduleComposition])
-      .toSorted(),
-    "cms.composition.mapping",
+  const composition = compositionPaths(
+    profile,
+    boundaries.flatMap((module) => [...module.compositionSurfaces, ...module.moduleComposition]),
   );
   const tests = paths(profile.testMapping);
   // This starter's actual acceptance routes, independent of the adopted mapping.
@@ -202,6 +252,7 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
   ]) {
     assert.ok((await stat(local(path))).isFile(), "cms.path.missing");
   }
+  await checkNativeLayout(root, paths(profile.roots));
   await checkCommands(root, profile.checks);
 }
 

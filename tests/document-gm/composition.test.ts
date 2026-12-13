@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { assemblyFor, declareModule, implement } from "@get-modular/assembly";
 import { createMemoryDocumentStore } from "@starter/document/memory";
-import { documentEntry, type DocumentCapabilities } from "@starter/document-gm";
+import { documentEntry, documentGroup, type DocumentCapabilities } from "@starter/document-gm";
 import { borrowedStoreInput, runDocument } from "@starter/document-gm/host";
 
 await test("the GM Host snapshots a mutable command before preparation", async () => {
@@ -50,15 +50,26 @@ await test("missing or wrong required store wiring is refused before any factory
   );
   const result = await assemblyFor<DocumentCapabilities>().prepare({
     profileId: "test/missing-store",
-    modules: [documentEntry, probe],
+    modules: [documentGroup, probe],
     roots: { document: documentEntry, probe },
     inputs: {},
   });
-  assert.equal(result.status, "failed");
+  assert.ok(result.status === "failed");
+  assert.equal(result.error.code, "assembly.prepare.unresolved-binding");
+  assert.deepEqual(result.error.cause, [
+    {
+      consumerImplementationId: "starter/document/portable",
+      slotId: "store",
+      capabilityId: "starter/document-store",
+      cardinality: "required",
+      groupPath: ["document"],
+      candidates: [],
+    },
+  ]);
   assert.equal(factoryCalls, 0);
   const wrong = await assemblyFor<DocumentCapabilities>().prepare({
     profileId: "test/wrong-store",
-    modules: [documentEntry, probe],
+    modules: [documentGroup, probe],
     roots: { document: documentEntry, probe },
     inputs: { store: borrowedStoreInput },
     bindings: [

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import {
-  cp,
   lstat,
   mkdir,
   mkdtemp,
@@ -16,7 +15,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, sep } from "node:path";
 import { docsInfoV2, docsInitApply, docsInitPlan } from "@agent-teams/docs-protocol";
 import { assertCopyPath, prepareConsumerCopy, prepareConsumerIdentity } from "./copy-consumer.ts";
-import { qualifyConsumerInstall, repositoryRoot, runNode, runPnpm } from "./command.ts";
+import { qualifyConsumerInstall, repositoryRoot, runGit, runNode, runPnpm } from "./command.ts";
 import { inspectManagedCopySource } from "./managed-copy-source.ts";
 
 const copyArguments = process.argv.slice(2);
@@ -85,19 +84,18 @@ const indexes = await Promise.all(
   }),
 );
 
+let canonicalDestination: string | undefined;
 if (destination !== undefined) {
   assert.ok(isAbsolute(destination), "The copy destination must be absolute.");
   const destinationParent = await realpath(dirname(destination));
-  const fromSource = relative(
-    await realpath(repositoryRoot),
-    join(destinationParent, basename(destination)),
-  );
+  canonicalDestination = join(destinationParent, basename(destination));
+  const fromSource = relative(await realpath(repositoryRoot), canonicalDestination);
   assert.ok(
     fromSource.split(sep)[0] === ".." || isAbsolute(fromSource),
     "The copy destination must be outside its source.",
   );
   await assert.rejects(
-    lstat(destination),
+    lstat(canonicalDestination),
     { code: "ENOENT" },
     "The copy destination must not exist.",
   );
@@ -111,7 +109,7 @@ if (destination !== undefined) {
   );
 }
 
-const copyConsumer = await prepareConsumerCopy(persistent);
+const copySelection = await prepareConsumerCopy(persistent);
 const rewritePaths = [
   "package.json",
   "pnpm-workspace.yaml",
@@ -122,7 +120,8 @@ const rewritePaths = [
   "architecture/foundation/dependency-declarations.yaml",
 ];
 const rewriteRoots = ["packages", "scripts", "tests", "examples"];
-for (const path of rewritePaths) {
+const topologyPath = "architecture/foundation/quality-source-topology.json";
+for (const path of [...rewritePaths, topologyPath]) {
   await assertCopyPath(repositoryRoot, path);
 }
 for (const path of rewriteRoots) {
@@ -134,8 +133,9 @@ for (const path of rewriteRoots) {
 if (!persistent && managedSource !== undefined) {
   const fixture = await mkdtemp(join(tmpdir(), "managed-copy-refusal-"));
   try {
-    await copyConsumer(fixture);
-    await cp(join(repositoryRoot, ".git"), join(fixture, ".git"), { recursive: true });
+    await copySelection.copy(fixture);
+    await runGit(["init"], fixture);
+    await runGit(["add", "--", "."], fixture);
     await symlink(join(repositoryRoot, "node_modules"), join(fixture, "node_modules"), "junction");
     await runNode(
       [join(fixture, "scripts/managed-copy-source.ts")],
@@ -178,16 +178,22 @@ if (!persistent && managedSource !== undefined) {
 const identity = randomUUID();
 const projectId = requestedProject ?? `qualification-${identity}`;
 const scope = requestedScope ?? `@qualification-${identity}/`;
-const replaceIdentity = await prepareConsumerIdentity(repositoryRoot, projectId, scope);
+const replaceIdentity = await prepareConsumerIdentity(
+  repositoryRoot,
+  projectId,
+  scope,
+  copySelection.includes,
+);
 // mkdir is exclusive: an existing entry (including a symlink) is never overwritten.
-const root = destination ?? (await mkdtemp(join(tmpdir(), "renamed-foundation-consumer-")));
-if (destination !== undefined) {
+const root =
+  canonicalDestination ?? (await mkdtemp(join(tmpdir(), "renamed-foundation-consumer-")));
+if (canonicalDestination !== undefined) {
   await mkdir(root);
 }
 let completed = false;
 const rewrittenSources: string[] = [];
 try {
-  await copyConsumer(root, omittedDocs);
+  await copySelection.copy(root, omittedDocs);
   if (managedSource !== undefined) {
     await writeFile(join(root, "AGENTS.md"), managedSource.agentsBytes);
     await writeFile(join(root, "package.json"), managedSource.manifestBytes);
@@ -276,6 +282,7 @@ try {
   }
   await runPnpm(["clean"], root);
   await runPnpm(["exec", "stack-toolchain", "fix", "--", ...rewrittenSources], root);
+  await assertCopyPath(root, topologyPath);
   await runPnpm(["quality:topology:write"], root);
   await runPnpm(["check:fast"], root);
   await runPnpm(["test"], root);

@@ -57,7 +57,7 @@ boundaries:
   - id: document.gm
     roots: [packages/document-gm/src/features/document/composition]
     packageExports: ["."]
-    entrypoints: [packages/document-gm/src/features/document/composition/module.ts]
+    entrypoints: [packages/document-gm/src/features/document/composition/module.ts, packages/document-gm/src/features/document/composition/document.module.ts, packages/document-gm/src/features/document/composition/document.group.ts]
     allow:
       boundaries: [document.ports, document.composition, document.gm-contracts]
       packages: ["@starter/document", "@starter/document-contracts", "@starter/document-gm-contracts", "@get-modular/assembly", "@get-modular/core"]
@@ -78,7 +78,7 @@ boundaries:
     entrypoints: [scripts/command.ts, scripts/copy-consumer.ts, scripts/plugin-author.ts]
     allow:
       boundaries: []
-      packages: ["@agent-teams/docs-protocol", "@agent-teams/docs-protocol-agent-teams", "@agent-teams/feature-module-standard", node-or-bun]
+      packages: ["@agent-teams/docs-protocol", "@agent-teams/docs-protocol-agent-teams", "@agent-teams/engineering-foundation", "@agent-teams/feature-module-standard", "@get-modular/conformance", node-or-bun]
       builtins: [node:assert/strict, node:crypto, node:fs/promises, node:os, node:path, node:url, node:util]
       runtimeReferences: []
   - id: repository.tests

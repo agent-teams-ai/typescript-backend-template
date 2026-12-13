@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assemblyFor, implement } from "@get-modular/assembly";
+import { assemblyFor, entriesOf, implement } from "@get-modular/assembly";
 import {
   checkNamespaces,
   checkWiring,
@@ -13,7 +13,7 @@ import type {
   ReadDocumentResult,
   RenameDocumentResult,
 } from "@starter/document-contracts";
-import { documentEntry } from "@starter/document-gm";
+import { documentEntry, documentGroup } from "@starter/document-gm";
 import { borrowedStoreInput, prepareDocument } from "@starter/document-gm/host";
 import { StoreCapability, type DocumentCapabilities } from "@starter/document-gm-contracts";
 import { createDocumentStoreFake } from "../document/store-contract.ts";
@@ -29,6 +29,7 @@ const wiring: WiringOracle = {
 const declarations = [documentEntry.declaration, borrowedStoreInput.declaration];
 
 await test("the static root has the declared namespace and independent provider/input/root oracle", async () => {
+  assert.deepEqual(entriesOf([documentGroup]), [documentEntry]);
   checkNamespaces({ namespace: "starter", declarations });
   const preparation = await prepareDocument(assemblyFor<DocumentCapabilities>());
   if (preparation.status !== "prepared") {

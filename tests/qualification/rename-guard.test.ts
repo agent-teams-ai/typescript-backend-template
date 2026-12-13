@@ -1,10 +1,21 @@
 import assert from "node:assert/strict";
-import { cp, lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import {
+  cp,
+  lstat,
+  mkdir,
+  mkdtemp,
+  readFile,
+  realpath,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { docsInfoV2, docsInitApply, docsInitPlan } from "@agent-teams/docs-protocol";
 import { repositoryRoot, runGit, runNode } from "../../scripts/command.ts";
+import { prepareConsumerCopy } from "../../scripts/copy-consumer.ts";
 
 async function copyRenameEntrypoint(root: string): Promise<void> {
   await mkdir(join(root, "scripts"));
@@ -153,11 +164,13 @@ await test("permanent CLI refuses untracked inputs before destination writes", a
   }
 });
 
-await test("permanent CLI refuses linked rewrite files and parents before destination writes", async () => {
+await test("permanent CLI refuses linked rewrite and generated topology targets before writes", async () => {
   const temporary = await mkdtemp(join(tmpdir(), "starter-linked-copy-guard-"));
   try {
-    for (const linkedParent of [false, true]) {
-      const root = join(temporary, linkedParent ? "parent" : "file");
+    for (const variant of ["file", "parent", "topology"]) {
+      const linkedParent = variant === "parent";
+      const name = variant === "topology" ? "quality-source-topology.json" : "scaffolding.yaml";
+      const root = join(temporary, variant);
       const source = join(root, "source");
       const external = join(root, "external");
       const destination = join(root, "destination");
@@ -177,19 +190,21 @@ await test("permanent CLI refuses linked rewrite files and parents before destin
         "pnpm-workspace.yaml",
         "foundation.config.yaml",
         "architecture/package-catalog.yaml",
+        "architecture/foundation/scaffolding.yaml",
+        "architecture/foundation/source-dependencies.yaml",
+        "architecture/foundation/dependency-declarations.yaml",
+        "architecture/foundation/quality-source-topology.json",
       ]) {
         await cp(join(repositoryRoot, path), join(source, path));
       }
       const marker = "projectId: external-marker\n";
-      await writeFile(join(external, "scaffolding.yaml"), marker);
+      await writeFile(join(external, name), marker);
       if (linkedParent) {
         await rm(join(source, "architecture/foundation"), { recursive: true });
         await symlink(external, join(source, "architecture/foundation"), "junction");
       } else {
-        await symlink(
-          join(external, "scaffolding.yaml"),
-          join(source, "architecture/foundation/scaffolding.yaml"),
-        );
+        await rm(join(source, "architecture/foundation", name));
+        await symlink(join(external, name), join(source, "architecture/foundation", name));
       }
       const result = await runNode(
         [
@@ -206,12 +221,135 @@ await test("permanent CLI refuses linked rewrite files and parents before destin
       );
       assert.match(
         result.stderr,
-        /Rename inputs require ordinary (?:files|directories): architecture\/foundation\/scaffolding\.yaml/u,
+        /Rename inputs require ordinary (?:files|directories): architecture\/foundation\//u,
       );
+      assert.ok(result.stderr.includes(`architecture/foundation/${name}`));
       assert.doesNotMatch(result.stderr, /ERR_ACCESS_DENIED/u);
       await assert.rejects(lstat(destination), { code: "ENOENT" });
-      assert.equal(await readFile(join(external, "scaffolding.yaml"), "utf8"), marker);
+      assert.equal(await readFile(join(external, name), "utf8"), marker);
     }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+await test("canonical destination preserves a different lexical path after a bounded copy failure", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "starter-canonical-copy-"));
+  const source = join(temporary, "source");
+  const logical = join(temporary, "logical");
+  const physical = join(temporary, "physical");
+  try {
+    await mkdir(source);
+    await mkdir(join(logical, "copy"), { recursive: true });
+    await mkdir(join(physical, "nested"), { recursive: true });
+    await symlink(join(physical, "nested"), join(logical, "bridge"), "junction");
+    const marker = '{"name":"outside-copy-marker"}\n';
+    await writeFile(join(logical, "copy/package.json"), marker);
+    await copyRenameEntrypoint(source);
+    const input = {
+      consumerRoot: source,
+      projectId: "template-rename-guard",
+      ownerId: "architecture",
+    };
+    const plan = await docsInitPlan(input);
+    const applied = await docsInitApply({ ...input, expectedPlanDigest: plan.planDigest });
+    assert.ok("receiptOutcome" in applied && applied.receiptOutcome === "applied");
+    for (const path of ["packages/feature", "architecture/foundation", "tests", "examples"]) {
+      await mkdir(join(source, path), { recursive: true });
+    }
+    const files = {
+      "packages/feature/package.json": '{"name":"@source/feature"}',
+      "pnpm-workspace.yaml": "packages: [packages/*]\n",
+      "foundation.config.yaml": "project:\n  id: template-rename-guard\n",
+      "architecture/package-catalog.yaml": "packages: {}\n",
+      "architecture/foundation/scaffolding.yaml": "projectId: template-rename-guard\n",
+      "architecture/foundation/source-dependencies.yaml": "schemaVersion: 1\n",
+      "architecture/foundation/dependency-declarations.yaml": 'reservedScopes: ["@source/"]\n',
+      "architecture/foundation/quality-source-topology.json": "{}\n",
+    };
+    for (const [path, bytes] of Object.entries(files)) {
+      await writeFile(join(source, path), bytes);
+    }
+    // Retain the raw symlink/.. route. path.join would erase the condition under test.
+    const destination = `${logical}/bridge/../copy`;
+    const result = await runNode(
+      [
+        "--permission",
+        "--allow-fs-read=*",
+        `--allow-fs-write=${temporary}`,
+        join(source, "scripts/renamed-consumer.ts"),
+        "--persistent",
+        destination,
+        "true",
+        "@guard/",
+      ],
+      source,
+      [1],
+    );
+    // Child execution is deliberately refused only after the copy/rewrite phase.
+    assert.match(result.stderr, /ChildProcess/u);
+    assert.equal(await readFile(join(logical, "copy/package.json"), "utf8"), marker);
+    await assert.rejects(lstat(join(physical, "copy")), { code: "ENOENT" });
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+await test("relative worktrees preserve native authority and independent metadata in their adopted profile", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "starter-relative-git-copy-"));
+  const source = join(temporary, "source");
+  const metadata = join(temporary, "metadata");
+  const destination = join(temporary, "destination");
+  try {
+    await (await prepareConsumerCopy()).copy(source);
+    await runGit(["init", "--separate-git-dir", metadata], source);
+    await writeFile(join(source, ".git"), "gitdir: ../metadata\n");
+    await runGit(["add", "--", "."], source);
+    await symlink(join(repositoryRoot, "node_modules"), join(source, "node_modules"), "junction");
+    const index = await readFile(join(metadata, "index"));
+    const gitRoot = await runGit(["rev-parse", "--show-toplevel"], source);
+    const gitDirectory = await runGit(["rev-parse", "--absolute-git-dir"], source);
+    assert.equal(await realpath(gitRoot.stdout.replace(/\n$/u, "")), await realpath(source));
+    assert.equal(await realpath(gitDirectory.stdout.replace(/\n$/u, "")), await realpath(metadata));
+    const managedInput = await lstat(
+      join(source, "architecture/foundation/docs-consumer-integration.json"),
+    ).catch((error: unknown) => {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+        return;
+      }
+      throw error;
+    });
+    if (managedInput === undefined) {
+      const info = await docsInfoV2({ consumerRoot: source, profilePath: "docs.config.yaml" });
+      assert.equal(info.exitCode, 0);
+      assert.equal(info.envelope.outcome, "success");
+      assert.deepEqual(info.envelope.diagnostics, []);
+    }
+    const result = await runNode(
+      [
+        join(source, "scripts/renamed-consumer.ts"),
+        destination,
+        "metadata-control",
+        "@agent-teams/",
+      ],
+      source,
+      [1],
+    );
+    if (managedInput !== undefined) {
+      assert.match(
+        result.stdout,
+        /Managed damaged-asset refusal: actual native diagnostic and source preservation PASS/u,
+      );
+    } else {
+      assert.doesNotMatch(
+        result.stdout,
+        /managed-source-controller|Managed damaged-asset refusal/u,
+      );
+    }
+    assert.match(result.stderr, /npm scope is already used by an external dependency/u);
+    assert.equal(await readFile(join(source, ".git"), "utf8"), "gitdir: ../metadata\n");
+    assert.deepEqual(await readFile(join(metadata, "index")), index);
+    await assert.rejects(lstat(destination), { code: "ENOENT" });
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }

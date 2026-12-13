@@ -25,7 +25,13 @@
     "packages/document-gm-contracts/src/features/document/contracts/capabilities.ts"
   ],
   "staticComposition": {
-    "entry": "packages/document-gm/src/features/document/composition/module.ts",
+    "publicEntry": "packages/document-gm/src/features/document/composition/module.ts",
+    "declaration": "packages/document-gm/src/features/document/composition/document.declaration.ts",
+    "entry": "packages/document-gm/src/features/document/composition/document.module.ts",
+    "group": "packages/document-gm/src/features/document/composition/document.group.ts",
+    "root": "packages/document-gm/src/composition/document.root.ts",
+    "hostDeclaration": "packages/document-gm/src/composition/host-store.declaration.ts",
+    "inputs": "packages/document-gm/src/composition/host-store.inputs.ts",
     "host": "packages/document-gm/src/composition/run-document.ts",
     "profileId": "starter/node",
     "mechanism": "Core/Assembly required borrowed store input",
@@ -34,11 +40,14 @@
   "liveComposition": {
     "entry": "packages/document-gm/src/composition/live-document.ts",
     "profile": "cooperative-operation-v1",
-    "classification": "TEST, trusted pre-admitted statically selected implementations",
+    "classification": "TEST, trusted pre-admitted Host-selected implementations",
     "stateOwner": "Host DocumentStore",
     "publicationOwner": "Host UpdateAuthority",
     "lifetimeOwner": "LMU with GM Resources preparation",
-    "artifactAdmission": "Host before calling this preparation adapter; no arbitrary loader or general dynamic-graph admission claim"
+    "artifactAdmission": "Host before calling this preparation adapter; no arbitrary loader or general dynamic-graph admission claim",
+    "declaration": "packages/document-gm/src/composition/live-host-store.declaration.ts",
+    "inputs": "packages/document-gm/src/composition/live-host-store.inputs.ts",
+    "layoutMapping": "FMS moduleComposition maps this file as a Host preparation adapter under the CMS feature-layout profile precedence. It composes one runtime-selected, already admitted Host entry per generation and owns no local implement module or feature group; the supplying Host retains its source layout and admission obligations."
   },
   "notAdopted": [
     {
@@ -71,5 +80,5 @@
     "tests/document/store-contract.ts",
     "tests/document/store-contract.test.ts"
   ],
-  "qualificationBoundary": "Source inventory and native module conformance cover the declared slice. This is not a universal semantic ownership checker or qualification of a production dynamic Host."
+  "qualificationBoundary": "Source inventory and native module layout/conformance cover the declared slice. checkModuleLayout uses observed files and import edges; it does not prove prepare-call AST semantics, artifact admission or a production dynamic Host. The live adapter remains TEST; production dynamic admission and G1 qualification remain separate Host obligations."
 }

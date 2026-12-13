@@ -32,8 +32,10 @@ export async function prepareConsumerIdentity(
   sourceRoot: string,
   projectId: string,
   scope: string,
+  includes: (path: string) => boolean,
 ): Promise<(bytes: string, path: string) => string> {
   const manifest = async (path: string): Promise<Record<string, unknown>> => {
+    assert.ok(includes(path), `Selected copy requires a maintained manifest: ${path}`);
     await assertCopyPath(sourceRoot, path);
     const value: unknown = JSON.parse(await readFile(join(sourceRoot, path), "utf8"));
     assert.ok(typeof value === "object" && value !== null && !Array.isArray(value));
@@ -46,8 +48,15 @@ export async function prepareConsumerIdentity(
   const sourceProject = rootName.slice(rootName.lastIndexOf("/") + 1);
   const workspaces = await Promise.all(
     (await readdir(join(sourceRoot, "packages"), { withFileTypes: true }))
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => manifest(`packages/${entry.name}/package.json`)),
+      .filter(
+        (entry) =>
+          includes(`packages/${entry.name}`) && (entry.isDirectory() || entry.isSymbolicLink()),
+      )
+      .map(async (entry) => {
+        const path = `packages/${entry.name}`;
+        await assertCopyPath(sourceRoot, path, "directory");
+        return manifest(`${path}/package.json`);
+      }),
   );
   const names = workspaces.map((entry) => {
     assert.ok(typeof entry.name === "string" && /^@[^/]+\/[^/]+$/u.test(entry.name));
@@ -117,7 +126,7 @@ export async function prepareConsumerIdentity(
       return renamed;
     }
     const projectField = new RegExp(
-      `^([\\t ]*${field}:[\\t ]*)${escapeIdentity(sourceProject)}([\\t ]*)$`,
+      `^([\\t ]*${field}:[\\t ]*)(?:${escapeIdentity(sourceProject)}|${escapeIdentity(JSON.stringify(sourceProject))})([\\t ]*)$`,
       "mu",
     );
     assert.match(
@@ -127,7 +136,8 @@ export async function prepareConsumerIdentity(
     );
     return renamed.replace(
       projectField,
-      (_match: string, prefix: string, suffix: string) => `${prefix}${projectId}${suffix}`,
+      (_match: string, prefix: string, suffix: string) =>
+        `${prefix}${JSON.stringify(projectId)}${suffix}`,
     );
   };
 }
@@ -154,35 +164,49 @@ export async function prepareConsumerCopy(persistent = false, sourceRoot = repos
   if (metadata !== undefined) {
     const root = await runGit(["rev-parse", "--show-toplevel"], sourceRoot);
     assert.equal(
-      await realpath(root.stdout.trimEnd()),
+      await realpath(root.stdout.replace(/\n$/u, "")),
       await realpath(sourceRoot),
       "The copy source must be its Git working tree root.",
     );
+    const untracked = await runGit(
+      ["ls-files", "-z", "--others", "--exclude-standard"],
+      sourceRoot,
+    );
     if (persistent) {
-      const untracked = await runGit(
-        ["ls-files", "-z", "--others", "--exclude-standard"],
-        sourceRoot,
-      );
       assert.equal(
         untracked.stdout,
         "",
         "Permanent copies require no nonignored untracked files. Stage or commit maintained project files; remove or ignore local files before template:copy.",
       );
     }
-    const files = await runGit(
-      ["ls-files", "-z", "--cached", ...(persistent ? [] : ["--others"]), "--exclude-standard"],
-      sourceRoot,
-    );
+    const index = await runGit(["ls-files", "-z", "--stage"], sourceRoot);
+    const tracked = index.stdout
+      .split("\0")
+      .filter(Boolean)
+      .map((entry) => {
+        const boundary = entry.indexOf("\t");
+        const [mode, , stage] = entry.slice(0, boundary).split(" ");
+        const path = entry.slice(boundary + 1);
+        assert.ok(
+          boundary > 0 && ["100644", "100755", "120000"].includes(String(mode)),
+          `Unsupported Git index mode ${mode} at ${path}. Gitlinks cannot be copied; replace the submodule with maintained files before copying.`,
+        );
+        assert.equal(stage, "0", `Resolve the Git index conflict before copying: ${path}`);
+        return path;
+      });
     selected = new Set([""]);
-    for (const path of files.stdout.split("\0").filter(Boolean)) {
+    for (const path of [...tracked, ...untracked.stdout.split("\0").filter(Boolean)]) {
       const parts = path.split("/");
       for (let length = 1; length <= parts.length; length += 1) {
         selected.add(parts.slice(0, length).join("/"));
       }
     }
   }
+  const includes = (path: string): boolean =>
+    path.split("/").every((part) => !excluded.has(part)) &&
+    (selected === undefined || selected.has(path));
   // A portable source without Git retains its explicit directory-copy contract.
-  return async (destination: string, omittedPaths: readonly string[] = []): Promise<void> => {
+  const copy = async (destination: string, omittedPaths: readonly string[] = []): Promise<void> => {
     const omitted = new Set([".docs-protocol/cache", ...omittedPaths]);
     await cp(sourceRoot, destination, {
       recursive: true,
@@ -190,14 +214,11 @@ export async function prepareConsumerCopy(persistent = false, sourceRoot = repos
       filter: (source) => {
         const parts = relative(sourceRoot, source).split(sep);
         const path = parts.join("/");
-        return (
-          !omitted.has(path) &&
-          parts.every((part) => !excluded.has(part)) &&
-          (selected === undefined || selected.has(path))
-        );
+        return !omitted.has(path) && includes(path);
       },
     });
   };
+  return { copy, includes };
 }
 
 /** Each qualification owns a fresh external directory; local authority is never rewritten. */
@@ -205,7 +226,5 @@ export async function copyConsumer(
   destination: string,
   omittedPaths: readonly string[] = [],
 ): Promise<void> {
-  await (
-    await prepareConsumerCopy()
-  )(destination, omittedPaths);
+  await (await prepareConsumerCopy()).copy(destination, omittedPaths);
 }

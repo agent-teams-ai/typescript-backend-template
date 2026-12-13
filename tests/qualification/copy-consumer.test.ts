@@ -40,13 +40,19 @@ await test("retained copies rename original identities once and preserve externa
     for (const [path, bytes] of Object.entries(input)) {
       await writeFile(join(source, path), bytes);
     }
+    const selection = await prepareConsumerCopy(false, source);
     for (const scope of ["@external/", "@peers/"]) {
       await assert.rejects(
-        prepareConsumerIdentity(source, "next", scope),
+        prepareConsumerIdentity(source, "next", scope, selection.includes),
         /npm scope is already used by an external dependency/u,
       );
     }
-    const first = await prepareConsumerIdentity(source, "original-project-next", "@copy/");
+    const first = await prepareConsumerIdentity(
+      source,
+      "original-project-next",
+      "@copy/",
+      selection.includes,
+    );
     for (const [path, bytes] of Object.entries(input)) {
       await writeFile(join(copied, path), first(bytes, path));
     }
@@ -60,7 +66,7 @@ await test("retained copies rename original identities once and preserve externa
     );
     assert.equal(
       await readFile(join(copied, "foundation.config.yaml"), "utf8"),
-      "project:\n  id: original-project-next\notherPath: original-project/unchanged\n",
+      'project:\n  id: "original-project-next"\notherPath: original-project/unchanged\n',
     );
     assert.equal(
       first('reservedScopes: ["@source/"]', "architecture/foundation/dependency-declarations.yaml"),
@@ -70,7 +76,12 @@ await test("retained copies rename original identities once and preserve externa
       first('import "@source/feature/node"; import "@source/feature-other";', "consumer.ts"),
       'import "@copy/feature/node"; import "@source/feature-other";',
     );
-    const second = await prepareConsumerIdentity(copied, "node", "@again/");
+    const second = await prepareConsumerIdentity(
+      copied,
+      "node",
+      "@again/",
+      (await prepareConsumerCopy(false, copied)).includes,
+    );
     assert.equal(
       second(firstManifest, "package.json"),
       JSON.stringify({
@@ -83,7 +94,7 @@ await test("retained copies rename original identities once and preserve externa
       'import "node:fs"; const id = "original-project-next";',
     );
     await assert.rejects(
-      prepareConsumerIdentity(source, "feature", "@copy/"),
+      prepareConsumerIdentity(source, "feature", "@copy/", selection.includes),
       /Project and workspace package names must be distinct/u,
     );
   } finally {
@@ -91,9 +102,9 @@ await test("retained copies rename original identities once and preserve externa
   }
 });
 
-await test("Git copies live maintained files and refuses untracked permanent inputs", async () => {
+await test("Git copies a trailing-space worktree and refuses untracked permanent inputs", async () => {
   const root = await mkdtemp(join(tmpdir(), "starter-git-copy-"));
-  const source = join(root, "source");
+  const source = join(root, "source ");
   const metadata = join(root, "metadata");
   try {
     await mkdir(source);
@@ -120,9 +131,7 @@ await test("Git copies live maintained files and refuses untracked permanent inp
 
     await assert.rejects(prepareConsumerCopy(true, source), /no nonignored untracked files/u);
     const disposable = join(root, "disposable");
-    await (
-      await prepareConsumerCopy(false, source)
-    )(disposable, ["src/omitted.txt"]);
+    await (await prepareConsumerCopy(false, source)).copy(disposable, ["src/omitted.txt"]);
     assert.equal(
       await readFile(join(disposable, "src/tracked.txt"), "utf8"),
       "live working-tree bytes\n",
@@ -153,9 +162,7 @@ await test("Git copies live maintained files and refuses untracked permanent inp
     await runGit(["add", "--", "src/new.txt"], source);
     const stagedIndex = await readFile(join(metadata, "index"));
     const permanent = join(root, "permanent");
-    await (
-      await prepareConsumerCopy(true, source)
-    )(permanent);
+    await (await prepareConsumerCopy(true, source)).copy(permanent);
     assert.equal(await readFile(join(permanent, "src/new.txt"), "utf8"), "new maintained bytes\n");
     assert.equal(
       await readFile(join(permanent, "src/tracked.txt"), "utf8"),
@@ -176,9 +183,7 @@ await test("portable directory copies omit owned cache; invalid Git metadata nev
     await writeFile(join(source, "local-note.txt"), "explicit directory-copy input\n");
     await writeFile(join(source, ".docs-protocol/cache/entry.txt"), "inert Docs cache marker\n");
     const destination = join(root, "copy");
-    await (
-      await prepareConsumerCopy(true, source)
-    )(destination);
+    await (await prepareConsumerCopy(true, source)).copy(destination);
     assert.equal(
       await readFile(join(destination, "local-note.txt"), "utf8"),
       "explicit directory-copy input\n",
@@ -189,5 +194,134 @@ await test("portable directory copies omit owned cache; invalid Git metadata nev
     await assert.rejects(prepareConsumerCopy(true, source), /Git command failed/u);
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+});
+
+await test("retained YAML identities remain strings through a second copy", async () => {
+  const source = await mkdtemp(join(tmpdir(), "starter-copy-yaml-"));
+  const inputs = {
+    "package.json": '{"name":"@source/original"}',
+    "packages/feature/package.json": '{"name":"@source/feature"}',
+    "foundation.config.yaml": "project:\n  id: original\n",
+    "architecture/foundation/scaffolding.yaml": "projectId: original\n",
+  };
+  try {
+    await mkdir(join(source, "packages/feature"), { recursive: true });
+    await mkdir(join(source, "architecture/foundation"), { recursive: true });
+    for (const [path, bytes] of Object.entries(inputs)) {
+      await writeFile(join(source, path), bytes);
+    }
+    for (const projectId of ["true", "null"]) {
+      const selection = await prepareConsumerCopy(false, source);
+      const rewrite = await prepareConsumerIdentity(
+        source,
+        projectId,
+        "@copy/",
+        selection.includes,
+      );
+      for (const path of Object.keys(inputs)) {
+        await writeFile(
+          join(source, path),
+          rewrite(await readFile(join(source, path), "utf8"), path),
+        );
+      }
+      for (const path of ["foundation.config.yaml", "architecture/foundation/scaffolding.yaml"]) {
+        const field = (await readFile(join(source, path), "utf8")).match(/(?:id|projectId): (.+)/u);
+        assert.ok(field !== null && field[1] !== undefined);
+        assert.equal(JSON.parse(field[1]), projectId);
+      }
+    }
+  } finally {
+    await rm(source, { recursive: true, force: true });
+  }
+});
+
+await test("workspace identity uses the copy selection and requires selected manifests", async () => {
+  const root = await mkdtemp(join(tmpdir(), "starter-selected-identity-"));
+  const source = join(root, "source");
+  try {
+    await mkdir(join(source, "packages/feature"), { recursive: true });
+    await writeFile(join(source, "package.json"), '{"name":"@source/original"}');
+    await writeFile(join(source, "packages/feature/package.json"), '{"name":"@source/feature"}');
+    await writeFile(join(source, ".gitignore"), "packages/scratch/\n");
+    await runGit(["init"], source);
+    await runGit(["add", "--", "."], source);
+    await mkdir(join(source, "packages/scratch"));
+    const selection = await prepareConsumerCopy(true, source);
+    const rewrite = await prepareConsumerIdentity(source, "copy", "@copy/", selection.includes);
+    assert.equal(rewrite('"@source/feature"', "package.json"), '"@copy/feature"');
+    await selection.copy(join(root, "copy"));
+    await assert.rejects(lstat(join(root, "copy/packages/scratch")), { code: "ENOENT" });
+
+    await mkdir(join(source, "packages/missing"));
+    await writeFile(join(source, "packages/missing/maintained.ts"), "export {};\n");
+    await runGit(["add", "--", "packages/missing/maintained.ts"], source);
+    await assert.rejects(
+      prepareConsumerIdentity(
+        source,
+        "copy",
+        "@copy/",
+        (await prepareConsumerCopy(true, source)).includes,
+      ),
+      /Selected copy requires a maintained manifest: packages\/missing\/package\.json/u,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+await test("unsupported Git links refuse copying without losing their local contents", async () => {
+  const source = await mkdtemp(join(tmpdir(), "starter-gitlink-copy-"));
+  try {
+    await runGit(["init"], source);
+    await mkdir(join(source, "packages/submodule"), { recursive: true });
+    const marker = join(source, "packages/submodule/local.txt");
+    await writeFile(marker, "local submodule replacement must survive\n");
+    // Native Git stores an index-only gitlink marker; no submodule is fetched.
+    await runGit(
+      ["update-index", "--add", "--cacheinfo", `160000,${"1".repeat(40)},packages/submodule`],
+      source,
+    );
+    assert.equal((await runGit(["ls-files", "--others", "--exclude-standard"], source)).stdout, "");
+    const index = await readFile(join(source, ".git/index"));
+    for (const persistent of [false, true]) {
+      await assert.rejects(
+        prepareConsumerCopy(persistent, source),
+        /Unsupported Git index mode 160000 at packages\/submodule\. Gitlinks cannot be copied/u,
+      );
+    }
+    assert.equal(await readFile(marker, "utf8"), "local submodule replacement must survive\n");
+    assert.deepEqual(await readFile(join(source, ".git/index")), index);
+  } finally {
+    await rm(source, { recursive: true, force: true });
+  }
+});
+
+await test("selected workspace roots cannot redirect qualification writes through a symlink", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "starter-workspace-link-"));
+  const source = join(temporary, "source");
+  const external = join(temporary, "external");
+  try {
+    await mkdir(join(source, "packages"), { recursive: true });
+    await mkdir(join(external, "dist"), { recursive: true });
+    await writeFile(join(source, "package.json"), '{"name":"@source/original"}');
+    await writeFile(join(external, "package.json"), '{"name":"@source/feature"}');
+    const marker = join(external, "dist/marker.js");
+    await writeFile(marker, "external generated output must survive\n");
+    await symlink(external, join(source, "packages/feature"), "junction");
+    await runGit(["init"], source);
+    await runGit(["add", "--", "."], source);
+    const index = await readFile(join(source, ".git/index"));
+    for (const persistent of [false, true]) {
+      const selection = await prepareConsumerCopy(persistent, source);
+      await assert.rejects(
+        prepareConsumerIdentity(source, "copy", "@copy/", selection.includes),
+        /Rename inputs require ordinary directories: packages\/feature/u,
+      );
+    }
+    assert.equal(await readFile(marker, "utf8"), "external generated output must survive\n");
+    assert.deepEqual(await readFile(join(source, ".git/index")), index);
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
   }
 });

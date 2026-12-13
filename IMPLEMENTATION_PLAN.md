@@ -210,6 +210,23 @@ and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/
 for the corresponding hosted state. Earlier native receipts and 7786/d511 results
 remain historical evidence of their own exact source and execution.
 
+
+### Follow-up review of configured source `0703b0a`
+
+The next correction gives the static GM feature separate declaration,
+implementation and group files, plus a named outer root and explicit Host inputs.
+Foundation's published `observeSourceGraph` supplies actual source facts to native
+`checkModuleLayout`; no second parser is introduced. Existing namespace/wiring,
+isolation, cleanup and installed-consumer checks exercise the actual group.
+The live adapter keeps its bounded Host-owned TEST preparation contract and its
+explicit FMS placement mapping; source-layout checks do not grant dynamic admission.
+
+The parallel copy correction addresses the reviewed source-selection, identity
+rewrite and destination-boundary cases, and clean includes all four package outputs.
+Qualify the combined source through the unchanged complete gate and its own hosted
+runs. The earlier c97 CI and r2 native receipts above remain evidence of their
+original source; this review does not relabel them as the new source's results.
+
 ## Scope
 
 Create a public Apache-2.0 GitHub template for Node/TypeScript projects using the
