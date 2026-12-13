@@ -18,6 +18,22 @@ import { assertCopyPath, prepareConsumerCopy, prepareConsumerIdentity } from "./
 import { qualifyConsumerInstall, repositoryRoot, runGit, runNode, runPnpm } from "./command.ts";
 import { inspectManagedCopySource } from "./managed-copy-source.ts";
 
+/** The adopted CMS port-property rule must run in the independent copy. */
+async function qualifyPortSignatureLint(root: string): Promise<void> {
+  const path = join(root, "packages/document-contracts/src/features/document/application/api.ts");
+  const original = await readFile(path, "utf8");
+  const property = "readonly load: () => Promise<ReadDocumentResult>;";
+  assert.ok(original.includes(property));
+  await writeFile(path, original.replace(property, "load(): Promise<ReadDocumentResult>;"));
+  try {
+    const rejected = await runPnpm(["lint"], root, [1]);
+    assert.match(`${rejected.stdout}\n${rejected.stderr}`, /method-signature-style/u);
+    process.stdout.write("CMS: unsafe method signature rejected by native lint\n");
+  } finally {
+    await writeFile(path, original);
+  }
+}
+
 const copyArguments = process.argv.slice(2);
 const persistent = copyArguments[0] === "--persistent";
 if (persistent) {
@@ -313,6 +329,8 @@ try {
   await runPnpm(["quality:topology:write"], root);
   cancellation.signal.throwIfAborted();
   await runPnpm(["check:fast"], root);
+  cancellation.signal.throwIfAborted();
+  await qualifyPortSignatureLint(root);
   cancellation.signal.throwIfAborted();
   await runPnpm(["test"], root);
   cancellation.signal.throwIfAborted();
