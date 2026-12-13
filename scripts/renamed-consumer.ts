@@ -70,7 +70,7 @@ assert.ok(
   "Portable Docs source must have valid native authority before rename.",
 );
 const qualifyStarter =
-  !persistent &&
+  destination === undefined &&
   sourceInfo.envelope.result.projectId === "agent-teams-ai/typescript-foundation-template";
 const sourcePlan = await docsInitPlan({
   consumerRoot: repositoryRoot,
