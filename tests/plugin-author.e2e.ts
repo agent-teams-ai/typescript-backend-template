@@ -89,8 +89,14 @@ function checkMultiDomainSelection(observed: Record<string, unknown>): string {
   const initial = evidenceRecords(selection.initial);
   const replacement = evidenceRecords(selection.replacement);
   const ids = ["publisher/fixture/a", "publisher/fixture/b", "publisher/fixture/c"];
-  assert.deepEqual(initial.map((entry) => entry.id), ids);
-  assert.deepEqual(replacement.map((entry) => entry.id), ids);
+  assert.deepEqual(
+    initial.map((entry) => entry.id),
+    ids,
+  );
+  assert.deepEqual(
+    replacement.map((entry) => entry.id),
+    ids,
+  );
   const [shared, review, quota] = initial;
   const [nextShared, nextReview, nextQuota] = replacement;
   assert.ok(shared !== undefined && review !== undefined && quota !== undefined);
@@ -122,7 +128,10 @@ function checkMultiDomainSelection(observed: Record<string, unknown>): string {
   return review.digest;
 }
 
-async function checkCompatibility(profile: AuthorProfile, observed: Record<string, unknown>): Promise<void> {
+async function checkCompatibility(
+  profile: AuthorProfile,
+  observed: Record<string, unknown>,
+): Promise<void> {
   const originalReview = checkMultiDomainSelection(observed);
   const compatibility = observed.compatibility;
   assert.ok(isRecord(compatibility) && isRecord(compatibility.baseline));
@@ -130,15 +139,31 @@ async function checkCompatibility(profile: AuthorProfile, observed: Record<strin
   assert.equal(baseline.source, "246fb4b1fd34623d2733ad72d7640e7318384c5d");
   assert.equal(baseline.run, 49047313705);
   assert.equal(baseline.artifact, 16647558246);
-  assert.equal(baseline.authorArchive, "sha256:d364aeb0c7ee5f22470064cf2288d23f2c3a3e09d0645d05dbfcbd9c496ba640");
   assert.equal(
-    digest(await readFile(join(profile.kit, "archives", "ef-qualification-document-review-author-0.0.0.tgz"))),
+    baseline.authorArchive,
+    "sha256:d364aeb0c7ee5f22470064cf2288d23f2c3a3e09d0645d05dbfcbd9c496ba640",
+  );
+  assert.equal(
+    digest(
+      await readFile(
+        join(profile.kit, "archives", "ef-qualification-document-review-author-0.0.0.tgz"),
+      ),
+    ),
     baseline.authorArchive,
   );
-  assert.equal(baseline.semanticContractArchive, "sha256:" + pluginAuthorProvenance.contract.sha256);
-  assert.equal(baseline.executable, "sha256:3646459cf41b2c44e7bf81904ca8e71e3181eb7d586d37101a698c2a987885a9");
+  assert.equal(
+    baseline.semanticContractArchive,
+    "sha256:" + pluginAuthorProvenance.contract.sha256,
+  );
+  assert.equal(
+    baseline.executable,
+    "sha256:3646459cf41b2c44e7bf81904ca8e71e3181eb7d586d37101a698c2a987885a9",
+  );
   assert.equal(baseline.currentAuthoredReference, baseline.executable);
-  assert.equal(baseline.declarations, "sha256:11ca6c44f5e5edb73d704dfdd54c59e1ae853880b19b4d2d39e11162933f6c5b");
+  assert.equal(
+    baseline.declarations,
+    "sha256:11ca6c44f5e5edb73d704dfdd54c59e1ae853880b19b4d2d39e11162933f6c5b",
+  );
   assert.equal(compatibility.oldBytesUsed, true);
   assertDigest(baseline.previousSignedArtifact);
   assertDigest(compatibility.newSignedDigest);
@@ -191,7 +216,11 @@ async function checkProjectJourney(profile: AuthorProfile): Promise<void> {
   await checkCompatibility(profile, observed);
 }
 
-async function checkDependencyClosure(profile: AuthorProfile, evidence: Record<string, unknown>, output: string): Promise<void> {
+async function checkDependencyClosure(
+  profile: AuthorProfile,
+  evidence: Record<string, unknown>,
+  output: string,
+): Promise<void> {
   assert.equal(evidence.status, "passed");
   assert.equal(evidence.kitManifest, "sha256:" + pluginAuthorProvenance.kitManifestSha256);
   assert.ok(isRecord(evidence.dependencies));
@@ -200,11 +229,13 @@ async function checkDependencyClosure(profile: AuthorProfile, evidence: Record<s
   const packages = {
     "strip-ansi": {
       version: "7.2.0",
-      integrity: "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==",
+      integrity:
+        "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==",
     },
     "ansi-regex": {
       version: "6.3.0",
-      integrity: "sha512-WpDfL7NO6j7tH88IDBNVdUJxDh9nmCteAVW9dsep846XdwF4naCBK+/tGLX3KJgcpgMRXCFlTM2hKGoK9FsdrQ==",
+      integrity:
+        "sha512-WpDfL7NO6j7tH88IDBNVdUJxDh9nmCteAVW9dsep846XdwF4naCBK+/tGLX3KJgcpgMRXCFlTM2hKGoK9FsdrQ==",
     },
   };
   const notice = "sha256:5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3";
@@ -238,12 +269,20 @@ async function checkDependencyAuthor(profile: AuthorProfile): Promise<void> {
   const index = await readFile(join(profile.project, "src/index.ts"), "utf8");
   const membership = "settings.queues.includes(queue)";
   assert.ok(index.includes(membership));
-  const authored = 'import stripAnsi from "strip-ansi";\n' +
+  const authored =
+    'import stripAnsi from "strip-ansi";\n' +
     index.replace(membership, "stripAnsi(queue) === queue && " + membership);
   await writeFile(join(source, "index.ts"), authored);
   const command = (target: string) => [
-    profile.cli, "--source", source, "--output", target, "--tools", profile.tools,
-    "--dependency-profile", "strip-ansi-v1",
+    profile.cli,
+    "--source",
+    source,
+    "--output",
+    target,
+    "--tools",
+    profile.tools,
+    "--dependency-profile",
+    "strip-ansi-v1",
   ];
   await runNode(command(output), profile.project, [0], profile.node, profile.options);
   const evidence = await readRecord(join(output, "authoring-evidence.json"));
@@ -273,7 +312,10 @@ async function retainAvailableEvidence(output: string, retained: string): Promis
     ["result/authoring-failure.json", "initial-authoring-failure.json"],
     ["refused-result/authoring-failure.json", "authoring-failure.json"],
     ["dependency-result/authoring-evidence.json", "dependency-authoring-evidence.json"],
-    ["dependency-result/ef-qualification-external-review-author-0.0.0.tgz", "dependency-author.tgz"],
+    [
+      "dependency-result/ef-qualification-external-review-author-0.0.0.tgz",
+      "dependency-author.tgz",
+    ],
     ["dependency-result/authoring-failure.json", "dependency-authoring-failure.json"],
     ["dependency-refused/authoring-failure.json", "dependency-runtime-import-refusal.json"],
     ["provenance.json", "provenance.json"],

@@ -70,8 +70,16 @@ function compositionPaths(
   return [...new Set([text(profile.staticComposition.declaration), ...expected])];
 }
 
-async function checkNativeLayout(root: string, roots: readonly string[]): Promise<void> {
+async function checkNativeLayout(
+  root: string,
+  roots: readonly string[],
+  composition: readonly string[],
+): Promise<void> {
   const graph = await observeSourceGraph({ consumerRoot: root, roots });
+  assert.ok(
+    composition.every((path) => graph.files.includes(path)),
+    "cms.layout.unobserved-mapping",
+  );
   assert.deepEqual(graph.parseFailures, [], "cms.layout.parse-failure");
   assert.deepEqual(graph.unresolved, [], "cms.layout.unresolved");
   assert.deepEqual(graph.unresolvedRuntimeReferences, [], "cms.layout.runtime-reference");
@@ -264,7 +272,7 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
   ]) {
     assert.ok((await stat(local(path))).isFile(), "cms.path.missing");
   }
-  await checkNativeLayout(root, paths(profile.roots));
+  await checkNativeLayout(root, paths(profile.roots), composition);
   await checkCommands(root, profile.checks);
 }
 

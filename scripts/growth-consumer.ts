@@ -24,8 +24,21 @@ function items(value: unknown): readonly unknown[] {
   return result;
 }
 
+function operationPaths(operations: readonly Record<string, unknown>[]): readonly string[] {
+  return operations
+    .map(({ path }) => {
+      assert.ok(typeof path === "string");
+      return path;
+    })
+    .toSorted();
+}
+
 function replaceOnce(bytes: string, from: string, to: string): string {
-  assert.equal(bytes.split(from).length, 2, "Growth fixture expects one maintained insertion point.");
+  assert.equal(
+    bytes.split(from).length,
+    2,
+    "Growth fixture expects one maintained insertion point.",
+  );
   return bytes.replace(from, to);
 }
 
@@ -50,7 +63,8 @@ async function updateJson(
 
 const packageRoot = (id: string) => "packages/" + id;
 const sourceRoot = (id: string) => packageRoot(id) + "/src";
-const featureRoot = (feature: GrowthFeature) => sourceRoot(feature.id) + "/features/" + feature.feature;
+const featureRoot = (feature: GrowthFeature) =>
+  sourceRoot(feature.id) + "/features/" + feature.feature;
 const apiPath = (feature: GrowthFeature) => featureRoot(feature) + "/application/api.ts";
 const consumerPath = (id: string) => "tests/" + id + "/consumer.ts";
 
@@ -60,69 +74,78 @@ function growthFeatures(scope: string): readonly GrowthFeature[] {
       id: "csv-format",
       feature: "csv",
       dependencies: [],
-      source: [
-        "/** Encode a text cell without assuming a locale or a storage provider. */",
-        'export function encodeCsvField(value: string): string {',
-        '  return \'"\' + value.replaceAll(\'"\', \'""\') + \'"\';',
-        "}",
-      ].join("\n") + "\n",
-      consumer: [
-        'import { encodeCsvField } from "' + scope + 'csv-format";',
-        '',
-        'if (encodeCsvField(\'a,"b"\\n\') !== \'"a,""b""\\n"\') {',
-        '  throw new Error("The independent CSV consumer received a malformed cell.");',
-        '}',
-      ].join("\n") + "\n",
+      source:
+        [
+          "/** Encode a text cell without assuming a locale or a storage provider. */",
+          "export function encodeCsvField(value: string): string {",
+          "  return '\"' + value.replaceAll('\"', '\"\"') + '\"';",
+          "}",
+        ].join("\n") + "\n",
+      consumer:
+        [
+          'import { encodeCsvField } from "' + scope + 'csv-format";',
+          "",
+          'if (encodeCsvField(\'a,"b"\\n\') !== \'"a,""b""\\n"\') {',
+          '  throw new Error("The independent CSV consumer received a malformed cell.");',
+          "}",
+        ].join("\n") + "\n",
     },
     {
       id: "document-export",
       feature: "export",
       dependencies: ["document-contracts", "csv-format"],
-      source: [
-        'import type { DocumentApi } from "' + scope + 'document-contracts";',
-        'import { encodeCsvField } from "' + scope + 'csv-format";',
-        "",
-        'export type ExportResult =',
-        '  | { readonly status: "ready"; readonly content: string }',
-        '  | { readonly status: "empty" }',
-        '  | { readonly status: "unavailable" };',
-        "",
-        'export async function exportDocument(source: Pick<DocumentApi, "read">): Promise<ExportResult> {',
-        '  const result = await source.read();',
-        '  if (result.status !== "found") {',
-        '    return result;',
-        '  }',
-        '  const { title, revision } = result.document;',
-        '  return { status: "ready", content: encodeCsvField(title) + "," + String(revision) + "\\r\\n" };',
-        '}',
-      ].join("\n") + "\n",
-      consumer: [
-        'import { createDocument } from "' + scope + 'document";',
-        'import { createMemoryDocumentStore } from "' + scope + 'document/memory";',
-        'import { exportDocument } from "' + scope + 'document-export";',
-        "",
-        'const document = createDocument(createMemoryDocumentStore());',
-        'if ((await exportDocument(document)).status !== "empty") {',
-        '  throw new Error("Export must preserve the empty outcome.");',
-        '}',
-        'const saved = await document.rename({ title: \'A,"B"\', expectedRevision: 0 });',
-        'if (saved.status !== "saved") {',
-        '  throw new Error("The installed Document must create a revision.");',
-        '}',
-        'const exported = await exportDocument(document);',
-        'if (exported.status !== "ready" || exported.content !== \'"A,""B""",1\\r\\n\') {',
-        '  throw new Error("The installed Export and CSV library must compose.");',
-        '}',
-        'const unavailable = await exportDocument({ read: () => Promise.resolve({ status: "unavailable" }) });',
-        'if (unavailable.status !== "unavailable") {',
-        '  throw new Error("Export must preserve the unavailable outcome.");',
-        '}',
-      ].join("\n") + "\n",
+      source:
+        [
+          'import type { DocumentApi } from "' + scope + 'document-contracts";',
+          'import { encodeCsvField } from "' + scope + 'csv-format";',
+          "",
+          "export type ExportResult =",
+          '  | { readonly status: "ready"; readonly content: string }',
+          '  | { readonly status: "empty" }',
+          '  | { readonly status: "unavailable" };',
+          "",
+          'export async function exportDocument(source: Pick<DocumentApi, "read">): Promise<ExportResult> {',
+          "  const result = await source.read();",
+          '  if (result.status !== "found") {',
+          "    return result;",
+          "  }",
+          "  const { title, revision } = result.document;",
+          '  return { status: "ready", content: encodeCsvField(title) + "," + String(revision) + "\\r\\n" };',
+          "}",
+        ].join("\n") + "\n",
+      consumer:
+        [
+          'import { createDocument } from "' + scope + 'document";',
+          'import { createMemoryDocumentStore } from "' + scope + 'document/memory";',
+          'import { exportDocument } from "' + scope + 'document-export";',
+          "",
+          "const document = createDocument(createMemoryDocumentStore());",
+          'if ((await exportDocument(document)).status !== "empty") {',
+          '  throw new Error("Export must preserve the empty outcome.");',
+          "}",
+          "const saved = await document.rename({ title: 'A,\"B\"', expectedRevision: 0 });",
+          'if (saved.status !== "saved") {',
+          '  throw new Error("The installed Document must create a revision.");',
+          "}",
+          "const exported = await exportDocument(document);",
+          'if (exported.status !== "ready" || exported.content !== \'"A,""B""",1\\r\\n\') {',
+          '  throw new Error("The installed Export and CSV library must compose.");',
+          "}",
+          'const unavailable = await exportDocument({ read: () => Promise.resolve({ status: "unavailable" }) });',
+          'if (unavailable.status !== "unavailable") {',
+          '  throw new Error("Export must preserve the unavailable outcome.");',
+          "}",
+        ].join("\n") + "\n",
     },
   ];
 }
 
-async function scaffoldPackage(root: string, scope: string, projectId: string, feature: GrowthFeature) {
+async function scaffoldPackage(
+  root: string,
+  scope: string,
+  projectId: string,
+  feature: GrowthFeature,
+) {
   const target = "starter." + feature.id;
   const path = packageRoot(feature.id);
   const intent = "intents/create-growth-" + feature.id + ".yaml";
@@ -133,7 +156,10 @@ async function scaffoldPackage(root: string, scope: string, projectId: string, f
     { flag: "wx" },
   );
   const cli = ["--silent", "exec", "agent-teams-foundation"];
-  const preview = await runPnpm([...cli, "scaffold-plan", intent, "--consumer", root, "--json"], root);
+  const preview = await runPnpm(
+    [...cli, "scaffold-plan", intent, "--consumer", root, "--json"],
+    root,
+  );
   const plan = object(JSON.parse(preview.stdout) as unknown);
   const targetFact = object(plan.target);
   assert.equal(plan.projectId, projectId);
@@ -141,22 +167,30 @@ async function scaffoldPackage(root: string, scope: string, projectId: string, f
   assert.equal(targetFact.path, path);
   assert.equal(targetFact.packageName, scope + feature.id);
   assert.deepEqual(plan.diagnostics, []);
-  const expected = ["package.json", "src/index.ts", "tsconfig.json"].map((file) => path + "/" + file);
+  const expected = ["package.json", "src/index.ts", "tsconfig.json"].map(
+    (file) => path + "/" + file,
+  );
   const operations = items(plan.operations).map(object);
-  assert.deepEqual(operations.map((operation) => operation.path).toSorted(), expected.toSorted());
+  assert.deepEqual(operationPaths(operations), expected.toSorted());
   assert.ok(operations.every((operation) => object(operation.precondition).state === "absent"));
   assert.ok(typeof plan.planDigest === "string");
   await writeFile(join(root, planPath), preview.stdout, { flag: "wx" });
-  const applied = await runPnpm([...cli, "scaffold-apply", planPath, "--consumer", root, "--json"], root);
+  const applied = await runPnpm(
+    [...cli, "scaffold-apply", planPath, "--consumer", root, "--json"],
+    root,
+  );
   const receipt = object(JSON.parse(applied.stdout) as unknown);
   assert.equal(receipt.planDigest, plan.planDigest);
   assert.equal(receipt.outcome, "applied");
   assert.equal(object(receipt.commit).state, "committed");
   assert.deepEqual(receipt.diagnostics, []);
   const results = items(receipt.operations).map(object);
-  assert.deepEqual(results.map((operation) => operation.path).toSorted(), expected.toSorted());
+  assert.deepEqual(operationPaths(results), expected.toSorted());
   assert.ok(results.every((operation) => operation.outcome === "applied"));
-  process.stdout.write(JSON.stringify({ target, planDigest: plan.planDigest, receiptDigest: receipt.receiptDigest }) + "\n");
+  process.stdout.write(
+    JSON.stringify({ target, planDigest: plan.planDigest, receiptDigest: receipt.receiptDigest }) +
+      "\n",
+  );
 }
 
 async function addPackage(root: string, scope: string, feature: GrowthFeature) {
@@ -179,7 +213,11 @@ async function addPackage(root: string, scope: string, feature: GrowthFeature) {
     scripts: reference.scripts,
     ...(feature.dependencies.length === 0
       ? {}
-      : { dependencies: Object.fromEntries(feature.dependencies.map((id) => [scope + id, "workspace:*"])) }),
+      : {
+          dependencies: Object.fromEntries(
+            feature.dependencies.map((id) => [scope + id, "workspace:*"]),
+          ),
+        }),
   };
   const compiler = await readObject(join(root, path, "tsconfig.json"));
   if (feature.dependencies.length > 0) {
@@ -197,11 +235,13 @@ function moduleProfile(feature: GrowthFeature) {
     role: "portable-feature",
     root: packageRoot(feature.id),
     sourceRoot: sourceRoot(feature.id),
-    features: [{
-      id: feature.feature,
-      root: featureRoot(feature),
-      layers: [{ role: "application", root: featureRoot(feature) + "/application" }],
-    }],
+    features: [
+      {
+        id: feature.feature,
+        root: featureRoot(feature),
+        layers: [{ role: "application", root: featureRoot(feature) + "/application" }],
+      },
+    ],
     testRoots: ["tests/" + feature.id],
     generatedRoots: [],
     publicApi: [apiPath(feature)],
@@ -216,17 +256,23 @@ function moduleProfile(feature: GrowthFeature) {
 async function addArchitecture(root: string, features: readonly GrowthFeature[]) {
   await updateJson(root, "architecture/feature-module-standard.json", (value) => {
     value.modules = [...items(value.modules), ...features.map(moduleProfile)];
-    value.excludedRoots = [...items(value.excludedRoots), ...features.map((f) => packageRoot(f.id) + "/dist")];
+    value.excludedRoots = [
+      ...items(value.excludedRoots),
+      ...features.map((f) => packageRoot(f.id) + "/dist"),
+    ];
   });
   await updateJson(root, "architecture/consumer-module-standard.json", (value) => {
     value.contracts = [...items(value.contracts), ...features.map(apiPath)];
-    value.notAdopted = [...items(value.notAdopted), {
-      paths: features.map((f) => sourceRoot(f.id)),
-      classification: "ordinary portable library and feature",
-      rationale: "The fixed semantic and text-format contracts need no dynamic assembly.",
-      owner: "architecture",
-      reviewTrigger: "independent replacement or cross-feature composition",
-    }];
+    value.notAdopted = [
+      ...items(value.notAdopted),
+      {
+        paths: features.map((f) => sourceRoot(f.id)),
+        classification: "ordinary portable library and feature",
+        rationale: "The fixed semantic and text-format contracts need no dynamic assembly.",
+        owner: "architecture",
+        reviewTrigger: "independent replacement or cross-feature composition",
+      },
+    ];
   });
 }
 
@@ -238,10 +284,16 @@ async function addBuildScope(root: string, scope: string, features: readonly Gro
     };
   });
   await updateJson(root, "tsconfig.json", (value) => {
-    value.references = [...items(value.references), ...features.map((f) => ({ path: packageRoot(f.id) }))];
+    value.references = [
+      ...items(value.references),
+      ...features.map((f) => ({ path: packageRoot(f.id) })),
+    ];
   });
   await updateJson(root, "tsconfig.quality.json", (value) => {
-    value.include = [...items(value.include), ...features.map((f) => sourceRoot(f.id) + "/**/*.ts")];
+    value.include = [
+      ...items(value.include),
+      ...features.map((f) => sourceRoot(f.id) + "/**/*.ts"),
+    ];
   });
   await updateJson(root, "toolchain.config.json", (value) => {
     const lint = object(value.lint);
@@ -252,7 +304,10 @@ async function addBuildScope(root: string, scope: string, features: readonly Gro
     value.overrides = items(value.overrides).map((entry) => {
       const override = object(entry);
       if ("no-restricted-globals" in object(override.rules)) {
-        override.files = [...items(override.files), ...features.map((f) => sourceRoot(f.id) + "/**")];
+        override.files = [
+          ...items(override.files),
+          ...features.map((f) => sourceRoot(f.id) + "/**"),
+        ];
       }
       return override;
     });
@@ -264,52 +319,71 @@ async function addSourcePolicy(root: string, scope: string, features: readonly G
   const csv = features[0];
   const exporting = features[1];
   assert.ok(csv !== undefined && exporting !== undefined);
-  const boundary = (feature: GrowthFeature, id: string, allowed: readonly string[]) => [
-    "  - id: " + id,
-    "    roots: [" + sourceRoot(feature.id) + "]",
-    '    packageExports: ["."]',
-    "    entrypoints: [" + apiPath(feature) + "]",
-    "    allow:",
-    "      boundaries: [" + allowed.join(", ") + "]",
-    "      packages: " + JSON.stringify(feature.dependencies.map((dep) => scope + dep)),
-    "      builtins: []",
-    "      runtimeReferences: []",
-    "",
-  ].join("\n");
+  const boundary = (feature: GrowthFeature, id: string, allowed: readonly string[]) =>
+    [
+      "  - id: " + id,
+      "    roots: [" + sourceRoot(feature.id) + "]",
+      '    packageExports: ["."]',
+      "    entrypoints: [" + apiPath(feature) + "]",
+      "    allow:",
+      "      boundaries: [" + allowed.join(", ") + "]",
+      "      packages: " + JSON.stringify(feature.dependencies.map((dep) => scope + dep)),
+      "      builtins: []",
+      "      runtimeReferences: []",
+      "",
+    ].join("\n");
   await updateText(root, "architecture/foundation/source-dependencies.yaml", (bytes) => {
     let next = replaceOnce(bytes, "  - scripts\n", roots + "  - scripts\n");
     next = replaceOnce(
       next,
       "  - id: repository.tools\n",
       boundary(csv, "csv.format", []) +
-      boundary(exporting, "document.export", ["document.ports", "csv.format"]) +
-      "  - id: repository.tools\n",
+        boundary(exporting, "document.export", ["document.ports", "csv.format"]) +
+        "  - id: repository.tools\n",
     );
     const tests = "  - id: repository.tests\n";
     const parts = next.split(tests);
     const before = parts[0];
     const tail = parts[1];
     assert.ok(parts.length === 2 && before !== undefined && tail !== undefined);
-    const changed = replaceOnce(tail, "document.host]", "document.host, csv.format, document.export]");
-    return before + tests + replaceOnce(
-      changed,
-      '"@get-modular/core", "@get-modular/resources"]',
-      '"@get-modular/core", "@get-modular/resources", ' +
-        features.map((f) => JSON.stringify(scope + f.id)).join(", ") + "]",
+    const changed = replaceOnce(
+      tail,
+      "document.host]",
+      "document.host, csv.format, document.export]",
+    );
+    return (
+      before +
+      tests +
+      replaceOnce(
+        changed,
+        '"@get-modular/core", "@get-modular/resources"]',
+        '"@get-modular/core", "@get-modular/resources", ' +
+          features.map((f) => JSON.stringify(scope + f.id)).join(", ") +
+          "]",
+      )
     );
   });
-
 }
 
 async function addCatalog(root: string, scope: string, features: readonly GrowthFeature[]) {
-  await updateText(root, "architecture/package-catalog.yaml", (bytes) => bytes + features.map((f) => [
-    "  - id: starter." + f.id,
-    "    role: portable-feature",
-    "    path: " + packageRoot(f.id),
-    "    package_name: " + JSON.stringify(scope + f.id),
-    "    owner_document: architecture.starter",
-    "",
-  ].join("\n")).join(""));
+  await updateText(
+    root,
+    "architecture/package-catalog.yaml",
+    (bytes) =>
+      bytes +
+      features
+        .map((f) =>
+          [
+            "  - id: starter." + f.id,
+            "    role: portable-feature",
+            "    path: " + packageRoot(f.id),
+            "    package_name: " + JSON.stringify(scope + f.id),
+            "    owner_document: architecture.starter",
+            "",
+          ].join("\n"),
+        )
+        .join(""),
+  );
 }
 
 async function addInstalledProfiles(root: string) {
@@ -317,20 +391,20 @@ async function addInstalledProfiles(root: string) {
     const anchor = '    { id: "contracts", packages: [contracts], peers: {}, portable: true },';
     const profiles = [
       anchor,
-      '    {',
+      "    {",
       '      id: "csv-format",',
       '      packages: [packedPackage(packages, "csv-format")],',
-      '      peers: {},',
-      '      portable: true,',
+      "      peers: {},",
+      "      portable: true,",
       '      source: "tests/csv-format/consumer.ts",',
-      '    },',
-      '    {',
+      "    },",
+      "    {",
       '      id: "document-export",',
       '      packages: [contracts, feature, packedPackage(packages, "csv-format"), packedPackage(packages, "document-export")],',
-      '      peers: {},',
-      '      portable: true,',
+      "      peers: {},",
+      "      portable: true,",
       '      source: "tests/document-export/consumer.ts",',
-      '    },',
+      "    },",
     ].join("\n");
     return replaceOnce(bytes, anchor, profiles);
   });
@@ -356,16 +430,35 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
   await addInstalledProfiles(root);
   await qualifyConsumerInstall(root);
   await runPnpm(["clean"], root);
-  await runPnpm([
-    "exec", "stack-toolchain", "fix", "--", "scripts/packed-consumers.ts",
-    ...features.flatMap((f) => [apiPath(f), consumerPath(f.id)]),
-  ], root);
+  await runPnpm(
+    [
+      "exec",
+      "stack-toolchain",
+      "fix",
+      "--",
+      "scripts/packed-consumers.ts",
+      "toolchain.config.json",
+      ...features.flatMap((f) => [
+        apiPath(f),
+        consumerPath(f.id),
+        packageRoot(f.id) + "/package.json",
+        packageRoot(f.id) + "/tsconfig.json",
+      ]),
+    ],
+    root,
+  );
   await runPnpm(["quality:topology:write"], root);
   await runPnpm(["check:fast"], root);
   await runPnpm(["foundation:check"], root);
   const packed = await runPnpm(["test:packed"], root);
   for (const feature of features) {
-    assert.ok(packed.stdout.includes(feature.id + ": native archive, frozen install, declarations, runtime and closure PASS"));
+    assert.ok(
+      packed.stdout.includes(
+        feature.id + ": native archive, frozen install, declarations, runtime and closure PASS",
+      ),
+    );
   }
-  process.stdout.write("Growth: Document Export and independent CSV library, architecture, build and installed consumers PASS\n");
+  process.stdout.write(
+    "Growth: Document Export and independent CSV library, architecture, build and installed consumers PASS\n",
+  );
 }

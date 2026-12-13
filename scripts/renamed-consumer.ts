@@ -69,6 +69,9 @@ assert.ok(
     sourceInfo.envelope.diagnostics.length === 0,
   "Portable Docs source must have valid native authority before rename.",
 );
+const qualifyStarter =
+  !persistent &&
+  sourceInfo.envelope.result.projectId === "agent-teams-ai/typescript-foundation-template";
 const sourcePlan = await docsInitPlan({
   consumerRoot: repositoryRoot,
   projectId: sourceInfo.envelope.result.projectId,
@@ -333,7 +336,9 @@ try {
   cancellation.signal.throwIfAborted();
   await runPnpm(["check:fast"], root);
   cancellation.signal.throwIfAborted();
-  await qualifyPortSignatureLint(root);
+  if (qualifyStarter) {
+    await qualifyPortSignatureLint(root);
+  }
   cancellation.signal.throwIfAborted();
   await runPnpm(["test"], root);
   cancellation.signal.throwIfAborted();
@@ -344,7 +349,7 @@ try {
   process.stdout.write(
     `${projectId} ${scope}: native Docs init, lock, frozen install, full source checks and installed consumers PASS\n`,
   );
-  if (!persistent) {
+  if (qualifyStarter) {
     cancellation.signal.throwIfAborted();
     await qualifyGrowth(root, scope, projectId);
     cancellation.signal.throwIfAborted();

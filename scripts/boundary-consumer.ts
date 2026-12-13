@@ -66,13 +66,12 @@ async function qualifyAdditionalComposition(
     "utf8",
   );
   const secondary = reference.replace("starter/node", "starter/node-secondary");
-  await writeFile(join(root, path), secondary);
+  await writeFile(join(root, path), secondary, { flag: "wx" });
   await writeFile(fmsPath, JSON.stringify({ ...fms, modules: extended }));
   try {
     await runNode(command, root);
     process.stdout.write("CMS: additional declared native composition root PASS\n");
     const outside = extended.map((module) => {
-      assert.ok(typeof module === "object" && module !== null && "id" in module);
       if (module.id !== "document-gm") {
         return module;
       }

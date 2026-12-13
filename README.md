@@ -217,7 +217,7 @@ reduced facade would hide the operation and recovery contracts agents need.
 | `pnpm test:plugin-author` | The independent semantic author and exact private EF author-kit journey |
 | `pnpm plugin:author --output PATH --node PATH --pnpm PATH` | Retain an editable independent author project, its isolated kit and newly executed artifact evidence |
 | `pnpm test:boundaries` | Native source policy rejects forbidden portable/root imports and missing source/package ownership |
-| `pnpm test:rename` | Native disposable copy, damaged managed-asset refusal, native Foundation scaffold and independent feature/library growth |
+| `pnpm test:rename` | Native disposable copy, managed-asset refusal and starter-only native scaffold and feature/library growth |
 | `pnpm template:copy -- DESTINATION PROJECT_ID @scope/` | Native copy and baseline checks, retaining a permanent project without the disposable growth fixture |
 | `pnpm check` / `pnpm sdk:check` | Complete ordinary source/consumer/copy route; the isolated plugin author gate is separate |
 | `pnpm sdk:pack` | Clean compiler output and actual native package archives |
