@@ -1,6 +1,71 @@
 # TypeScript Foundation starter — implementation plan
 
-Status: template setting enabled; PR #5 and PR #6 delivered the published
+## Current modularity and plugin refresh — 13 December 2026
+
+Owner request: recheck current organization rules, FMS/CMS, reusable libraries,
+SOLID/Clean Architecture/DRY/DDD and actively evolving plugin contracts. Make the
+starter easy for an agent to extend, with direct links to the actual owners.
+
+Delivered baseline: [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7),
+template main `8527179c373237981e805ab771e22079809329f6`, with actual Node 24/26,
+installed-consumer, copy and plugin checks. Central
+[PR #611](https://github.com/agent-teams-ai/.github/pull/611) admitted and bound that
+exact source at `36b1c64d235cfe5a1e9b3474dc35aed63e9b1611`. The dated sections below
+retain their original evidence and do not qualify this follow-up before execution.
+
+### Findings and bounded changes
+
+1. **Preserve the complete native FMS facts.** The current decoder and adapter
+   drop feature-use edges, republications and ownership surfaces before calling
+   the public checker. Missing `useEdges` lets it omit its undeclared-use check.
+   Forward applicable facts, represent an empty graph explicitly, and qualify a
+   temporary two-feature fixture through this same adapter. Distinguish public
+   black-box tests from feature-owned tests. Reuse FMS; no second rule engine.
+2. **Adopt the currently qualified EF author artifact.** Review the original
+   artifact for EF source `27c744b160fda6542213602555ddb145cef74add`
+   ([run 49044559848](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49044559848)).
+   Update the original kit, contract bytes, provenance and affected author/E2E
+   adapter together. Cover receiver-free callbacks and changed ABI through the
+   installed oracle. The native kit already qualifies an editable project-owned
+   Host source packet on LMU 0.4.0: retain its output and explain its supported
+   route without writing another Host. Public EF publication remains separate.
+3. **Teach the normal feature-to-library path.** Strengthen AGENTS/README and the
+   existing owner guide. Distinguish a cohesive feature, private sub-feature,
+   sibling feature, reusable library, GM assembly seam and installed extension.
+   Explain a second capability through public contracts, inward dependencies,
+   a declared graph and existing composition. State library-first reuse and
+   contract/implementation separation at independent consumption seams. Use one
+   semantic-owner feature card and original organization/FMS/CMS/EF references.
+4. **State release boundaries accurately.** Keep root LMU 0.4.0 while source-
+   qualified 0.5.0/browser lacks its published-artifact receipt. Link the actual
+   browser/desktop profile and publication prerequisite. Preserve FMS/CMS pins
+   with unchanged normative bytes and current qualified Foundation/FMS/Stack.
+
+### Verification and delivery
+
+- Exercise the real FMS adapter: missing/undeclared graph refusals, declared-use
+  success and applicable visibility/republication/test ownership checks.
+- Run the current EF kit with independent source, changed-author refusal,
+  installed live/disable/remove/restart and project-source journey. Prove a
+  receiver-bound callback is rejected by the actual strict compiler.
+- Reuse Docs authoring, metadata and owners. Review links and examples against
+  actual source; preserve historical receipts and accepted decisions.
+- Run focused checks, the complete consumer gate, installed packages and a real
+  renamed copy. Run the explicit plugin gate separately. Preserve both required
+  Node job identities and hosted Docs qualification.
+- Review implementation and evidence independently, fix material findings and
+  deliver one coherent PR. Existing administrative identity/Actions follow-up
+  stays separate; no protections, bypass or credentials changes.
+
+Estimate: 120–250 handwritten tooling/config LOC, 120–240 meaningful regression/
+E2E LOC and 180–300 guidance LOC; original provider artifact bytes are separate.
+Complexity 5/10, expected reliability 8/10, confidence 8/10. Out of scope: new
+production features, database/browser deployment, public EF publication, new
+registries/updaters/permission stores, generators or cross-repository rewrite.
+
+## Historical baseline before PR #7
+
+Status at that checkpoint: template setting enabled; PR #5 and PR #6 delivered the published
 Foundation/FMS scaffold correction and native portable copy route. Complete
 post-main Node 24/26 checks and engineering inspection passed at
 `91a75ad997008478355255958a745a7ff3f30049`. This increment includes a source-bound
