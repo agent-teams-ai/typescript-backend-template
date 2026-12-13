@@ -1,13 +1,312 @@
 # TypeScript Foundation starter — implementation plan
 
-Status: template setting enabled and canonical bootstrap callers installed on
-`main`; complete post-merge Node 24/26 qualification and engineering inspection
-passed for `e1493dd9aa41fd678daf0be7ca15e6a537cc3db5`, including the published
-Foundation/FMS scaffold correction. The identity verifier also passed on the
-reviewed PR source. The portable-copy increment below requires its own final
-hosted source binding. Managed onboarding and remote owner administration and
-enforcement remain separate pending gates.
-Owner request: 11 December 2026.
+Status: template setting enabled; PR #5 and PR #6 delivered the published
+Foundation/FMS scaffold correction and native portable copy route. Complete
+post-main Node 24/26 checks and engineering inspection passed at
+`91a75ad997008478355255958a745a7ff3f30049`. This increment includes a source-bound
+native Plan/Apply/Check for the qualified successor Docs cohort and reuses native
+ownership for disposable and persistent portable copies. Hosted execution and
+remote enforcement have their separate owner requirements. See the
+[current readiness checkpoint](#current-readiness-correction--12-december-2026)
+and [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+for the associated source and hosted results.
+Owner requests: 11 December 2026; readiness and maintenance review on 12 December 2026.
+
+## Complete architecture and executable profiles — 12 December 2026
+
+Owner request: make this starter a complete, understandable basis for agents,
+including current shared module/plugin/update capabilities, and qualify it end to
+end. This increment continues PR #7 and preserves its native copy/Docs work.
+
+### Bounded implementation
+
+1. Adopt a source-pinned Consumer Module Standard through ADR-0002. Separate the
+   GM descriptors from the implementation into `document-gm-contracts`; keep the
+   semantic `document-contracts` package free of GM. Use readonly function ports,
+   named capability maps and original structured preparation/activation outcomes.
+2. Add the optional `document-gm/live` preparation adapter over the public
+   LMU 0.4.0 release and GM Resources. The Host supplies state and update
+   authority. Keep LMU's native publication, drain, refusal, cleanup and recovery
+   handles available; do not introduce another coordinator, registry or lease owner.
+3. Add an independent two-file plugin author and a command that uses the retained,
+   exact EF qualified standalone kit. Preserve its Linux x64 / Node 26.12.1 /
+   pnpm 11.20.0 profile and original artifact/signature/Host tests. The kit is an
+   inert test input, outside production package archives and dependencies.
+4. Make AGENTS a short entry route and the existing owner guide the decision path:
+   applicable foundation owners, contracts, state/pending work, permissions,
+   resources/cancellation, update/recovery, and optional database/offline/UI profiles.
+   Current upstream links provide navigation; manifests and exact provenance bind
+   executed versions. Do not copy another capability catalog into the template.
+5. Extend actual FMS/source/quality ownership, native packed consumers, the fresh
+   renamed-copy route and CI. Preserve required gates and genuine managed admission;
+   do not convert missing authorization or a skipped job into qualification.
+
+### Acceptance and review
+
+- A fresh contract-only installed consumer resolves no Document implementation or
+  Host. The portable semantic consumer resolves no GM or Node dependency. A too-
+  narrow storage adapter is rejected by the real strict compiler.
+- A useful A invocation remains held while B publishes and accepts a new call;
+  canonical store state survives. Incompatible input is refused before acquisition.
+  The old scope releases only after its in-flight work settles. Native authority
+  conformance and cleanup/close outcomes remain visible.
+- A copied independent author compiles against only its semantic contract, builds
+  and signs an actual artifact, and executes the owner kit's installed semantic,
+  live update, disable/remove and separate-process restart checks. A deliberately
+  changed author is rejected by the semantic oracle. No producer source checkout
+  supplies the author or Host at execution time.
+- Both existing Node consumer lanes run the complete native template gate. The
+  plugin profile has its own explicit qualified toolchain and required successful
+  run; ordinary tests do not count it as a skipped success. A permanent renamed
+  copy retains all maintained examples, artifacts and commands with its own identity.
+- Independent review covers contracts/ownership, implementation and final executed
+  evidence. Repeat review/fix/verification for actionable findings. Report exact
+  source and hosted results, including unresolved external authority separately.
+
+Estimated added/changed handwritten runtime and tooling: 450–650 LOC; meaningful
+consumer/E2E checks: 300–500 LOC; maintained guidance: 250–400 LOC. Complexity 6/10,
+expected reliability after qualification 8/10, confidence 8/10 (planning judgments).
+Independent implementation reviews added native GM contract suites and a bounded
+CMS adoption check in the existing architecture route. The check binds retained
+whole-document bytes, adopted scope and paths to the actual FMS/package inventory,
+and verifies the real required command chain. Rejecting controls cover pin/byte
+drift, undeclared GM adoption, invalid exceptions, missing mappings and no-op or
+failure-masking command changes. It does not replace FMS/Foundation import rules.
+
+The original required Node 24.22.3/26.12.1 jobs retain their identities and the
+qualified Docs controller is explicitly selected. Hosted strict installation
+rejected newer Node patches because LMU qualifies exactly this runtime tuple.
+The public 0.4.0 release retains that constraint. Runtime updates require upstream
+qualification; engine checks remain strict. The required Node 26.12.1 lane
+additionally executes the independent plugin author with its separate pinned
+pnpm and native tool installer, retaining positive and rejecting evidence.
+
+No production Host integration, upstream package publication, database deployment, new
+synchronization framework or broad upstream refactor is included. Preserve the
+qualified managed Docs controller; evaluate runtime updates separately from its
+source-bound receipt rather than silently changing the cohort.
+
+The initial public-release adoption used LMU 0.3.1 from source
+`51b1d9c5a56d40e87feffdbaf2f2de420b41fbb7` after its
+[successful release run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49020248510)
+and installed consumers on both supported runtimes. Its registry
+archive, SRI, source attestation and release identity remain in the
+[original candidate's immutable 0.3.1 provenance](https://github.com/agent-teams-ai/typescript-foundation-template/blob/7786b6eb831c60f1aa0c21d2af1458c1ab14eb3f/tests/fixtures/live-module-updates-provenance.json).
+All 38 published implementation/declaration files match the
+previous qualified private 0.3.0 artifact. Native `npm audit signatures` verified
+the registry signatures and attestations during that adoption. That release
+replaced the private LMU override. The EF kit retains its independently qualified
+LMU 0.2.0 closure.
+
+The current live profile selects public LMU 0.4.0 from source
+`1bdad4636500efd4adad0270d6f1aa18494dfab2`, after the actual
+[release qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815)
+passed its clean installed consumers on both exact supported Node runtimes.
+The registry archive and SLSA provenance bind that source and release attempt;
+native `npm audit signatures` verified both installed packages' signatures and
+attestations. Of the previous 38 implementation/declaration files, 36 are byte
+identical and two add only the cleanup-report re-export. The optional PostgreSQL
+Host is a separate entry and is documented through its maintained owner; the
+existing preparation adapter requires no API change. Node declarations move to
+the latest published 24.x patch, 24.19.5, preserving the supported Node 24 API
+baseline. The original adoption at `d51137cd3853e872ee13fec17fdbd1039aba7265`
+passed native strict frozen installation, `check:fast`, all 33 tests on Node
+26.12.1, all 12 live cases on Node 24.22.3 and
+all five independently packed consumers. Static GM stays free of LMU; the live
+consumer verifies public 0.4.0 and its SRI without installing PostgreSQL peers.
+
+## Current readiness correction — 12 December 2026
+
+The new review checks first use, copy boundaries, released tool provenance,
+maintenance and actual hosted authority independently. All selected own tools are
+still their latest published stable versions: Foundation 4.3.3, FMS 0.4.16, Docs
+0.7.3, managed adapter 0.11.2, Stack 0.6.0, node-or-bun 0.3.0, GM core/assembly
+0.8.0 and Resources 0.2.3. Foundation/FMS provenance points to producer main
+`c7253c803529f57aef94c259cdbcaefd75fe1b79`; the other adopted package APIs have
+not changed since publication. Retain the qualified Node 26.12.1 controller,
+Node 24.22.3 consumer and pnpm 11.28.10 tuple. A newer unrelated upstream tag
+does not replace an exact qualified closure.
+
+Bounded implementation in the existing PR #7:
+
+1. Make cold setup executable with an explicit pinned pnpm installation. Node 26
+   does not bundle Corepack. Put the first-project and maintenance navigation
+   before historical administration records; repair the stale admission anchor.
+2. Select Git source files with Git's own index and ignore handling. Copy current
+   working-tree bytes, retain tracked files even if a later ignore rule matches,
+   and reject non-ignored untracked inputs for a permanent copy. Disposable
+   development qualification still includes new non-ignored source files.
+   Git selection follows the existing read-only native ownership guards and
+   precedes destination creation. Git errors must not select the directory
+   fallback; a worktree's `.git` metadata file still selects the Git route.
+   Preserve the existing portable-to-portable directory route without Git;
+   document that its clean source directory is the caller's responsibility.
+   Exclude the existing native temporary directories and Docs cache in both
+   routes. Do not add a secret-name denylist, source manifest or ignore parser.
+3. Keep actual managed source validation and every positive consumer gate in
+   both modes. Run the deliberately damaged managed-asset fixture only in
+   disposable qualification, not while creating a user's permanent project.
+4. Verify real filesystem selection with inert local fixtures, rejected output
+   and source preservation. Run the complete native gate on physical Node
+   26.12.1 and 24.22.3, and exercise retained managed-to-portable followed by
+   portable-to-portable copying. Hosted results must bind the final PR source.
+
+Estimated handwritten production change: 60–100 LOC; focused regression tests:
+50–90 LOC; current guidance: 50–100 LOC. Complexity: 4/10; expected reliability
+after qualification: 8/10; confidence: 8/10. These are planning judgments.
+Review rounds cover native ownership/toolchain, Git/file boundaries and final
+source plus actual qualification. The integration owner edits shared guidance
+and publishes; the copy implementation has one owner. No package or lock update
+is required for these fixes.
+
+The first two independent plan reviews accepted this scope with explicit checks
+for tracked-but-now-ignored inputs, worktree metadata files, refusal before
+destination creation, and preservation of the native ownership diagnostic before
+Git commands. The final review must inspect implementation and executed results;
+this plan review alone is not delivery approval.
+
+Keep the existing two complete CI lanes and check names. The latest completed
+PR run used 190 runner seconds across both jobs; this correction does not justify
+a new change-selector framework. Existing conditional workflow/event ownership
+and final required-check semantics remain unchanged.
+
+The reviewed copy correction at `c97b643873d205ceca1a07fac86ccf571465299c`
+passed [hosted CI 49040376682](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49040376682):
+35/35 tests, five packed consumers and 14 rejecting controls in each Node lane;
+the Node 26 lane also passed the independent EF author's 28 cases and its UTF-16
+rejecting control. These results bind c97; the combined native/docs source must
+receive its own hosted execution.
+
+The earlier census and canonical-run-selection blockers are resolved through
+Central's existing owners. [Central #607](https://github.com/agent-teams-ai/.github/pull/607)
+merged at `892b51f09f8370c14ac7cc08a73d3c4959d1432b` after the actual immutable
+[Source26 r14 qualification](https://github.com/agent-teams-ai/.github/actions/runs/49036675053)
+passed all 6,777 native cases; its resulting-main CI and Node 24 lane also passed.
+[Central #606](https://github.com/agent-teams-ai/.github/pull/606) then merged at
+`c5074ca752be93a598730841a9f51c5e4750796e` after genuine complete-census comparison
+and all required checks. It completed the four-registration handoff, retained
+the four existing full-FMS requirements and left 15 census discoveries pending.
+The historical ledger and previous evidence remain unchanged. The canonical
+push selector was corrected in Central; no Runtime nightly-caller edit or
+Runtime-owner pause remains a prerequisite for this template.
+
+The successor `docs-2026-12-12-typescript-starter-v3-r2` was published by
+[Central #608](https://github.com/agent-teams-ai/.github/pull/608) at
+`df703f43b99deb966865b691644fbcc4b62bc78b` and qualified by
+[Central #609](https://github.com/agent-teams-ai/.github/pull/609) at
+`d4be946d849a813660841eaed55546166bd437e4`. From reviewed template source
+`c97b643873d205ceca1a07fac86ccf571465299c`, the refreshed native
+[Plan](plans/managed-docs-2026-12-12-r2/native-plan.json),
+[digest-bound Apply](plans/managed-docs-2026-12-12-r2/native-apply.json) and
+[Check](plans/managed-docs-2026-12-12-r2/native-check.json) completed without issues.
+Apply created the caller and managed state; Check reported all five assets current.
+This is the source-bound native checkpoint, not hosted admission or enforcement.
+The [bootstrap owner](BOOTSTRAP.md#first-managed-docs-adoption-and-hosted-admission)
+records the required order: qualified lifecycle, native first adoption,
+desired-only bootstrap admission, actual PR and resulting-main Docs jobs,
+native observed/bound admission, then additive administration with real readbacks.
+Read [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
+for the corresponding hosted state. Earlier native receipts and 7786/d511 results
+remain historical evidence of their own exact source and execution.
+
+
+### Follow-up review of configured source `0703b0a`
+
+The next correction gives the static GM feature separate declaration,
+implementation and group files, plus a named outer root and explicit Host inputs.
+Foundation's published `observeSourceGraph` supplies actual source facts to native
+`checkModuleLayout`; no second parser is introduced. Existing namespace/wiring,
+isolation, cleanup and installed-consumer checks exercise the actual group.
+The live adapter keeps its bounded Host-owned TEST preparation contract and its
+explicit FMS placement mapping; source-layout checks do not grant dynamic admission.
+
+The parallel copy correction addresses the reviewed source-selection, identity
+rewrite and destination-boundary cases, and clean includes all four package outputs.
+Qualify the combined source through the unchanged complete gate and its own hosted
+runs. The earlier c97 CI and r2 native receipts above remain evidence of their
+original source; this review does not relabel them as the new source's results.
+
+### Copy inventory and interruption follow-up
+
+Published source `f58e2378047762f06dde51adffb3a2cb40d70c9f` passed the complete
+local gate: 41 tests, five installed consumers, fourteen rejecting controls and
+an actual managed-to-portable copy. Three further review findings concern the
+existing copy tool; this bounded follow-up does not change the module, plugin,
+managed Docs or dependency contracts.
+
+- Read Git's NUL-delimited inventory as data through the existing native process
+  adapter/executor. Preserve native exit, cancellation and cleanup ownership;
+  ordinary diagnostics retain their 2 MiB capture limit. Prove a real inventory
+  above that limit, complete UTF-8 paths and unchanged Git index bytes.
+- Apply strict Git selection whenever the result is retained at an explicit
+  destination, independent of the command spelling. Reject untracked inputs
+  before destination creation.
+- Handle interruption over the owned destination lifecycle. Let active work
+  settle, prevent successful retention after cancellation, clean only a directory
+  this invocation created and preserve the signal exit status. Exercise a real
+  signal in a controlled temporary copy; existing destinations remain untouched.
+
+Estimated handwritten change: 65–100 tooling LOC and 80–130 regression-test LOC.
+Complexity 5/10, expected reliability after qualification 8/10, confidence 8/10
+are planning judgments. Independent review and the unchanged complete local and
+hosted gates qualify the final source. No second process runner, SDK release,
+global capture-limit relaxation or new lifecycle framework is in scope.
+
+### Native Docs and private contract fixture integration
+
+The real hosted Docs run `49049556197` on `ffe2e3e2e2d9f192ed2ef4fa04c03ef5ebca7fcb`
+reached the admitted bootstrap controller and rejected the private EF contract's
+file-valued global override. Its ordinary Node 24/26 and plugin checks passed;
+the failed Docs result remains a failure. Central requires exact registry
+override targets, and the installed pnpm/Foundation owners do not accept file
+catalog entries. Preserve those shared rules.
+
+Represent the existing private contract as a development-only workspace fixture
+using the three unchanged files from its retained native archive. Put that image
+under `fixtures/ef-document-review-contract`, outside handwritten source rewrite
+and formatting roots. Root and author metadata use the existing `workspace:`
+protocol; remove the artificial registry catalog coordinate and global override.
+Register the exact fixture package root with Foundation and regenerate the real
+lockfile through pnpm. The four product package boundaries and packing scope
+remain owned by their current FMS adoption.
+
+Give the fixture its own development source boundary with empty dependency
+allowances. Classify only this external archive image in the existing FMS
+excluded-root projection so handwritten quality tools preserve its original
+bytes. Native source boundaries and installed-archive equality still check it;
+all prior production, tooling and test paths retain their existing coverage.
+
+The existing independent author qualification compares all three fixture files
+with the separately installed native archive before compiling the author. The
+archive and kit provenance remain authoritative. This introduces neither a new
+semantic contract nor an SDK publication, validator exception or alternative
+dependency resolver.
+
+Estimated change: 15–30 handwritten code/config LOC, three verbatim artifact
+files and this documentation; complexity 3/10, expected reliability 8/10,
+confidence 9/10. Qualification requires native lock validation against the
+actual qualified cohort, frozen install, unchanged Foundation/source/quality
+checks, complete copy and installed-consumer checks, and real hosted Docs plus
+the existing EF author lifecycle. The local lock validator proves metadata
+compatibility only; it cannot replace hosted authorization or receipts.
+
+### Explicit optional-runtime build decision
+
+On source `ab91bbfb5ea850f7cc884c8f363233b97c778ebe`, real Docs run
+`49051402595` passed authorization, structure and generation-3 qualification.
+The semantic job's ordinary frozen install then rejected the undecided build
+script of Stack 0.6.0's optional `bun@1.4.3`; this result remains a failure.
+The Node profile uses the selected external Node binary and does not require
+Bun's installer. Record the exact native pnpm `allowBuilds` decision as false
+for `bun@1.4.3`, preserving strict decisions for all other lifecycle scripts.
+Do not change the shared workflow, dependency tuple or lockfile.
+
+Scope: two configuration lines and a short setup explanation; complexity 1/10,
+expected reliability 9/10, confidence 9/10. Verify a fresh native frozen install
+without `--ignore-scripts`, the semantic command, unchanged managed metadata and
+the complete existing hosted checks. No alternate installer or new test harness
+is required.
 
 ## Scope
 
@@ -71,8 +370,9 @@ Select the existing managed generation-3 onboarding route for this organization
 consumer. Use a newly qualified exact published cohort, the real repository ID,
 a complete Central census and inventory handoff, and native digest-bound Plan/Apply.
 The selection is explicit project configuration under the existing setup request,
-not a separate authority mechanism or a claim that admission has passed. Keep
-portable source files until their native managed transition is reviewed and applied.
+not a separate authority mechanism or a claim that admission has passed. The native managed transition has now been reviewed and applied from the genuine
+qualified Central projection; earlier portable preimages and native outputs retain
+their original evidence.
 
 ## Evidence
 
@@ -131,7 +431,7 @@ The released correction now has its own
 The final adopted source still requires its hosted delivery checks. The hosted
 setup matrix owns the separate real repository,
 GitHub template flag, registration, canonical callers and enforcement. Its
-[first Docs admission section](BOOTSTRAP.md#first-docs-admission) records the
+[first Docs admission section](BOOTSTRAP.md#first-managed-docs-adoption-and-hosted-admission) records the
 existing managed generation-3 route and the still-unimplemented portable-first
 alternative. The existing managed route is selected; its new qualification
 remains pending.
@@ -184,6 +484,9 @@ admission. No copied receipt, preparation input or green source check substitute
 for those results.
 
 ## Managed identity boundary for renamed consumers
+
+The following paragraphs record the intermediate protection delivered by PR #4.
+The current managed-copy successor is described in the final section below.
 
 The existing [rename gate](scripts/renamed-consumer.ts) now refuses a source with
 `architecture/foundation/docs-consumer-integration.json` before creating or
@@ -289,6 +592,9 @@ remote administration/enforcement remain separate completion steps.
 
 ## Native authority for portable renamed copies
 
+This section records the portable increment delivered by PR #6 and its original
+acceptance criteria. Its completed hosted baseline is recorded in BOOTSTRAP.md.
+
 PR #5 delivered the published correction at
 `e1493dd9aa41fd678daf0be7ca15e6a537cc3db5`. Its post-main
 [Node 24/26 native CI](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48931331227)
@@ -326,3 +632,46 @@ actual native managed Plan/Apply source snapshot, bounded exclusion of its
 repository-bound authority and evidence, and a real positive managed-copy proof
 are still required before enabling that separate route. Census, hosted managed
 admission and remote enforcement retain their own owners and evidence.
+
+## Managed source and permanent portable copies
+
+Central #602 actually delivered the `docs-2026-12-12-typescript-starter-v3` cohort
+qualification at `20ad08e28eefd7f737a5946d943accd8130f5890`. The existing native
+registry validator and repository selector confirmed the real Template ID before
+schema-4 input preparation. The bounded native Plan performed five managed writes
+through its exact reviewed digest; the subsequent check reported all five assets
+`exact-current`. Raw [native evidence](plans/managed-docs-2026-12-12/native-apply.json)
+records a fresh operation after executor restoration. Earlier outputs remain
+separate historical evidence, and historical scaffold outputs are unchanged.
+
+The new [copy source adapter](scripts/managed-copy-source.ts) uses public managed
+SDK ownership and canonical exports. It does not validate managed state itself or
+invent receipt authority. The existing finite process helper accepts an explicitly
+absolute controller executable. Actual Node 26.12.1 performs managed source checks;
+actual Node 24.22.3 or 26.12.1 performs the final portable consumer checks. A missing,
+wrong or non-observing controller fails closed. CI retains the real controller path
+before switching to its consumer matrix lane.
+
+The exact observed managed route and selected source binding leave only the copy.
+Native portable init creates three absent files and replaces its AGENTS block; the
+other 13 targets must remain current. Ordinary portable copies retain the two-create
+path delivered by PR #6. Source input, unselected architecture and historical
+records never enter blanket replacement. A genuine managed fixture must pass native
+inspection before a single damaged skill triggers its exact native diagnostic.
+The opaque read-only refusal still precedes controller selection. The portable
+custom-policy control now proves a fresh native 17-current baseline before mutation.
+
+`pnpm template:copy -- DESTINATION PROJECT_ID @scope/` retains a successful
+permanent project while `pnpm test:rename` uses the same implementation with a
+unique disposable identity. The persistent alias requires all three arguments
+before source preflight. Exclusive absent-directory creation, real source/parent
+path checks and bounded identity syntax precede copy writes. Both routes require
+native lock generation, online/offline frozen installation, native Docs Plan/Apply,
+source/runtime/Foundation checks and independent installed packages. Source-bound
+Central census and hosted admission remain separate prerequisites for remote PASS.
+
+Estimated custom change: 240–340 lines before implementation, plus native outputs
+and current guidance. Complexity: 5/10; expected reliability after qualification:
+8/10; initial confidence: 7/10. These are planning judgments, not measured reliability.
+The owning [bootstrap guide](BOOTSTRAP.md#starting-another-project) describes the
+executable persistent route and the real managed/portable authority boundary.

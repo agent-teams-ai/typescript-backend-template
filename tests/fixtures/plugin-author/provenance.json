@@ -1,0 +1,26 @@
+{
+  "profile": "review-authoring-kit-v1",
+  "owner": "agent-teams-ai/extension-foundation",
+  "source": "e6de1d5727c1585e09694c6bdeefc90722acd4e6",
+  "workflow": ".github/workflows/package-conformance.yml",
+  "run": 49007981385,
+  "artifact": 16630589485,
+  "artifactName": "qualified-extension-packages",
+  "artifactZipSha256": "e7719766f8b03571bc0f3806b5f417fba63aa6dc4c6fd09e62b3368497ce2d3d",
+  "archive": "review-authoring-kit.tgz",
+  "sha256": "816d20656f63550eef5622493e2e1086c386c4351fa9988f8c207b3ef34f83cb",
+  "kitManifestSha256": "7b17d34384bdeb4f4f0500545867830ccaf90f3374f20a8535bd0e46491e8721",
+  "contract": {
+    "name": "@ef-qualification/document-review-contract",
+    "archive": "ef-qualification-document-review-contract-0.0.0.tgz",
+    "sha256": "e9f33b60b7259f22155494359639b642579fa11f128f21902b57fd0229f5b970"
+  },
+  "toolchain": {
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v26.12.1",
+    "pnpm": "11.20.0"
+  },
+  "support": "Private Review/Quota development qualification for cooperative Node/ESM. No stable public SPI, product Host, hostile-code isolation, browser/Desktop or crash recovery claim.",
+  "documentation": "https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author"
+}

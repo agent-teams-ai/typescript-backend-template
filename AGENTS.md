@@ -1,17 +1,33 @@
 # Agent navigation
 
-Read README.md, BOOTSTRAP.md and docs/README.md, then follow the canonical
+Read [README.md](README.md), [BOOTSTRAP.md](BOOTSTRAP.md) and
+[docs/README.md](docs/README.md), then the [starter owner guide](docs/owners/starter.md)
+and the current work in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Follow the canonical
 [Engineering Quality Standard](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md)
 and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#new-repository-bootstrap).
 
 **Live-update-first:** read the
 [owned rule and executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here)
-before applicable module work. State and pending operations belong to the Host;
-adopt LMU only for the actual qualified target profile. Keep temporary static or
-restart profiles explicit. A pure helper needs no lifecycle manager.
+before applicable module work. Select the [actual execution profile](docs/owners/starter.md#choose-the-work-and-profile)
+before implementing its adapter. Use the existing Host and LMU operation for a
+qualified live seam; keep canonical state, grants and pending operations with
+their existing owners. Record a temporary static/restart fallback, its owner,
+reason and missing qualification in the current plan or ADR. A pure helper
+remains an ordinary import.
+
+Get Modular owns composition; Extension Foundation owns artifact/contribution
+mechanisms; LMU owns the selected update operation. The Host supplies authority,
+readiness, state and resource ownership. Follow the
+[owner boundaries and authoring path](docs/owners/starter.md#build-the-next-capability)
+instead of adding another resolver, registry, updater, grant store or queue.
 
 Use narrow owner-defined contracts. Domain/application code and contract packages
-must not import MikroORM, database drivers, Node, UI, transport or GM machinery.
+for portable semantics must not import MikroORM, database drivers, Node, UI,
+transport or GM machinery. GM descriptors belong to the separate GM contract
+package. Follow the exact [FMS](architecture/feature-module-standard.json) and
+[CMS](architecture/consumer-module-standard.json) adoption profiles; current
+upstream guidance does not change their accepted pins.
 Use MikroORM inside the selected PostgreSQL adapter when that profile is added;
 keep entities, EntityManager and ORM transaction handles inside that adapter.
 Do not introduce a generic ORM facade or shared business repository hierarchy.
@@ -26,11 +42,18 @@ dependency. Follow the
 [Universal SDK standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md)
 and the selected Library profile for the packed example.
 
+Before using an upstream example or changing a dependency, inspect the current
+owner source and relevant executed evidence through the [maintenance route](BOOTSTRAP.md#maintaining-the-template).
+Manifests, the catalog and native locks own versions. Keep private qualification
+archives and isolated author-tool cohorts within their declared profiles.
+
 While editing run `pnpm check:changed`; before handoff run `pnpm check:fast`;
 before delivery run the complete `pnpm check`. Do not infer success from a
 preview, skipped check, template copy or package installation. Read the maintained
 upgrade route before changing exact pins, policies or qualification evidence.
 
 <!-- agent-teams:portable-docs:start -->
+<!-- agent-teams-docs:route/v1 begin -->
 Use [.agents/skills/docs-authoring/SKILL.md](.agents/skills/docs-authoring/SKILL.md) for documentation.
+<!-- agent-teams-docs:route/v1 end -->
 <!-- agent-teams:portable-docs:end -->

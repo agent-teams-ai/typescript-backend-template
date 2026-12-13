@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { assemblyFor, declareModule, implement } from "@get-modular/assembly";
 import { createMemoryDocumentStore } from "@starter/document/memory";
-import { documentEntry, type DocumentCapabilities } from "@starter/document-gm";
-import { runDocument } from "@starter/document-gm/host";
+import { documentEntry, documentGroup, type DocumentCapabilities } from "@starter/document-gm";
+import { borrowedStoreInput, runDocument } from "@starter/document-gm/host";
 
 await test("the GM Host snapshots a mutable command before preparation", async () => {
   const store = createMemoryDocumentStore();
@@ -33,7 +33,7 @@ await test("two GM activations borrow the same Host-owned store and preserve its
   });
 });
 
-await test("missing required store wiring is refused before any factory executes", async () => {
+await test("missing or wrong required store wiring is refused before any factory executes", async () => {
   let factoryCalls = 0;
   const probe = implement<DocumentCapabilities>()(
     declareModule({
@@ -50,10 +50,37 @@ await test("missing required store wiring is refused before any factory executes
   );
   const result = await assemblyFor<DocumentCapabilities>().prepare({
     profileId: "test/missing-store",
-    modules: [documentEntry, probe],
+    modules: [documentGroup, probe],
     roots: { document: documentEntry, probe },
     inputs: {},
   });
-  assert.equal(result.status, "failed");
+  assert.ok(result.status === "failed");
+  assert.equal(result.error.code, "assembly.prepare.unresolved-binding");
+  assert.deepEqual(result.error.cause, [
+    {
+      consumerImplementationId: "starter/document/portable",
+      slotId: "store",
+      capabilityId: "starter/document-store",
+      cardinality: "required",
+      groupPath: ["document"],
+      candidates: [],
+    },
+  ]);
+  assert.equal(factoryCalls, 0);
+  const wrong = await assemblyFor<DocumentCapabilities>().prepare({
+    profileId: "test/wrong-store",
+    modules: [documentGroup, probe],
+    roots: { document: documentEntry, probe },
+    inputs: { store: borrowedStoreInput },
+    bindings: [
+      {
+        consumerImplementationId: "starter/document/portable",
+        slotId: "store",
+        providerImplementationIds: ["test/probe/default"],
+      },
+    ],
+  });
+  assert.ok(wrong.status === "failed");
+  assert.equal(wrong.error.code, "assembly.prepare.core-rejected");
   assert.equal(factoryCalls, 0);
 });

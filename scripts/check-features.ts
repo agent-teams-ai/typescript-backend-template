@@ -5,6 +5,7 @@ import {
 } from "@agent-teams/feature-module-standard/node";
 import { fileURLToPath } from "node:url";
 import { readFeatureProfile } from "./feature-profile.ts";
+import { checkConsumerModuleStandard } from "./check-cms.ts";
 
 function role(value: string): LayerRole {
   switch (value) {
@@ -29,6 +30,7 @@ if (
   throw new Error("Installed FMS does not match the adopted immutable standard.");
 }
 const root = fileURLToPath(new URL("..", import.meta.url));
+await checkConsumerModuleStandard(root);
 for (const module of profile.modules) {
   const report = await checkFeatureModuleOnDisk({
     consumerRoot: root,

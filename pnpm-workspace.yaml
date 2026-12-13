@@ -1,12 +1,19 @@
 packages:
   - packages/*
+  - fixtures/ef-document-review-contract
 catalogMode: strict
 catalog:
   '@get-modular/assembly': 0.8.0
   '@get-modular/core': 0.8.0
+  '@get-modular/conformance': 0.5.3
   '@get-modular/resources': 0.2.3
+  'live-module-updates': 0.4.0
+# The Node profile does not require the optional Bun installer.
+allowBuilds:
+  'bun@1.4.3': false
 strictPeerDependencies: true
 autoInstallPeers: true
 minimumReleaseAgeExclude:
   - '@agent-teams/engineering-foundation@4.3.3'
   - '@agent-teams/feature-module-standard@0.4.16'
+  - live-module-updates@0.4.0

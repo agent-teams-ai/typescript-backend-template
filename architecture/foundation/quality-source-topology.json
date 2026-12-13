@@ -7,10 +7,12 @@
     ".",
     "packages/document",
     "packages/document-contracts",
-    "packages/document-gm"
+    "packages/document-gm",
+    "packages/document-gm-contracts"
   ],
   "sourceRoots": [
     "packages/document-contracts/src",
+    "packages/document-gm-contracts/src",
     "packages/document-gm/src",
     "packages/document/src"
   ],
@@ -20,7 +22,9 @@
   ],
   "excludedRoots": [
     ".qualification",
+    "fixtures/ef-document-review-contract",
     "packages/document-contracts/dist",
+    "packages/document-gm-contracts/dist",
     "packages/document-gm/dist",
     "packages/document/dist"
   ],
@@ -28,7 +32,7 @@
   "derivedFrom": [
     {
       "path": "architecture/feature-module-standard.json",
-      "sha256": "ab80a293818aa0cf9d705bf1cb1a20210a547372883de5db819700ed54b8d470"
+      "sha256": "a984932d5be685de8b06b0d05eea43f89af3e8bc93220d0da6eab97316b921b3"
     },
     {
       "path": "architecture/foundation/quality-source-coverage.yaml",

@@ -2,23 +2,30 @@
   "schemaVersion": 1,
   "profile": "typescript-node",
   "typecheck": {
-    "projects": ["tsconfig.quality.json", "scripts/tsconfig.json", "tests/tsconfig.json"]
+    "projects": [
+      "tsconfig.quality.json",
+      "scripts/tsconfig.json",
+      "tests/tsconfig.json",
+      "examples/plugin-author/tsconfig.json"
+    ]
   },
   "lint": {
     "config": ".oxlintrc.type-aware.json",
     "paths": [
       "packages/document-contracts/src",
+      "packages/document-gm-contracts/src",
       "packages/document/src",
       "packages/document-gm/src",
       "scripts",
-      "tests"
+      "tests",
+      "examples/plugin-author/src"
     ],
     "syntax": {
       "config": ".oxlintrc.json",
-      "paths": ["packages", "scripts", "tests"]
+      "paths": ["packages", "scripts", "tests", "examples/plugin-author/src"]
     }
   },
   "format": {
-    "paths": ["packages", "scripts", "tests", "toolchain.config.json"]
+    "paths": ["packages", "scripts", "tests", "toolchain.config.json", "examples/plugin-author"]
   }
 }

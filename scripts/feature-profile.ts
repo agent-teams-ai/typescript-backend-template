@@ -28,9 +28,9 @@ function items(value: unknown): readonly unknown[] {
 }
 
 /** Decode only the fields consumed by native APIs; FMS retains all rule ownership. */
-export async function readFeatureProfile() {
+export async function readFeatureProfile(consumerRoot = repositoryRoot) {
   const raw: unknown = JSON.parse(
-    await readFile(join(repositoryRoot, "architecture/feature-module-standard.json"), "utf8"),
+    await readFile(join(consumerRoot, "architecture/feature-module-standard.json"), "utf8"),
   );
   const profile = record(raw);
   const standard = record(profile.standard);

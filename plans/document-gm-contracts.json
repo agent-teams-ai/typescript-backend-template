@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": 1,
+  "compiler": {
+    "id": "@agent-teams/engineering-foundation",
+    "version": "4.3.3"
+  },
+  "intent": {
+    "compositionId": "library-boundary",
+    "schemaVersion": 1,
+    "targetRef": "starter.document-gm-contracts"
+  },
+  "intentDigest": "sha256:2efc4eeb315b4ae9b190d183e98c1e7e957f83f321238ed8225e67eea65b75ba",
+  "composition": {
+    "id": "library-boundary",
+    "scaffoldProfile": {
+      "id": "foundation.node-typescript-pnpm-esm",
+      "contractVersion": 1
+    },
+    "recipe": {
+      "id": "foundation.node-typescript-library-boundary",
+      "contractVersion": 1
+    },
+    "facets": [],
+    "policies": []
+  },
+  "definitions": [
+    {
+      "kind": "recipe",
+      "ref": {
+        "id": "foundation.node-typescript-library-boundary",
+        "contractVersion": 1
+      },
+      "contractDigest": "sha256:f3f5dff41767853e78f7bacedee3fbaef6b96a0fb70cbb843dcd311ed12b88c3"
+    },
+    {
+      "kind": "scaffold-profile",
+      "ref": {
+        "id": "foundation.node-typescript-pnpm-esm",
+        "contractVersion": 1
+      },
+      "contractDigest": "sha256:09c81de71ac8a4663d0834ef3fcf1db839527e7a7845e3fb77fd6b30f61a67da"
+    }
+  ],
+  "resolved": {
+    "profileParameters": {
+      "tsconfigBase": "tsconfig.base.json"
+    },
+    "recipeParameters": {},
+    "facets": [],
+    "policies": []
+  },
+  "operations": [
+    {
+      "id": "materialize/packages/document-gm-contracts/package.json",
+      "kind": "materialize-file",
+      "path": "packages/document-gm-contracts/package.json",
+      "precondition": {
+        "state": "absent"
+      },
+      "after": {
+        "digest": "sha256:eaf815e4f3231df5bbb7a223de42f4124b42bb0c7b199508e11122a82c6ca0c5",
+        "size": 830,
+        "mode": "0644",
+        "mediaType": "application/json",
+        "contentBase64": "ewogICJuYW1lIjogIkBzdGFydGVyL2RvY3VtZW50LWdtLWNvbnRyYWN0cyIsCiAgInZlcnNpb24iOiAiMC4wLjAiLAogICJwcml2YXRlIjogdHJ1ZSwKICAidHlwZSI6ICJtb2R1bGUiLAogICJzY3JpcHRzIjogewogICAgImJ1aWxkIjogInRzYyAtLXByb2plY3QgdHNjb25maWcuanNvbiAtLXByZXR0eSBmYWxzZSIsCiAgICAiY2hlY2siOiAicG5wbSBydW4gY2xlYW4gJiYgcG5wbSBydW4gdHlwZWNoZWNrICYmIHBucG0gcnVuIGJ1aWxkICYmIHBucG0gcnVuIHRlc3QiLAogICAgImNsZWFuIjogIm5vZGUgLWUgXCJjb25zdCBmcz1yZXF1aXJlKCdub2RlOmZzJyk7IGZvciAoY29uc3QgcGF0aCBvZiBbJ2Rpc3QnLCcuY2FjaGUnXSkgZnMucm1TeW5jKHBhdGgsIHsgcmVjdXJzaXZlOiB0cnVlLCBmb3JjZTogdHJ1ZSB9KVwiIiwKICAgICJwcmVwYWNrIjogInBucG0gcnVuIGNsZWFuICYmIHBucG0gcnVuIGJ1aWxkIiwKICAgICJ0ZXN0IjogIm5vZGUgLS10ZXN0IC0tdGVzdC1jb25jdXJyZW5jeT0xIiwKICAgICJ0eXBlY2hlY2siOiAidHNjIC0tcHJvamVjdCB0c2NvbmZpZy5qc29uIC0tbm9FbWl0IC0tcHJldHR5IGZhbHNlIgogIH0sCiAgImFnZW50VGVhbXNBcmNoaXRlY3R1cmUiOiB7CiAgICAicm9sZSI6ICJjb250cmFjdHMiLAogICAgIm93bmVyRG9jdW1lbnQiOiAiYXJjaGl0ZWN0dXJlLnN0YXJ0ZXIiCiAgfSwKICAiZmlsZXMiOiBbCiAgICAiZGlzdCIKICBdLAogICJleHBvcnRzIjogewogICAgIi4iOiB7CiAgICAgICJ0eXBlcyI6ICIuL2Rpc3QvaW5kZXguZC50cyIsCiAgICAgICJpbXBvcnQiOiAiLi9kaXN0L2luZGV4LmpzIgogICAgfQogIH0KfQo="
+      },
+      "causes": [
+        "foundation.node-typescript-library-boundary"
+      ]
+    },
+    {
+      "id": "materialize/packages/document-gm-contracts/src/index.ts",
+      "kind": "materialize-file",
+      "path": "packages/document-gm-contracts/src/index.ts",
+      "precondition": {
+        "state": "absent"
+      },
+      "after": {
+        "digest": "sha256:8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "size": 11,
+        "mode": "0644",
+        "mediaType": "text/plain",
+        "contentBase64": "ZXhwb3J0IHt9Owo="
+      },
+      "causes": [
+        "foundation.node-typescript-library-boundary"
+      ]
+    },
+    {
+      "id": "materialize/packages/document-gm-contracts/tsconfig.json",
+      "kind": "materialize-file",
+      "path": "packages/document-gm-contracts/tsconfig.json",
+      "precondition": {
+        "state": "absent"
+      },
+      "after": {
+        "digest": "sha256:6575cc639907728c96af9381e3c99ae2328db1ca3b2228f178477dae1d24abab",
+        "size": 364,
+        "mode": "0644",
+        "mediaType": "application/json",
+        "contentBase64": "ewogICJleHRlbmRzIjogIi4uLy4uL3RzY29uZmlnLmJhc2UuanNvbiIsCiAgImNvbXBpbGVyT3B0aW9ucyI6IHsKICAgICJjb21wb3NpdGUiOiB0cnVlLAogICAgImRlY2xhcmF0aW9uIjogdHJ1ZSwKICAgICJkZWNsYXJhdGlvbk1hcCI6IHRydWUsCiAgICAibm9FbWl0IjogZmFsc2UsCiAgICAib3V0RGlyIjogImRpc3QiLAogICAgInJvb3REaXIiOiAic3JjIiwKICAgICJ0c0J1aWxkSW5mb0ZpbGUiOiAiLmNhY2hlL3RzY29uZmlnLnRzYnVpbGRpbmZvIgogIH0sCiAgImluY2x1ZGUiOiBbCiAgICAic3JjLyoqLyoudHMiLAogICAgInNyYy8qKi8qLnRzeCIsCiAgICAic3JjLyoqLyoubXRzIiwKICAgICJzcmMvKiovKi5jdHMiCiAgXQp9Cg=="
+      },
+      "causes": [
+        "foundation.node-typescript-library-boundary"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "projectId": "typescript-foundation-template",
+  "authority": {
+    "configPath": "architecture/foundation/scaffolding.yaml",
+    "targetCatalogPath": "architecture/package-catalog.yaml"
+  },
+  "authorityEvidence": {
+    "schemaVersion": 1,
+    "verifier": {
+      "id": "foundation.markdown-yaml-owner",
+      "contractVersion": 1
+    },
+    "projectId": "typescript-foundation-template",
+    "targetRef": "starter.document-gm-contracts",
+    "targetIdentityDigest": "sha256:2abbf82be12e8932868e914ec68210cd31a67fc74c08328786c8910eddac93eb",
+    "ownerDocument": {
+      "id": "architecture.starter",
+      "path": "docs/owners/starter.md",
+      "status": "active"
+    },
+    "sources": [
+      {
+        "role": "config",
+        "assertion": {
+          "path": "architecture/foundation/scaffolding.yaml",
+          "state": "file",
+          "digest": "sha256:4372a340399084f8430d5de60f6cf5f816d6fdfda88d88a7b59bcea6a3fb488d",
+          "size": 697
+        }
+      },
+      {
+        "role": "owner-document",
+        "assertion": {
+          "path": "docs/owners/starter.md",
+          "state": "file",
+          "digest": "sha256:f6efa0a37c9d7856ce11ebb2dbf383e8a9e2eb0f7d06d8250c3fee12a9e406de",
+          "size": 5031
+        }
+      },
+      {
+        "role": "target-catalog",
+        "assertion": {
+          "path": "architecture/package-catalog.yaml",
+          "state": "file",
+          "digest": "sha256:ddcf5a8f77e3e85809abb024391d4a401821bae0a40af13c12ef1164f27461ff",
+          "size": 724
+        }
+      }
+    ],
+    "evidenceDigest": "sha256:c6e34fd8edc9d8004b7a0d0521710988cf2cdad23783d8608d8493a7bcd3125d"
+  },
+  "authoritySnapshotDigest": "sha256:1142f08a17e05066cd3f01c85ec11899a3188135e412749051578f1bfe062a04",
+  "target": {
+    "id": "starter.document-gm-contracts",
+    "role": "contracts",
+    "path": "packages/document-gm-contracts",
+    "packageName": "@starter/document-gm-contracts",
+    "ownerDocument": {
+      "id": "architecture.starter",
+      "path": "docs/owners/starter.md"
+    }
+  },
+  "readSet": [
+    {
+      "path": "architecture/foundation/scaffolding.yaml",
+      "state": "file",
+      "digest": "sha256:4372a340399084f8430d5de60f6cf5f816d6fdfda88d88a7b59bcea6a3fb488d",
+      "size": 697
+    },
+    {
+      "path": "architecture/package-catalog.yaml",
+      "state": "file",
+      "digest": "sha256:ddcf5a8f77e3e85809abb024391d4a401821bae0a40af13c12ef1164f27461ff",
+      "size": 724
+    },
+    {
+      "path": "docs/owners/starter.md",
+      "state": "file",
+      "digest": "sha256:f6efa0a37c9d7856ce11ebb2dbf383e8a9e2eb0f7d06d8250c3fee12a9e406de",
+      "size": 5031
+    }
+  ],
+  "requiredAdapterCapabilities": [
+    "materialize-file/v1"
+  ],
+  "planDigest": "sha256:1654fb081ca88a0daf7c36a7d83cf02d8de7ca69cf3ec0a3ab88fe1c696e8808"
+}

@@ -5,6 +5,24 @@ This repository is the maintained TypeScript consumer example for
 Its package manifests and native lock own the exact installed versions. Current
 guidance uses owner links; executed evidence binds immutable source and artifacts.
 
+## Choose your next step
+
+| Your task | Maintained route |
+| --- | --- |
+| Run the starter for the first time | [README setup](README.md#start-here): Node 26.12.1 on Linux x64 and exact pnpm 11.28.10; no bundled Corepack assumption |
+| Create a permanent project | [Starting another project](#starting-another-project): clean source, separate destination, native identity and checks, then attach the new repository's history |
+| Update shared tools or the example | [Maintaining the template](#maintaining-the-template): released versions, owner qualification and fresh installed consumers |
+| Finish this template's organization onboarding | [Hosted setup](#hosted-setup-and-pending-authority) and [first managed Docs admission](#first-managed-docs-adoption-and-hosted-admission) |
+
+The module/plugin extension is recorded in
+[ADR-0002](docs/decisions/0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md)
+and the [owner guide](docs/owners/starter.md). Source and consumer checks, hosted
+managed admission and required-check enforcement each have their own evidence.
+The [native checkpoint](#first-managed-docs-adoption-and-hosted-admission) below
+binds the reviewed source; [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
+provide the corresponding hosted state. Historical observations remain explicit.
+
 ## Identity and profile
 
 - Repository: `agent-teams-ai/typescript-foundation-template` (GitHub ID `1493257728`).
@@ -12,13 +30,17 @@ guidance uses owner links; executed evidence binds immutable source and artifact
 - Repository role: development-tooling consumer and reusable starter reference.
 - Visibility/default branch/license: public / `main` / Apache-2.0.
 - Root and example npm packages: private; no publishing credentials or workflow.
-- Selected runtime: Node 24 and 26, exact CI pins, TypeScript 7.0.2 or newer.
+- Consumer runtime: Node 24 and 26, exact CI pins, TypeScript 7.0.2 or newer.
+- Managed Docs controller: the qualified Node 26.12.1 / pnpm 11.28.10 Linux x64 lane.
+  Source inspection uses that controller while the final portable consumer uses
+  its actual selected Node 24 or 26 process.
 - SDK route: Library profile. Service and Native profiles are optional future
   adoptions with their own service/binding and installed-consumer evidence.
 
-The template's native Node 24/26 hosted checks passed for the source recorded
-in the [qualification record](#qualification-record). Central registration,
-managed Docs admission and remote required-check enforcement remain pending.
+The template's native Node 24/26 hosted checks passed after PR #5 and PR #6 as
+recorded in the [qualification record](#qualification-record). This source has a
+real native managed Docs snapshot. Central census, hosted managed admission and
+remote required-check enforcement retain their separate owner gates.
 Copying the source does not transfer registration, permissions or qualification.
 
 ## Hosted setup and pending authority
@@ -28,15 +50,20 @@ organization onboarding. The owning Central bootstrap and Docs routes remain
 required. Local portable validation cannot replace either trusted hosted admission
 or remote enforcement.
 
-| Owner step | Concrete configuration or observation | Current state |
+The following table preserves the original setup checkpoint and its observations;
+it is not a live status table. The [successor checkpoint](#first-managed-docs-adoption-and-hosted-admission)
+records the later source and native operations. Read the linked PR and Central
+policy for subsequent hosted admission, then obtain actual settings readbacks.
+
+| Owner step | Concrete configuration or observation | Recorded state |
 | --- | --- | --- |
 | Repository creation | Read the actual numeric repository ID, full name, organization ownership, default branch, visibility, template flag and first source head | Repository created: ID `1493257728`, public, `main`; the [GitHub repository API](https://api.github.com/repos/agent-teams-ai/typescript-foundation-template) reported `is_template: true` on 12 December 2026 |
-| Central inventory | Register a source-bound record with that actual ID through the existing registration owner | Pending; a `pending_classification` supplement does not admit a Docs consumer |
-| Engineering admission | Render `.github/workflows/repository-admission.yml` with `node scripts/check-repository-admission.ts render QUALIFIED_PROTECTED_MAIN_SHA`; run the Central inert inspector against this source | This source adopts the canonical caller rendered from qualified protected Central main `3be67a0523e4217999a052e8842393785f8e3300`, which admits the published tool tuple. The earlier [inspection 48918508825](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48918508825) passed on main `6b38737eff2e399665a5f7b60ac0938f4c2c866a`; the updated source requires its own hosted inspection. Structural success remains `configured_not_qualified` |
+| Central inventory | Register a source-bound record with that actual ID through the existing registration owner | [Central #603](https://github.com/agent-teams-ai/.github/pull/603) delivered pending classification at `c4d1e9ebd998cfebf8a783828d392ddd84e1ef1f`; that supplement grants no Docs admission or complete census |
+| Engineering admission | Render `.github/workflows/repository-admission.yml` with `node scripts/check-repository-admission.ts render QUALIFIED_PROTECTED_MAIN_SHA`; run the Central inert inspector against this source | This source adopts the canonical caller rendered from qualified protected Central main `3be67a0523e4217999a052e8842393785f8e3300`, which admits the published tool tuple. The latest completed [inspection 48934127744](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127744) passed on PR #6 main `91a75ad997008478355958a745a7ff3f30049`; this managed increment requires its own hosted inspection. Structural success remains `configured_not_qualified` |
 | Commit identity | Render `.github/workflows/commit-author-identity.yml` through the existing identity onboarding command at `77a0f46cbfc7688cbabbe12ee819e50ba6f64234`; complete the separate [public repository event policy prerequisite](#public-repository-identity-event-policy) | The retained canonical implementation executed successfully for PR #4 head `738ddb851a7aecc8c6cc2571a41a12402aca8b01` in [run 48918302543](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48918302543); the exact-head `commit-author-identity` status passed through App `15368`. Administrative policy readback and required-check enforcement remain separate pending observations |
-| Ordinary Docs registration | Existing Central Docs policy binds the real ID/name, active organization ownership, `docs_role: consumer`, `protocol_required: true`, admitted status and profile `docs.config.yaml` | Pending first repository admission; no copied managed record or invented receipt |
-| Ordinary Docs caller | Render `.github/workflows/docs-protocol.yml` with `node scripts/verify-docs-consumer-gate.mjs render-portable-caller RESULTING_PROTECTED_MAIN_SHA` | Controller successor delivered; this repository still needs its first managed admission before ordinary caller installation |
-| Native CI | Unconditional Ubuntu jobs execute the complete `pnpm check` on the two configured Node versions | Both lanes passed after PR #4 merged at `6b38737eff2e399665a5f7b60ac0938f4c2c866a` in [run 48918508618](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48918508618); see the [qualification record](#qualification-record) |
+| Ordinary Docs registration | Existing Central Docs policy binds the real ID/name, active organization ownership, `docs_role: consumer`, `protocol_required: true`, admitted status and active profile `architecture/foundation/docs-protocol.yaml` | Pending first hosted repository admission; the local managed snapshot grants no remote status |
+| Managed Docs caller | Native managed Plan/Apply owns `.github/workflows/docs-protocol.yml`, with retained Central revision `3be67a0523e4217999a052e8842393785f8e3300` selected by the qualified cohort | Installed by the actual native Apply; the existing authorizer must still accept a source-bound census/policy candidate and observe successful hosted execution |
+| Native CI | Unconditional Ubuntu jobs execute the complete `pnpm check` on the two configured Node versions | Both lanes passed after PR #6 merged at `91a75ad997008478355958a745a7ff3f30049` in [run 48934127457](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127457); see the [qualification record](#qualification-record) |
 | Required checks and repository settings | Observe real check contexts and their integration IDs, apply the owning additive rules, and read back enforcement and Actions PR creation/approval settings | Pending owner administration and independent readback |
 
 The exact identity renderer is:
@@ -53,8 +80,9 @@ cannot protect its own bootstrap change. Preserve other rules and required check
 
 The ordinary Docs caller must pin a retained immutable ancestor of protected
 Central `main` with the admitted implementation. The local fixed semantic gate is
-`pnpm docs:protocol:check`; it delegates to the actual portable check over
-`docs.config.yaml`. The generated authoring profile inside `.docs-protocol` is not
+`pnpm docs:protocol:check`; it delegates to the actual semantic check over the
+active `architecture/foundation/docs-protocol.yaml`. The generated authoring
+profile inside `.docs-protocol` is not
 the registered consumer profile. All four hosted authorization, structural,
 qualification and semantic jobs must succeed; the final required context remains
 `docs-protocol / docs-protocol-check`.
@@ -107,8 +135,8 @@ on that same source. These are source-configuration and consumer-check results;
 the inert inspector never executes consumer code or grants Docs admission.
 
 The identity caller is on the real default branch and has passed on an actual
-later PR. Its remaining owner administration uses the current Central owner's
-existing dry-run and then its reviewed, expected-head Apply. The separate
+later PR. Administration uses the current Central owner's existing dry-run and
+then its reviewed, expected-head Apply. The separate
 [public repository event policy](#public-repository-identity-event-policy) below
 applies to each new public copy; this CLI does not read or configure Actions
 event policies:
@@ -160,54 +188,143 @@ Read back the actual policy and effective allowance before one legitimate retry
 or real PR event. Inspect the resulting identity job and the canonical status on
 the exact PR head separately from the existing owner ruleset/configuration audit.
 Saving a policy does not prove live identity qualification or enforcement.
-For this template, actual identity execution is verified; administrative policy
-readback and required-check enforcement are still pending. A new public copy must
-complete its own event-policy route. Repeated runs alone cannot configure a
+The retained template observations verify actual identity execution;
+administrative policy readback and required-check enforcement require their own
+current evidence. A new public copy must complete its own event-policy route.
+Repeated runs alone cannot configure a
 rejected event policy. See GitHub's
 [default policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target),
 [UI route](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution)
 and [REST API](https://docs.github.com/en/rest/actions/policies?apiVersion=2026-03-10).
 
-### First Docs admission
+### First managed Docs adoption and hosted admission
 
-The current ordinary admission route expects existing managed qualification
-history. A new repository ID, a `pending_classification` inventory record and the
-producer changes in Central #594/#598 do not create that history. This repository selects the existing managed generation-3 route below as its
-explicit owner-defined onboarding profile. Qualification of the exact published
-cohort and actual repository ID is still pending. The alternative portable-first
-owner track remains background context, with no authority change implied:
+The source and census prerequisites have been delivered through Central's
+existing owners. [Central #607](https://github.com/agent-teams-ai/.github/pull/607)
+merged at `892b51f09f8370c14ac7cc08a73d3c4959d1432b`. Its immutable
+[Source26 r14 run](https://github.com/agent-teams-ai/.github/actions/runs/49036675053)
+passed all 6,777 cases across 95 files and nine partitions, followed by successful
+source and publication jobs. The resulting-main
+[CI](https://github.com/agent-teams-ai/.github/actions/runs/49037845700) and
+[Node 24 compatibility](https://github.com/agent-teams-ai/.github/actions/runs/49037845744)
+lanes also passed. The canonical push selector is now corrected at its Central
+owner; the earlier Nightly ambiguity requires no Runtime caller change.
 
-- **Existing managed opt-in:** follow the
-  [managed cohort owner route](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#managed-cohort-operations)
-  and the
-  [qualified cohort registry](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-qualified-cohorts.json).
-  A new generation-3 qualification must bind the actual repository ID and exact
-  published Docs 0.7.3 / adapter 0.11.2 / selected Foundation tuple. Its formats are
-  profile version 4, cohort version 3 and receipt version 1. Central's
-  `node scripts/verify-docs-consumer-gate.mjs run-qualification-v3` dispatches through
-  `runQualificationV3Command` to the published `runDocsProtocolQualificationV3`
-  API. The legacy `agent-teams-docs-managed qualify` command supports only profile
-  versions 1–3 and cannot substitute for this route. An eligible qualified cohort,
-  explicit managed opt-in, a `bootstrap_pending` candidate with no invented
-  observations, actual hosted jobs/default-branch execution and the existing live
-  observer precede admitted status. This latest tuple has not yet passed that
-  qualification for this new repository.
-- **Portable-first admission:** the existing Central policy/schema, authorization
-  and observer owners could qualify a first-consumer contract using the portable
-  profile and existing four trusted jobs. That contract is not currently
-  implemented or admitted. It needs its own source qualification and installer
-  review before a data admission can be valid. The
-  [portable consumer authorizer](https://github.com/agent-teams-ai/.github/blob/main/scripts/docs-portable-consumer.ts)
-  and [Docs policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
-  remain the owners; the template does not introduce a parallel authority or claim
-  that a new mechanism is required.
+[Central #606](https://github.com/agent-teams-ai/.github/pull/606) merged at
+`c5074ca752be93a598730841a9f51c5e4750796e` after actual complete-census comparison
+and all required checks. It moved four pending registrations into canonical
+policy, retained their four existing full-FMS requirements and left the 15
+census-only discoveries pending. It preserved the historical ledger. This
+registration handoff does not assert the template's managed Docs admission.
 
-The managed route is selected under the owner's instruction to configure the
-shared foundation. Its native cohort qualification and Plan/Apply have not yet
-executed. Preserve the current portable files until that reviewed native Plan
-performs the managed transition; changing a profile marker alone is not adoption.
-The complete Central census, inventory/ledger/policy handoff and actual trusted
-execution remain necessary before this repository can be recorded as admitted.
+The successor `docs-2026-12-12-typescript-starter-v3-r2` was published by
+[Central #608](https://github.com/agent-teams-ai/.github/pull/608) at
+`df703f43b99deb966865b691644fbcc4b62bc78b` and qualified by
+[Central #609](https://github.com/agent-teams-ai/.github/pull/609) at
+`d4be946d849a813660841eaed55546166bd437e4`. Its reusable workflow pins the
+delivered `c5074ca752be93a598730841a9f51c5e4750796e` source. The
+[saved r2 projection](plans/managed-docs-2026-12-12-r2/qualified-cohort.json)
+binds the actual qualified lifecycle; it is evidence, not another registry.
+
+From reviewed template source `c97b643873d205ceca1a07fac86ccf571465299c` and
+protected Central `d4be946d849a813660841eaed55546166bd437e4`, the refreshed native
+[Plan](plans/managed-docs-2026-12-12-r2/native-plan.json) had no issues: caller and
+managed state required creation, and the other three assets were current.
+Its reviewed digest was
+`sha256:562ff7ab6ad116e8c6a36f6205d0d9390c20bca794e9c74ec315e9cdf9e43283`.
+The actual [Apply](plans/managed-docs-2026-12-12-r2/native-apply.json) created those
+two assets; integration and lock inputs were already satisfied. The subsequent
+[Check](plans/managed-docs-2026-12-12-r2/native-check.json) returned all five assets
+`exact-current`, with no issues. The semantic `pnpm docs:protocol:check` also passed.
+This source-bound native checkpoint does not assert hosted admission or settings.
+Read [PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and [Central's live policy](https://github.com/agent-teams-ai/.github/blob/main/governance/docs-protocol-policy-v2.json)
+for the corresponding hosted state; the owner sequence below defines its evidence.
+
+At the retained administration readback, `Protect main` ruleset 29361986 required
+the two original Node checks, dependency review and engineering admission through
+App 15368, with strict up-to-date checks and no bypass actors. Canonical Docs and
+commit identity were absent from that observed ruleset; classic protection could
+not be read through the integration (403). These are historical settings facts.
+Complete onboarding requires current owner readbacks of actual enforcement.
+
+This repository selected the existing managed generation-3 onboarding route.
+[Central #601](https://github.com/agent-teams-ai/.github/pull/601) published the
+candidate, and [Central #602](https://github.com/agent-teams-ai/.github/pull/602)
+actually merged its VERIFIED/QUALIFIED events at
+`20ad08e28eefd7f737a5946d943accd8130f5890`. The existing native registry validator,
+repository selector and cohort projector selected
+`docs-2026-12-12-typescript-starter-v3` for real repository ID `1493257728`.
+The [saved projection](plans/managed-docs-2026-12-12/qualified-cohort.json) binds
+that immutable authority; it is historical evidence and never a new registry.
+
+The repository-owned input is
+[docs-consumer-integration.json](architecture/foundation/docs-consumer-integration.json),
+with profile version 4, cohort version 3 and managed state version 3. The original
+[native Plan](plans/managed-docs-2026-12-12/native-plan.json) was reviewed before
+its digest-bound [Apply](plans/managed-docs-2026-12-12/native-apply.json): five
+managed asset writes, no issues. The subsequent
+[native check](plans/managed-docs-2026-12-12/native-check.json) reported five
+`exact-current` assets. Earlier generic script values and the old portable skill
+were retired only after matching their exact reviewed preimages. Native ownership
+handled the recognized AGENTS block and wrote the state, skill, caller and scripts.
+These outputs record a fresh native operation after the execution workspace was
+restarted. Earlier operation evidence was retained separately; no old receipt was
+rewritten or presented as the result of the new operation.
+
+The source-owned active profile preserves the existing portable semantic policy.
+`docs:info`, `docs:find`, `docs:new`, `docs:check`, `docs:doctor`, `docs:recover` and
+`docs:context` explicitly select that profile. `docs:init` remains the portable
+bootstrap command for a fresh consumer; running it on this managed source is not
+an upgrade route. The [qualification contract](architecture/foundation/docs-protocol-qualification.json)
+uses a real native ADR-9000 authoring preview and its exact document/reachability
+digest. The [saved preview](plans/managed-docs-2026-12-12/authoring-preview.json)
+records that calculation without claiming an applied document.
+
+Central's existing `verify-docs-consumer-gate.mjs run-qualification-v3` command
+owns generation-3 hosted qualification. It dispatches to the published
+`runDocsProtocolQualificationV3` API. The legacy managed `qualify` command covers
+only older profile generations. The owner requirements follow this order; each
+execution must use its actual source and evidence rather than infer remote state
+from this local checkpoint:
+
+1. Select the delivered successor through Central's actual `QUALIFIED` projection
+   and retain its native qualification evidence with the template-owned input.
+2. Use native Plan, reviewed digest-bound Apply and Check for the repository-owned
+   integration input. The r2 first adoption above used the real portable Git
+   preimages at `91a75ad997008478355255958a745a7ff3f30049`: only the reviewed
+   generated caller and managed-state paths were restored to their proven absence
+   before native creation. All reviewed feature files and earlier receipts were
+   preserved. This records that initial adoption; a later managed update must use
+   its applicable native upgrade route, not repeat the absence restoration.
+3. Use the existing Central admission transition to register the actual configured
+   source as a `bootstrap_pending` candidate with the desired Cohort. Keep observed
+   qualification and admitted/bound fields unset until genuine execution exists.
+4. Require all four owned jobs on the final PR source: `trusted-authorize`,
+   `trusted-structural`, `trusted-qualification` and `docs-protocol-check`. After
+   merging the template PR, require those jobs again on its actual resulting-main
+   push. Preserve the exact repository, commit, run and attempt bindings.
+5. Let the existing native admission observer bind the observed Cohort and its
+   genuine default-branch evidence before the Central admitted/bound transition.
+6. Complete additive repository administration with the existing owner and real
+   settings readbacks. Preserve the four original required contexts, their App
+   binding, strict checks and empty bypass list while adding canonical Docs and
+   identity enforcement. Verify the actual Actions PR-creation/approval setting.
+
+Local Plan/Apply, a green copy or an earlier source's CI does not establish these
+later states. Historical five-asset receipts and earlier 7786/d511 results remain
+unchanged; successor evidence must name its own actual source and execution.
+
+[Central #604](https://github.com/agent-teams-ai/.github/pull/604) delivered and
+qualified the native three-file handoff repair at
+`74e90272262a35db1504333e5b1f24092a4d0157`. Its later
+[scheduled inventory observation](https://github.com/agent-teams-ai/.github/actions/runs/48959199892)
+still could not prove complete private-repository visibility and emitted no
+census. The separate [full-fleet audit](https://github.com/agent-teams-ai/.github/actions/runs/48874072639)
+found an ordinary-push identity mismatch when later Nightly checks shared the
+canonical push contexts. These are retained historical observations. Central
+#607 corrected canonical execution selection, and #606 completed the genuine
+census handoff; successor eligibility and template admission have separate evidence.
 
 ## Architecture and applicability
 
@@ -223,12 +340,12 @@ representation and infrastructure remain in the selected adapter.
 | FMS | Full v1.1 adoption over actual feature/source roles and rejecting controls | [Immutable standard and local adoption](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/feature-module-standard/README.md) |
 | Stack Toolchain | Strict TypeScript, typed lint and formatting on actual maintained sources | [Tool owner](https://github.com/agent-teams-ai/engineering-foundation/blob/main/packages/stack-toolchain/README.md) |
 | Docs Protocol | Portable repository-owned Markdown/YAML authority, search and authoring | [Portable workflow](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/open-source-docs-protocol.md) |
-| Get Modular | Actual static Node composition with a Host-owned store and scope | [Consumer route and CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md) |
+| Get Modular | Actual static Node composition, separate GM contracts and a qualified optional live preparation profile | [Consumer route and CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md) |
 | node-or-bun | Explicit Node adapter for finite tool subprocesses in qualification | [Canonical process rule](https://github.com/agent-teams-ai/.github/blob/main/docs/development-tools.md#node-or-bun-process-execution) |
 | MikroORM/PostgreSQL | Applicable when a project selects PostgreSQL; no database is required by the portable example | [ORM-first policy](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions); implement the same store port and qualify real transactions, concurrency, isolation and recovery |
 | Sync Foundation | Applicable for offline client replicas and pending commands | [Consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/main/docs/integration/consumer-readiness.md); one queue/retry owner and feature-owned settlement |
-| Extension Foundation | Applicable for extension admission and typed contributions | [Extension owner](https://github.com/agent-teams-ai/extension-foundation); a real artifact/author journey and product-owned grants precede adoption |
-| Live Module Updates | Architecture anticipates replaceable features; initial execution is static | [Portable authoring reference](https://github.com/agent-teams-ai/live-module-updates/blob/main/tests/qualification/portable-document/README.md); retain canonical state and pending work outside generations and qualify the actual update target |
+| Extension Foundation | Independent semantic author plus exact retained standalone kit; actual installed artifact qualification | [Local author route](README.md#live-modules-and-independently-authored-plugins) and [qualified kit owner](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author); product grants and production Host adoption remain with their owners |
+| Live Module Updates | Optional live Document preparation over public 0.4.0, real held A/useful B/native cleanup and original-receipt reconciliation | [Local live entry](packages/document-gm/src/composition/live-document.ts), [exact release provenance](tests/fixtures/live-module-updates-provenance.json) and the [LMU owner](https://github.com/agent-teams-ai/live-module-updates); Host state and authority stay outside generations |
 | Browser/Desktop/isolated execution | Future target profiles; no current execution claim | Each consuming project selects its real Host, authority and target evidence before use |
 
 Adding a library does not add its runtime behavior. Do not copy a second updater,
@@ -236,24 +353,161 @@ registry, grant store, outbox, queue or ORM API into a new project. Reuse the
 existing capability owner at a concrete need. Keep compatibility, state and
 resource ownership explicit before a public or durable boundary is introduced.
 
+### Exact optional profile inputs
+
+The [CMS adoption](architecture/consumer-module-standard.json) binds current
+contract ownership and the reviewed upstream document. Public GM core/assembly
+0.8.0 and Resources 0.2.3 stay in the exact workspace catalog. Native Conformance
+0.5.3 is a development tool and is absent from production closures. The semantic
+contract and ordinary library continue to install without GM.
+
+The live entry is an optional peer consumer of public LMU 0.4.0.
+`pnpm-workspace.yaml` selects the exact registry version without an LMU override;
+the frozen lock and independent installed consumer bind its version and SRI.
+The [provenance](tests/fixtures/live-module-updates-provenance.json) preserves the
+published archive URL, source, SHA-256, byte count, release run and attestation URL.
+The release keeps the exact Node 24.22.3 / 26.12.1 engine contract.
+Its optional PostgreSQL Host is a separate profile with matched MikroORM peers;
+select it through the [owner route](docs/owners/starter.md#select-infrastructure-at-its-real-boundary)
+when the project needs that authority. The finite Document example keeps its
+existing Host-owned state and authority without installing database dependencies.
+
+The plugin author uses [a separate qualified EF kit](tests/fixtures/plugin-author/provenance.json).
+Its original private LMU 0.2.0 and Node 26.12.1 / pnpm 11.20.0 closure remain frozen:
+newer code in another example does not requalify that kit. The exact retained
+archive is test input, never a production dependency. `plugin:author` creates an
+independent editable project, runs the owner's installed artifact/lifecycle CLI,
+and retains provenance and results. `test:plugin-author` also proves that a changed
+helper fails the semantic oracle. Its real process restart is distinct from a
+crash-recovery or production Host claim.
+
+Upgrade each owner cohort through its actual author/release qualification route.
+Review the current owner documentation, source and selected archives, then prove
+an independently installed consumer and a fresh project copy. Keep observed
+current package versions separate from source-bound qualified controller pins.
+
 ## Starting another project
 
-1. Create a repository using the template, then record its own purpose, owner,
-   classification, deployment targets and explicit non-goals before expansion.
-2. Rename the root package, project IDs and `@starter/` package scope together.
-   Review package manifests, workspace references, Foundation/Docs profiles,
-   catalog, owner document and maintained example imports. Preserve native locks
-   by regenerating them with the pinned package manager, never by textual edits.
-3. Keep or replace the example as one coherent feature change. Do not retain an
-   empty package tree as evidence of architecture or create one package per layer.
-4. Follow the native scaffold Plan/review/Apply route for a new package boundary.
-   Saved starter plans and receipts describe this repository's original creation;
-   do not replay them in the new project. An interrupted transaction requires its
-   owning recovery route before any version or authority change.
-5. Run the complete native checks and packed-consumer qualification from a clean
-   checkout. Read the resulting evidence instead of inheriting the template's PASS.
-6. Complete the real Central registration, Docs applicability, immutable callers,
-   security configuration and required-check readback for the new repository.
+Use a clean checkout of the maintained template, or a clean clone of the repository
+created by GitHub's **Use this template**, as the source. Keep its original managed
+binding intact while the native owner validates it. Install the exact pinned tools,
+using [README setup](README.md#start-here) if pnpm is absent, then create a separate
+persistent portable project:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies
+pnpm template:copy -- /absolute/existing-parent/my-project my-project @my-org/
+```
+
+Run the managed source on its pinned Node 26.12.1 Linux x64 controller. To run the
+consumer lane on Node 24 instead, provide the other installed binary explicitly:
+
+```sh
+TEMPLATE_DOCS_NODE26_EXECUTABLE=/absolute/node-26.12.1/bin/node pnpm template:copy -- /absolute/existing-parent/my-project my-project @my-org/
+```
+
+The destination parent must exist. The destination must be absolute, absent and
+outside the source after resolving parent symlinks. Initial inspection and exclusive
+directory creation refuse a file, directory or symlink already present at either
+step. Copying requires cooperative filesystem ownership: the caller must retain
+exclusive control of the destination and its canonical parent/ancestor path until
+completion. Other processes must not rename, replace or otherwise mutate the
+destination or its access path while the command runs.
+
+Use a lowercase project ID of at most 63 letters, digits and hyphens, starting with
+a letter, and a lowercase npm scope such as `@my-org/`. Missing persistent arguments
+produce a usage error. The same implementation serves `pnpm test:rename`, which
+supplies a disposable unique identity. Persistent copies are retained after all
+their checks succeed.
+
+Under that ownership precondition, ordinary failure or handled SIGINT/SIGTERM
+removes the created destination after the current awaited work settles.
+Uncatchable termination can leave incomplete output; directory existence alone
+does not prove success. Require a successful exit and the final
+`installed consumers PASS` and `Portable project retained at ...` messages for a
+persistent copy. Source files and native historical evidence remain in the source
+checkout.
+
+Choose a scope that is not used by an external dependency in the root or workspace
+manifests. For example, `@agent-teams/` and `@get-modular/` are already dependency
+scopes; use your own project scope. The root project name must also differ from
+the workspace package names. These identity conflicts are refused before creating
+the destination. Files selected for identity changes and their parent directories
+must be ordinary files and directories; linked rewrite paths are refused before
+copying, preserving their external targets.
+
+For a Git source, the permanent command selects tracked files using Git and reads
+their current working-tree contents. A tracked file stays selected when it matches
+a later ignore rule. Ignored untracked files are excluded; other untracked inputs
+cause a refusal so unrelated local files cannot silently enter the new project.
+Commit or stage maintained additions, or remove unrelated files, before retrying.
+Disposable `test:rename` also includes new non-ignored development files. Native
+temporary directories and `.docs-protocol/cache` are excluded in either mode.
+
+A generated portable directory can itself be copied without first initializing
+Git. That route copies the supplied directory with the same native temporary
+exclusions; it has no index from which to distinguish other local files. Use a
+clean generated directory, or initialize Git and stage its maintained source
+before adding local configuration. Neither mode modifies the source.
+
+The command verifies actual native managed ownership before any destination write.
+It excludes only the selected repository binding, active managed profile, managed
+state, qualification contract, caller and managed skill, plus private transaction
+directories. It validates the existing portable policy and removes the exact
+observed managed route in the copy. Public canonical exports supply the portable
+script fields. Native portable init then reviews all 17 targets, creates the copy's
+skill, authoring profile and ADR index, replaces the route and applies that exact
+digest. The reviewed ADR index bytes preserve the existing explicit ADR links.
+An ordinary portable source takes the same route with two absent init targets.
+Unknown managed assets, opaque bindings and custom portable policy changes refuse
+instead of being silently discarded. Other architecture records and historical
+plans are preserved byte for byte, with their original identities.
+The deliberately damaged managed-asset fixture belongs to `test:rename`; permanent
+creation performs the same positive source and consumer validation without running
+that injected refusal scenario.
+
+The successful directory contains its own package scope, project identity, native
+lock, initialized portable Docs authority and tested source. It contains no Git
+metadata from the source. For a repository already created with **Use this template**,
+attach its real existing history and open a normal project-identity PR. From the
+new directory, replace the example URL with that repository's actual URL:
+
+```sh
+cd /absolute/existing-parent/my-project
+git init -b main
+git remote add origin https://github.com/YOUR_OWNER/YOUR_REPOSITORY.git
+git fetch origin main
+git reset --mixed origin/main
+git switch -c chore/adopt-project-identity
+git add .
+git commit -m "chore: adopt portable project identity"
+git push -u origin chore/adopt-project-identity
+```
+
+The mixed reset above attaches the existing parent commit and index while retaining
+the newly generated working files. The change is reviewed through the new repository's
+normal PR checks. For a genuinely empty remote repository, initialize the successful
+directory and publish its initial commit through that repository's setup route.
+
+Before expanding the example, record the new project's purpose, owner,
+classification, targets and non-goals, then update its README and owner document.
+Keep or replace the example as one coherent feature change. New package boundaries
+use the native scaffold Plan/review/Apply route. Saved starter plans and receipts
+describe this template's original operations; never replay them for the new project.
+An interrupted transaction requires its owning recovery route.
+
+Complete the new repository's own Central registration, Docs applicability,
+immutable callers, security configuration and required-check readback. The copied
+project is portable; template repository IDs, managed admission, remote permissions
+and historical PASS results do not transfer. Additional product runtime profiles
+need their own actual consumer evidence.
+
+Before the first supported publication, choose the new capability's stable
+semantic namespace and update its descriptors, declarations and independent
+wiring oracle together. Project/package renaming is not a migration of an existing
+contract identity. The copied Document demonstration retains its `starter/` IDs;
+replace that demonstration with the product's owned capabilities. Preserve the
+retained upstream artifact, standard and qualification identities unchanged.
 
 ## Maintaining the template
 
@@ -416,12 +670,13 @@ native lock, frozen installation, full source checks and installed consumers.
 The source inputs and native lock remained unchanged throughout that run.
 
 This local result binds the executed code, policies and public package graph.
-The current readiness text, new historical output files and final canonical
-caller were added afterwards; the final source still requires its configured
-hosted Node 24/26 checks and engineering inspection. The generated empty boundaries
+At that earlier checkpoint, the readiness text, new historical output files and
+canonical caller were added afterwards. PR #5 subsequently supplied the completed
+hosted Node 24/26 checks and engineering inspection recorded below. The generated empty boundaries
 establish native bootstrap behavior; the complete handwritten feature is covered
 by the separate full template route. Managed onboarding, managed-source copying
-and remote administration/enforcement remain separate unfinished work.
+and remote administration/enforcement were still separate unfinished work at that
+checkpoint; current native source adoption is recorded above.
 
 The reciprocal maintenance navigation is introduced by
 [Central PR #599](https://github.com/agent-teams-ai/.github/pull/599) and
@@ -434,3 +689,26 @@ pages and anchors are available. Foundation
 delivered the published correction adopted and qualified above. Current-guide
 links stay on the owning default branch; historical evidence retains its original
 revision.
+
+### Delivered portable copy baseline on 12 December 2026
+
+[PR #5](https://github.com/agent-teams-ai/typescript-foundation-template/pull/5)
+delivered the public correction at `e1493dd9aa41fd678daf0be7ca15e6a537cc3db5`.
+Its [post-main CI](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48931331227)
+passed on Node 24.22.3 and 26.12.1, including all 13 runtime tests, five Foundation
+capabilities, three packed consumers, four rejecting controls and a fresh renamed
+consumer in each lane. Its
+[engineering inspection](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48931331478)
+also passed.
+
+[PR #6](https://github.com/agent-teams-ai/typescript-foundation-template/pull/6)
+replaced text editing of portable authoring identity with native Docs init and
+added the read-only custom-policy refusal. It merged at
+`91a75ad997008478355958a745a7ff3f30049`. Both lanes in
+[post-main CI 48934127457](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127457)
+passed all 14 runtime tests with zero skips, five Foundation capabilities, three
+independently installed packed consumers, four boundary controls and native
+portable Plan/Apply in a distinct renamed project. The
+[engineering inspector 48934127744](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127744)
+passed on that exact source. These dated runs establish the delivered portable
+baseline; this managed source increment requires its own final hosted checks.

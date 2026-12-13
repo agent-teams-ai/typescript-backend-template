@@ -4,10 +4,13 @@
     "composite": false,
     "declaration": false,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "packages/document-contracts/src/**/*.ts",
+    "packages/document-gm-contracts/src/**/*.ts",
     "packages/document/src/**/*.ts",
     "packages/document-gm/src/**/*.ts"
   ]

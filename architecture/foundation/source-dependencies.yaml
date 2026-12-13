@@ -3,19 +3,31 @@ rootPackage: true
 workspace:
   kind: pnpm
   manifest: pnpm-workspace.yaml
-packageRoots: [packages]
+packageRoots: [packages, examples/plugin-author, fixtures/ef-document-review-contract]
 governedRoots:
   - packages/document-contracts/src
+  - packages/document-gm-contracts/src
   - packages/document/src
   - packages/document-gm/src
   - scripts
   - tests
+  - examples/plugin-author/src
+  - fixtures/ef-document-review-contract/output
 boundaries:
   - id: document.ports
     roots: [packages/document-contracts/src]
     packageExports: ["."]
     entrypoints: [packages/document-contracts/src/features/document/application/api.ts]
     allow: {boundaries: [], packages: [], builtins: [], runtimeReferences: []}
+  - id: document.gm-contracts
+    roots: [packages/document-gm-contracts/src]
+    packageExports: ["."]
+    entrypoints: [packages/document-gm-contracts/src/features/document/contracts/capabilities.ts]
+    allow:
+      boundaries: [document.ports]
+      packages: ["@starter/document-contracts", "@get-modular/assembly"]
+      builtins: []
+      runtimeReferences: []
   - id: document.domain
     roots: [packages/document/src/features/document/domain]
     entrypoints: [packages/document/src/features/document/domain/title.ts]
@@ -46,36 +58,51 @@ boundaries:
   - id: document.gm
     roots: [packages/document-gm/src/features/document/composition]
     packageExports: ["."]
-    entrypoints: [packages/document-gm/src/features/document/composition/module.ts]
+    entrypoints: [packages/document-gm/src/features/document/composition/module.ts, packages/document-gm/src/features/document/composition/document.module.ts, packages/document-gm/src/features/document/composition/document.group.ts]
     allow:
-      boundaries: [document.ports, document.composition]
-      packages: ["@starter/document", "@starter/document-contracts", "@get-modular/assembly", "@get-modular/core"]
+      boundaries: [document.ports, document.composition, document.gm-contracts]
+      packages: ["@starter/document", "@starter/document-contracts", "@starter/document-gm-contracts", "@get-modular/assembly", "@get-modular/core"]
       builtins: []
       runtimeReferences: []
   - id: document.host
     roots: [packages/document-gm/src/composition]
-    packageExports: ["./host"]
-    entrypoints: [packages/document-gm/src/composition/run-document.ts]
+    packageExports: ["./host", "./live"]
+    entrypoints: [packages/document-gm/src/composition/run-document.ts, packages/document-gm/src/composition/live-document.ts]
     allow:
-      boundaries: [document.ports, document.gm, document.memory, document.file]
-      packages: ["@starter/document", "@starter/document-contracts", "@get-modular/assembly", "@get-modular/resources"]
+      boundaries: [document.ports, document.gm-contracts, document.gm, document.memory, document.file]
+      packages: ["@starter/document", "@starter/document-contracts", "@starter/document-gm-contracts", "@get-modular/assembly", "@get-modular/core", "@get-modular/resources", "live-module-updates"]
       builtins: []
       runtimeReferences: []
   - id: repository.tools
     dependencyMode: development
     roots: [scripts]
-    entrypoints: [scripts/command.ts]
+    entrypoints: [scripts/command.ts, scripts/copy-consumer.ts, scripts/plugin-author.ts]
     allow:
       boundaries: []
-      packages: ["@agent-teams/docs-protocol", "@agent-teams/feature-module-standard", node-or-bun]
-      builtins: [node:assert/strict, node:crypto, node:fs/promises, node:os, node:path, node:url]
+      packages: ["@agent-teams/docs-protocol", "@agent-teams/docs-protocol-agent-teams", "@agent-teams/engineering-foundation", "@agent-teams/feature-module-standard", "@get-modular/conformance", node-or-bun]
+      builtins: [node:assert/strict, node:crypto, node:fs/promises, node:os, node:path, node:url, node:util]
       runtimeReferences: []
   - id: repository.tests
     dependencyMode: development
     roots: [tests]
     entrypoints: []
     allow:
-      boundaries: [repository.tools, document.ports, document.composition, document.memory, document.file, document.gm, document.host]
-      packages: ["@starter/document", "@starter/document-contracts", "@starter/document-gm", "@get-modular/assembly", "@get-modular/core", "@get-modular/resources"]
-      builtins: [node:assert/strict, node:fs/promises, node:module, node:os, node:path, node:test, node:url]
+      boundaries: [repository.tools, document.ports, document.composition, document.memory, document.file, document.gm-contracts, document.gm, document.host]
+      packages: ["@agent-teams/docs-protocol", "@starter/document", "@starter/document-contracts", "@starter/document-gm", "@starter/document-gm-contracts", "live-module-updates", "@get-modular/conformance", "@get-modular/assembly", "@get-modular/core", "@get-modular/resources"]
+      builtins: [node:assert/strict, node:fs, node:fs/promises, node:module, node:os, node:path, node:test, node:url]
       runtimeReferences: []
+  - id: repository.plugin-author
+    dependencyMode: development
+    roots: [examples/plugin-author/src]
+    entrypoints: [examples/plugin-author/src/index.ts]
+    allow:
+      boundaries: [repository.plugin-contract]
+      packages: ["@ef-qualification/document-review-contract"]
+      builtins: []
+      runtimeReferences: []
+  - id: repository.plugin-contract
+    dependencyMode: development
+    roots: [fixtures/ef-document-review-contract/output]
+    packageExports: ["."]
+    entrypoints: [fixtures/ef-document-review-contract/output/index.js, fixtures/ef-document-review-contract/output/index.d.ts]
+    allow: {boundaries: [], packages: [], builtins: [], runtimeReferences: []}

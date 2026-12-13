@@ -1,5 +1,10 @@
 version: 1
 packages:
+  - id: starter.document-gm-contracts
+    role: contracts
+    path: packages/document-gm-contracts
+    package_name: "@starter/document-gm-contracts"
+    owner_document: architecture.starter
   - id: starter.document-contracts
     role: contracts
     path: packages/document-contracts

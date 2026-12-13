@@ -11,7 +11,8 @@
   },
   "architectureDocument": "docs/owners/starter.md",
   "decisionRecords": [
-    "docs/decisions/0001-portable-library-and-optional-composition.md"
+    "docs/decisions/0001-portable-library-and-optional-composition.md",
+    "docs/decisions/0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md"
   ],
   "topology": {
     "sourcePolicy": "architecture/foundation/source-dependencies.yaml"
@@ -22,9 +23,11 @@
   "applicationRoots": [],
   "excludedRoots": [
     ".qualification",
+    "fixtures/ef-document-review-contract",
     "packages/document-contracts/dist",
     "packages/document/dist",
-    "packages/document-gm/dist"
+    "packages/document-gm/dist",
+    "packages/document-gm-contracts/dist"
   ],
   "extensions": [],
   "deviations": [],
@@ -54,6 +57,31 @@
       "generatedRoots": [],
       "publicApi": [
         "packages/document-contracts/src/features/document/application/api.ts"
+      ],
+      "compositionSurfaces": [],
+      "moduleComposition": []
+    },
+    {
+      "id": "document-gm-contracts",
+      "role": "composition-contracts",
+      "root": "packages/document-gm-contracts",
+      "sourceRoot": "packages/document-gm-contracts/src",
+      "features": [
+        {
+          "id": "document",
+          "root": "packages/document-gm-contracts/src/features/document",
+          "layers": [
+            {
+              "role": "contracts",
+              "root": "packages/document-gm-contracts/src/features/document/contracts"
+            }
+          ]
+        }
+      ],
+      "testRoots": [],
+      "generatedRoots": [],
+      "publicApi": [
+        "packages/document-gm-contracts/src/features/document/contracts/capabilities.ts"
       ],
       "compositionSurfaces": [],
       "moduleComposition": []
@@ -122,11 +150,19 @@
       "generatedRoots": [],
       "publicApi": [],
       "compositionSurfaces": [
-        "packages/document-gm/src/features/document/composition/module.ts"
+        "packages/document-gm/src/features/document/composition/module.ts",
+        "packages/document-gm/src/features/document/composition/document.module.ts",
+        "packages/document-gm/src/features/document/composition/document.group.ts"
       ],
       "moduleComposition": [
         "packages/document-gm/src/composition/cli.ts",
-        "packages/document-gm/src/composition/run-document.ts"
+        "packages/document-gm/src/composition/document.root.ts",
+        "packages/document-gm/src/composition/host-store.declaration.ts",
+        "packages/document-gm/src/composition/host-store.inputs.ts",
+        "packages/document-gm/src/composition/run-document.ts",
+        "packages/document-gm/src/composition/live-document.ts",
+        "packages/document-gm/src/composition/live-host-store.declaration.ts",
+        "packages/document-gm/src/composition/live-host-store.inputs.ts"
       ]
     }
   ]

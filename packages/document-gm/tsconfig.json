@@ -16,6 +16,9 @@
       "path": "../document-contracts"
     },
     {
+      "path": "../document-gm-contracts"
+    },
+    {
       "path": "../document"
     }
   ]

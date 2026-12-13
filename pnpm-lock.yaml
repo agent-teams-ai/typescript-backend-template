@@ -9,12 +9,18 @@ catalogs:
     '@get-modular/assembly':
       specifier: 0.8.0
       version: 0.8.0
+    '@get-modular/conformance':
+      specifier: 0.5.3
+      version: 0.5.3
     '@get-modular/core':
       specifier: 0.8.0
       version: 0.8.0
     '@get-modular/resources':
       specifier: 0.2.3
       version: 0.2.3
+    live-module-updates:
+      specifier: 0.4.0
+      version: 0.4.0
 
 importers:
 
@@ -23,15 +29,24 @@ importers:
       '@agent-teams/docs-protocol':
         specifier: 0.7.3
         version: 0.7.3
+      '@agent-teams/docs-protocol-agent-teams':
+        specifier: 0.11.2
+        version: 0.11.2
       '@agent-teams/engineering-foundation':
         specifier: 4.3.3
         version: 4.3.3
       '@agent-teams/feature-module-standard':
         specifier: 0.4.16
         version: 0.4.16(@agent-teams/engineering-foundation@4.3.3)
+      '@ef-qualification/document-review-contract':
+        specifier: workspace:*
+        version: link:fixtures/ef-document-review-contract
       '@get-modular/assembly':
         specifier: 'catalog:'
         version: 0.8.0
+      '@get-modular/conformance':
+        specifier: 'catalog:'
+        version: 0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)
       '@get-modular/core':
         specifier: 'catalog:'
         version: 0.8.0
@@ -47,9 +62,15 @@ importers:
       '@starter/document-gm':
         specifier: workspace:*
         version: link:packages/document-gm
+      '@starter/document-gm-contracts':
+        specifier: workspace:*
+        version: link:packages/document-gm-contracts
       '@types/node':
-        specifier: 24.13.3
-        version: 24.13.3
+        specifier: 24.19.5
+        version: 24.19.5
+      live-module-updates:
+        specifier: 'catalog:'
+        version: 0.4.0(@get-modular/resources@0.2.3)
       node-or-bun:
         specifier: 0.3.0
         version: 0.3.0
@@ -59,6 +80,8 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+
+  fixtures/ef-document-review-contract: {}
 
   packages/document:
     dependencies:
@@ -85,8 +108,31 @@ importers:
       '@starter/document-contracts':
         specifier: workspace:*
         version: link:../document-contracts
+      '@starter/document-gm-contracts':
+        specifier: workspace:*
+        version: link:../document-gm-contracts
+      live-module-updates:
+        specifier: 'catalog:'
+        version: 0.4.0(@get-modular/resources@0.2.3)
+
+  packages/document-gm-contracts:
+    dependencies:
+      '@get-modular/assembly':
+        specifier: 'catalog:'
+        version: 0.8.0
+      '@get-modular/core':
+        specifier: 'catalog:'
+        version: 0.8.0
+      '@starter/document-contracts':
+        specifier: workspace:*
+        version: link:../document-contracts
 
 packages:
+
+  '@agent-teams/docs-protocol-agent-teams@0.11.2':
+    resolution: {integrity: sha512-g93QL2s8dqdAE/Tm/9B2/aHmYQRiTZzX0XkuFnXW5C1fXHcvP3+jUhSjKqToklL9xXfw5HkaomceoIlLE0JH3w==}
+    engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
+    hasBin: true
 
   '@agent-teams/docs-protocol@0.7.3':
     resolution: {integrity: sha512-Dyk3LwShC7kR6qWv5TnQ2DwSq6H31IdrsVNhwnvDh8+8JJcxs6dgjkOdtn2suZt6T1YKZ+nMRJxyxatNhl8lEA==}
@@ -163,6 +209,14 @@ packages:
   '@get-modular/assembly@0.8.0':
     resolution: {integrity: sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+
+  '@get-modular/conformance@0.5.3':
+    resolution: {integrity: sha512-jY4PesoXSNjQcMUkAIsVWArYzwEEujBV/5P3RHcmTvaKhnxb3O+joFZNJ4j1Opmh2yrdL1mnPnHLgAYYMhUwjA==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/assembly': ^0.8.0
+      '@get-modular/core': ^0.8.0
+      '@get-modular/resources': ^0.2.3
 
   '@get-modular/core@0.8.0':
     resolution: {integrity: sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==}
@@ -873,6 +927,9 @@ packages:
   '@types/node@24.13.3':
     resolution: {integrity: sha512-Dh8vAsV36ig5wa9OX4pXvMc9D3Veibfw2wix0CUwYODLD8nkj9UsLjASr49nPg+2eKzxhBV+v7L8pXvT4e639Q==}
 
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
+
   '@typescript-eslint/scope-manager@8.73.0':
     resolution: {integrity: sha512-/TjD738Iq2rzj5z0ixVOi+TsvgjAzZPLPaH1yWdDBytR/HTR5gMpyYWZeCe5WTQZLwk3ho8AV7U3muoQCRtXBQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -1234,6 +1291,21 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
+  live-module-updates@0.4.0:
+    resolution: {integrity: sha512-n4tviCqFsPwKVGVKY2Zzddo8qwxousIxhbNH2UUyCE3oh4CFht4VgkAZYr5Lgx0nANmbhc7Pr1So7Ihg8s8Vdw==}
+    engines: {node: 24.22.3 || 26.12.1}
+    peerDependencies:
+      '@get-modular/resources': ^0.2.2
+      '@mikro-orm/core': 7.2.13
+      '@mikro-orm/postgresql': 7.2.13
+    peerDependenciesMeta:
+      '@get-modular/resources':
+        optional: true
+      '@mikro-orm/core':
+        optional: true
+      '@mikro-orm/postgresql':
+        optional: true
+
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
     engines: {node: '>=10'}
@@ -1405,6 +1477,9 @@ packages:
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
 
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
   universalify@2.0.1:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
@@ -1431,6 +1506,14 @@ packages:
     engines: {node: '>=10'}
 
 snapshots:
+
+  '@agent-teams/docs-protocol-agent-teams@0.11.2':
+    dependencies:
+      '@agent-teams/docs-protocol': 0.7.3
+      '@agent-teams/repository-mutation': 0.5.2
+      ajv: 8.20.0
+      jsonc-parser: 3.3.1
+      yaml: 2.9.0
 
   '@agent-teams/docs-protocol@0.7.3':
     dependencies:
@@ -1530,6 +1613,12 @@ snapshots:
   '@get-modular/assembly@0.8.0':
     dependencies:
       '@get-modular/core': 0.8.0
+
+  '@get-modular/conformance@0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)':
+    dependencies:
+      '@get-modular/assembly': 0.8.0
+      '@get-modular/core': 0.8.0
+      '@get-modular/resources': 0.2.3
 
   '@get-modular/core@0.8.0': {}
 
@@ -1923,6 +2012,10 @@ snapshots:
     dependencies:
       undici-types: 7.18.2
 
+  '@types/node@24.19.5':
+    dependencies:
+      undici-types: 7.24.6
+
   '@typescript-eslint/scope-manager@8.73.0':
     dependencies:
       '@typescript-eslint/types': 8.73.0
@@ -2241,6 +2334,10 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
+  live-module-updates@0.4.0(@get-modular/resources@0.2.3):
+    optionalDependencies:
+      '@get-modular/resources': 0.2.3
+
   locate-path@6.0.0:
     dependencies:
       p-locate: 5.0.0
@@ -2488,6 +2585,8 @@ snapshots:
       '@typescript/typescript-win32-x64': 7.0.2
 
   undici-types@7.18.2: {}
+
+  undici-types@7.24.6: {}
 
   universalify@2.0.1: {}
 
