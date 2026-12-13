@@ -36,13 +36,16 @@ function dependencyNames(report: unknown): readonly string[] {
   return [...names].toSorted();
 }
 
-async function qualify(
-  parent: string,
-  id: string,
-  packages: readonly PackedPackage[],
-  peers: Readonly<Record<string, string>>,
-  portable: boolean,
-): Promise<void> {
+interface ConsumerProfile {
+  readonly id: string;
+  readonly packages: readonly PackedPackage[];
+  readonly peers: Readonly<Record<string, string>>;
+  readonly portable: boolean;
+  readonly source?: string;
+}
+
+async function qualify(parent: string, profile: ConsumerProfile): Promise<void> {
+  const { id, packages, peers, portable, source } = profile;
   const root = join(parent, id);
   await mkdir(root);
   const rootManifest = await readObject(join(repositoryRoot, "package.json"));
@@ -105,7 +108,7 @@ async function qualify(
       join(root, "fixtures/live-authority.ts"),
     );
   }
-  await copyFile(join(repositoryRoot, "tests/consumers", `${id}.ts`), join(root, consumer));
+  await copyFile(join(repositoryRoot, source ?? `tests/consumers/${id}.ts`), join(root, consumer));
   await writeFile(
     join(root, "tsconfig.json"),
     `${JSON.stringify(
@@ -201,12 +204,7 @@ try {
     join(repositoryRoot, "tests/fixtures/live-module-updates-provenance.json"),
   );
   assert.equal(typeof live.version, "string");
-  const consumers: readonly {
-    readonly id: string;
-    readonly packages: readonly PackedPackage[];
-    readonly peers: Readonly<Record<string, string>>;
-    readonly portable: boolean;
-  }[] = [
+  const consumers: readonly ConsumerProfile[] = [
     { id: "contracts", packages: [contracts], peers: {}, portable: true },
     { id: "plain", packages: [contracts, feature], peers: {}, portable: true },
     {
@@ -231,7 +229,7 @@ try {
     consumers.map((consumer) => consumer.packages),
   );
   for (const consumer of consumers) {
-    await qualify(root, consumer.id, consumer.packages, consumer.peers, consumer.portable);
+    await qualify(root, consumer);
   }
 } finally {
   await rm(root, { recursive: true, force: true });

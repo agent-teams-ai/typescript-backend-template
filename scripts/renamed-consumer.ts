@@ -17,6 +17,7 @@ import { docsInfoV2, docsInitApply, docsInitPlan } from "@agent-teams/docs-proto
 import { assertCopyPath, prepareConsumerCopy, prepareConsumerIdentity } from "./copy-consumer.ts";
 import { qualifyConsumerInstall, repositoryRoot, runGit, runNode, runPnpm } from "./command.ts";
 import { inspectManagedCopySource } from "./managed-copy-source.ts";
+import { qualifyGrowth } from "./growth-consumer.ts";
 
 /** The adopted CMS port-property rule must run in the independent copy. */
 async function qualifyPortSignatureLint(root: string): Promise<void> {
@@ -343,6 +344,11 @@ try {
   process.stdout.write(
     `${projectId} ${scope}: native Docs init, lock, frozen install, full source checks and installed consumers PASS\n`,
   );
+  if (!persistent) {
+    cancellation.signal.throwIfAborted();
+    await qualifyGrowth(root, scope);
+    cancellation.signal.throwIfAborted();
+  }
   completed = true;
   if (destination !== undefined) {
     process.stdout.write(`Portable project retained at ${root}\n`);
