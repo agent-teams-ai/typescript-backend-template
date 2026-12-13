@@ -1,0 +1,25 @@
+# Temporary, read-only transport of a verified public upstream qualification artifact.
+# Remove before merge. No checkout, write token or arbitrary artifact selector.
+name: EF cohort transport
+on:
+  pull_request:
+permissions:
+  actions: read
+jobs:
+  verified-public-kit:
+    if: github.event.pull_request.number == 11 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact producer archive and expose the public selected kit for Git import
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api --method GET /repos/agent-teams-ai/extension-foundation/actions/artifacts/16683276057/zip > ef-public.zip
+          printf '%s  %s\n' '5d25ab8198da8b32b30cae73b6312ff1bd7764a328273a6a24f35455dbf0ebc4' ef-public.zip | sha256sum -c -
+          unzip -p ef-public.zip _temp/ef-qualified-packages/review-authoring-kit.tgz > ef-public-kit.tgz
+          printf '%s  %s\n' '581510b9c468b5df9e73c6817af3413ad4b04500f8ef3d6abae5d9a19367415f' ef-public-kit.tgz | sha256sum -c -
+          base64 -w 4096 ef-public-kit.tgz | sed 's/^/EF_KIT_BASE64 /'
