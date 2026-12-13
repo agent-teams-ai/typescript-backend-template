@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { readObject } from "./artifacts.ts";
 import { qualifyConsumerInstall, runGit, runPnpm } from "./command.ts";
-import { assertCopyPath } from "./copy-consumer.ts";
+import { assertCopyPath, prepareConsumerCopy } from "./copy-consumer.ts";
 
 interface GrowthFeature {
   readonly id: string;
@@ -187,6 +188,8 @@ async function scaffoldPackage(
   const results = items(receipt.operations).map(object);
   assert.deepEqual(operationPaths(results), expected.toSorted());
   assert.ok(results.every((operation) => operation.outcome === "applied"));
+  const receiptPath = "plans/growth-" + feature.id + "-receipt.json";
+  await writeFile(join(root, receiptPath), applied.stdout, { flag: "wx" });
   process.stdout.write(
     JSON.stringify({ target, planDigest: plan.planDigest, receiptDigest: receipt.receiptDigest }) +
       "\n",
@@ -332,6 +335,9 @@ async function addBuildScope(root: string, scope: string, features: readonly Gro
 
 async function addSourcePolicy(root: string, scope: string, features: readonly GrowthFeature[]) {
   const roots = features.map((f) => "  - " + sourceRoot(f.id) + "\n").join("");
+  await updateText(root, "architecture/foundation/suppression-governance.yaml", (bytes) =>
+    replaceOnce(bytes, "  - scripts\n", roots + "  - scripts\n"),
+  );
   const csv = features[0];
   const exporting = features[1];
   assert.ok(csv !== undefined && exporting !== undefined);
@@ -438,37 +444,54 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
   await runGit(["add", "--", "."], root);
   for (const feature of features) {
     await scaffoldPackage(root, scope, projectId, feature);
-    await addPackage(root, scope, feature);
   }
-  await addArchitecture(root, features);
-  await addBuildScope(root, scope, features);
-  await addSourcePolicy(root, scope, features);
-  await addInstalledProfiles(root);
-  await qualifyConsumerInstall(root);
-  await runPnpm(["clean"], root);
-  await runPnpm(
-    [
-      "exec",
-      "stack-toolchain",
-      "fix",
-      "--",
-      "scripts/packed-consumers.ts",
-      ...features.flatMap((f) => [apiPath(f), consumerPath(f.id)]),
-    ],
-    root,
-  );
-  await runPnpm(["quality:topology:write"], root);
-  await runPnpm(["check:fast"], root);
-  await runPnpm(["foundation:check"], root);
-  const packed = await runPnpm(["test:packed"], root);
-  for (const feature of features) {
-    assert.ok(
-      packed.stdout.includes(
-        feature.id + ": native archive, frozen install, declarations, runtime and closure PASS",
-      ),
+
+  // A committed scaffold owns its original transaction files and hardlinks.
+  // Develop from the normal Git-selected copy, not by rewriting those bytes.
+  await runGit(["add", "--", "."], root);
+  const selection = await prepareConsumerCopy(true, root);
+  const grown = await mkdtemp(join(tmpdir(), "grown-foundation-consumer-"));
+  try {
+    await selection.copy(grown);
+    for (const feature of features) {
+      const base = "plans/growth-" + feature.id;
+      for (const evidence of [base + ".json", base + "-receipt.json"]) {
+        assert.deepEqual(await readFile(join(grown, evidence)), await readFile(join(root, evidence)));
+      }
+      await addPackage(grown, scope, feature);
+    }
+    await addArchitecture(grown, features);
+    await addBuildScope(grown, scope, features);
+    await addSourcePolicy(grown, scope, features);
+    await addInstalledProfiles(grown);
+    await qualifyConsumerInstall(grown);
+    await runPnpm(["clean"], grown);
+    await runPnpm(
+      [
+        "exec",
+        "stack-toolchain",
+        "fix",
+        "--",
+        "scripts/packed-consumers.ts",
+        ...features.flatMap((f) => [apiPath(f), consumerPath(f.id)]),
+      ],
+      grown,
     );
+    await runPnpm(["quality:topology:write"], grown);
+    await runPnpm(["check:fast"], grown);
+    await runPnpm(["foundation:check"], grown);
+    const packed = await runPnpm(["test:packed"], grown);
+    for (const feature of features) {
+      assert.ok(
+        packed.stdout.includes(
+          feature.id + ": native archive, frozen install, declarations, runtime and closure PASS",
+        ),
+      );
+    }
+    process.stdout.write(
+      "Growth: Document Export and independent CSV library, architecture, build and installed consumers PASS\n",
+    );
+  } finally {
+    await rm(grown, { recursive: true, force: true });
   }
-  process.stdout.write(
-    "Growth: Document Export and independent CSV library, architecture, build and installed consumers PASS\n",
-  );
 }
