@@ -26,9 +26,10 @@ cohort. The semantic exports/callbacks declare `this: void`; the selected
 executable ABI/GM descriptor and invocation facade use their second revisions.
 The existing author API, CLI, evidence schema and 28 semantic cases remain
 compatible. Root manifest/catalog/lock, runner, author source and test assertions
-remain unchanged. The author kit retains Node 26.12.1 / pnpm 11.20.0 / LMU 0.2.0;
-its additional `project/` packet stays inert in this exercise (`packages: []`,
-only the root `review-author.mjs` is invoked).
+remain unchanged. The review fixture retains Node 26.12.1 / pnpm 11.20.0 / LMU
+0.2.0. The native `review-author.mjs` also compiles and executes the embedded
+`project-review-integration-v1` journey with its own locked LMU 0.4.0. Its separate
+project evidence does not change the template's root dependency selection.
 
 The principal risk is mixing private `0.0.0` artifact revisions. The provider ZIP,
 kit, contract and manifest file/archive digests and bindings were verified.
@@ -48,6 +49,22 @@ Estimated handwritten runtime/test change: 0 LOC; current guidance/provenance:
 Complexity 2/10, expected reliability after qualification 9/10, confidence 9/10.
 Independent owner-contract review confirmed unchanged runner/API/evidence
 compatibility; successor execution results are recorded with its delivery.
+
+### Executed project journey clarification
+
+[PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+delivered this cohort; its [resulting-main run](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49112102764)
+passed both complete Node lanes and the independent EF author exercise. Final
+inspection of the native CLI and `project.journey` evidence corrected the earlier
+assumption that an empty root workspace package list made the embedded project
+inert. The native command compiles that packet and runs it in a separate process.
+
+Scope: this plan and the starter owner guide, 20–35 guidance LOC and zero
+runtime/test LOC. Complexity 1/10, expected reliability 9/10, confidence 9/10.
+Verify the description against the original CLI and installed evidence, retain
+independent review, and require the unchanged hosted checks plus resulting-main
+verification. The original kit, locks, runner and qualification assertions remain
+unchanged; this correction introduces no new installation or product guarantee.
 
 ## Complete architecture and executable profiles — 12 December 2026
 
