@@ -59,7 +59,14 @@
         "packages/document-contracts/src/features/document/application/api.ts"
       ],
       "compositionSurfaces": [],
-      "moduleComposition": []
+      "moduleComposition": [],
+      "featuresRoots": [
+        "packages/document-contracts/src/features"
+      ],
+      "useEdges": [],
+      "featureTests": {
+        "testRoots": []
+      }
     },
     {
       "id": "document-gm-contracts",
@@ -84,7 +91,14 @@
         "packages/document-gm-contracts/src/features/document/contracts/capabilities.ts"
       ],
       "compositionSurfaces": [],
-      "moduleComposition": []
+      "moduleComposition": [],
+      "featuresRoots": [
+        "packages/document-gm-contracts/src/features"
+      ],
+      "useEdges": [],
+      "featureTests": {
+        "testRoots": []
+      }
     },
     {
       "id": "document",
@@ -125,7 +139,14 @@
         "packages/document/src/features/document/adapters/memory-store.ts",
         "packages/document/src/features/document/adapters/node/file-store.ts"
       ],
-      "moduleComposition": []
+      "moduleComposition": [],
+      "featuresRoots": [
+        "packages/document/src/features"
+      ],
+      "useEdges": [],
+      "featureTests": {
+        "testRoots": []
+      }
     },
     {
       "id": "document-gm",
@@ -163,7 +184,14 @@
         "packages/document-gm/src/composition/live-document.ts",
         "packages/document-gm/src/composition/live-host-store.declaration.ts",
         "packages/document-gm/src/composition/live-host-store.inputs.ts"
-      ]
+      ],
+      "featuresRoots": [
+        "packages/document-gm/src/features"
+      ],
+      "useEdges": [],
+      "featureTests": {
+        "testRoots": []
+      }
     }
   ]
 }

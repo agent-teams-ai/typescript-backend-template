@@ -1,25 +1,8 @@
-import { STANDARD, type LayerRole } from "@agent-teams/feature-module-standard";
-import {
-  checkFeatureModuleOnDisk,
-  formatNodeReport,
-} from "@agent-teams/feature-module-standard/node";
+import { STANDARD } from "@agent-teams/feature-module-standard";
+import { formatNodeReport } from "@agent-teams/feature-module-standard/node";
 import { fileURLToPath } from "node:url";
-import { readFeatureProfile } from "./feature-profile.ts";
+import { checkFeatureProfileModule, readFeatureProfile } from "./feature-profile.ts";
 import { checkConsumerModuleStandard } from "./check-cms.ts";
-
-function role(value: string): LayerRole {
-  switch (value) {
-    case "domain":
-    case "application":
-    case "contracts":
-    case "adapters":
-    case "composition":
-    case "testing":
-      return value;
-    default:
-      throw new Error(`Unknown adopted FMS role: ${value}`);
-  }
-}
 
 const profile = await readFeatureProfile();
 if (
@@ -32,21 +15,7 @@ if (
 const root = fileURLToPath(new URL("..", import.meta.url));
 await checkConsumerModuleStandard(root);
 for (const module of profile.modules) {
-  const report = await checkFeatureModuleOnDisk({
-    consumerRoot: root,
-    sourceRoots: [module.sourceRoot],
-    structure: {
-      featureRoots: module.features.map((feature) => feature.root),
-      roleRoots: module.features.flatMap((feature) =>
-        feature.layers.map((layer) => ({
-          root: layer.root,
-          role: role(layer.role),
-        })),
-      ),
-    },
-    surfaces: { public: module.publicApi, compositionSurface: module.compositionSurfaces },
-    moduleComposition: module.moduleComposition,
-  });
+  const report = await checkFeatureProfileModule(root, module);
   process.stdout.write(`${module.id}: ${formatNodeReport(report)}\n`);
   if (!report.ok) {
     process.exitCode = 1;

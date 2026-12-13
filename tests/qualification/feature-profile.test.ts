@@ -1,0 +1,168 @@
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import test, { type TestContext } from "node:test";
+import { checkFeatureProfileModule, readFeatureProfile } from "../../scripts/feature-profile.ts";
+
+const orders = "src/features/orders";
+const billing = "src/features/billing";
+const orderApi = `${orders}/application/read.ts`;
+const billingApi = `${billing}/application/api.ts`;
+const orderTest = "tests/features/orders/read.test.ts";
+
+function feature(root: string, roles = ["application"]) {
+  return {
+    id: root === orders ? "orders" : "billing",
+    root,
+    layers: roles.map((role) => ({ role, root: `${root}/${role}` })),
+  };
+}
+
+async function fixture(t: TestContext) {
+  const root = await mkdtemp(join(tmpdir(), "starter-fms-profile-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const module: Record<string, unknown> = {
+    id: "example",
+    role: "portable-feature",
+    root: ".",
+    sourceRoot: "src",
+    featuresRoots: ["src/features"],
+    features: [feature(orders), feature(billing, ["application", "domain", "testing"])],
+    publicApi: [orderApi, billingApi],
+    compositionSurfaces: [],
+    moduleComposition: [],
+    useEdges: [{ from: "orders", to: "billing" }],
+    testRoots: ["tests"],
+    featureTests: { testRoots: ["tests/features"], testFeaturesRoot: "tests/features" },
+  };
+  const write = async (path: string, source: string) => {
+    const target = join(root, path);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, source);
+  };
+  const read = async () => {
+    await write(
+      "architecture/feature-module-standard.json",
+      JSON.stringify({
+        standard: { id: "agent-teams.feature-module-standard", version: "v1.1", digest: "fixture" },
+        topology: { sourcePolicy: "architecture/source.yaml" },
+        modules: [module],
+      }),
+    );
+    const profile = await readFeatureProfile(root);
+    const selected = profile.modules[0];
+    assert.ok(selected);
+    return selected;
+  };
+  await write(
+    orderApi,
+    'import { amount } from "../../billing/application/api.ts";\nexport const read = () => amount;\n',
+  );
+  await write(billingApi, "export const amount = 42;\n");
+  await write(`${billing}/domain/private.ts`, "export const privateAmount = 43;\n");
+  await write(`${billing}/testing/fixture.ts`, "export const exampleAmount = 44;\n");
+  await write(
+    orderTest,
+    'import { amount } from "../../../src/features/billing/application/api.ts";\nexport const expected = amount;\n',
+  );
+  return {
+    root,
+    module,
+    write,
+    read,
+    check: async () => checkFeatureProfileModule(root, await read()),
+  };
+}
+
+test("the profile requires an explicit graph and rejects unsupported ownership fields", async (t) => {
+  const f = await fixture(t);
+  delete f.module.useEdges;
+  await assert.rejects(f.read(), /must declare useEdges/);
+  f.module.useEdges = [];
+  f.module.featureDependencies = [];
+  await assert.rejects(f.read(), /Unsupported FMS profile fields: featureDependencies/);
+  delete f.module.featureDependencies;
+  delete f.module.featureTests;
+  await assert.rejects(f.read(), /must explicitly select their native featureTests/);
+});
+
+test("the real adapter enforces declared use and curated internal APIs", async (t) => {
+  const f = await fixture(t);
+  f.module.useEdges = [];
+  const refused = await f.check();
+  assert.equal(refused.ok, false);
+  assert.ok(refused.diagnostics.some(({ code }) => code === "use-undeclared"));
+  f.module.useEdges = [{ from: "orders", to: "billing" }];
+  assert.equal((await f.check()).ok, true);
+  f.module.publicApi = [orderApi];
+  assert.ok((await f.check()).diagnostics.some(({ code }) => code === "deep-import"));
+  f.module.internalApi = [billingApi];
+  assert.equal((await f.check()).ok, true);
+  f.module.featuresRoots = ["src/wrong-features"];
+  assert.ok((await f.check()).diagnostics.some(({ code }) => code === "feature-root-placement"));
+});
+
+test("feature-owned tests reach only native curated surfaces and keep their declared owner", async (t) => {
+  const f = await fixture(t);
+  const allowed = await f.check();
+  assert.equal(allowed.ok, true);
+  assert.equal(allowed.metrics.find(({ id }) => id === "orders")?.testFiles, 1);
+  await f.write(
+    orderTest,
+    'import { privateAmount } from "../../../src/features/billing/domain/private.ts";\nexport const expected = privateAmount;\n',
+  );
+  assert.ok((await f.check()).diagnostics.some(({ code }) => code === "deep-import"));
+  await f.write(
+    orderTest,
+    'import { exampleAmount } from "../../../src/features/billing/testing/fixture.ts";\nexport const expected = exampleAmount;\n',
+  );
+  assert.ok((await f.check()).diagnostics.some(({ code }) => code === "deep-import"));
+  f.module.testing = [`${billing}/testing/fixture.ts`];
+  assert.equal((await f.check()).ok, true);
+  f.module.featureTests = { testRoots: ["tests/features"], testFeaturesRoot: "tests/unmapped" };
+  await assert.rejects(f.check(), /Test files require a feature root or testFeaturesRoot mapping/);
+  f.module.featureTests = { testRoots: ["foreign-tests"], testFeaturesRoot: "foreign-tests" };
+  await assert.rejects(f.read(), /must belong to the module testRoots census/);
+});
+
+test("native sub-feature republication and visibility survive the profile adapter", async (t) => {
+  const f = await fixture(t);
+  const discounts = `${orders}/features/discounts`;
+  const discountApi = `${discounts}/application/api.ts`;
+  f.module.features = [
+    feature(orders),
+    feature(billing, ["application", "domain", "testing"]),
+    { ...feature(discounts), id: "orders/discounts" },
+  ];
+  f.module.publicApi = [orderApi, billingApi, discountApi];
+  f.module.useEdges = [{ from: "orders", to: "orders/discounts" }];
+  await f.write(discountApi, "export const discount = 2;\n");
+  await f.write(orderApi, 'export { discount } from "../features/discounts/application/api.ts";\n');
+  assert.ok((await f.check()).diagnostics.some(({ code }) => code === "republication-undeclared"));
+  f.module.republications = [{ from: "orders", to: "orders/discounts", surface: "public" }];
+  assert.equal((await f.check()).ok, true);
+  await f.write(
+    billingApi,
+    'import { discount } from "../../orders/features/discounts/application/api.ts";\nexport const amount = discount;\n',
+  );
+  assert.ok((await f.check()).diagnostics.some(({ code }) => code === "not-visible"));
+});
+
+test("composition contracts stay unavailable to application code", async (t) => {
+  const f = await fixture(t);
+  f.module.features = [
+    feature(orders),
+    feature(billing, ["application", "domain", "testing", "composition"]),
+  ];
+  const descriptor = `${billing}/composition/descriptor.ts`;
+  await f.write(descriptor, "export const dependency = 1;\n");
+  await f.write(
+    orderApi,
+    'import { dependency } from "../../billing/composition/descriptor.ts";\nexport const read = () => dependency;\n',
+  );
+  f.module.compositionContract = [descriptor];
+  const refused = await f.check();
+  assert.equal(refused.ok, false);
+  assert.ok(refused.diagnostics.some(({ code }) => code === "composition-contract-layer"));
+});
