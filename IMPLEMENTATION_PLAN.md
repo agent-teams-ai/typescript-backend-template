@@ -52,6 +52,20 @@ The `dependency-authoring-evidence.json` reports `passed`, 28 semantic cases,
 the exact dependency closure and license digests and orderly restart.
 These are inspected producer observations, not an executed new template run.
 
+### Review continuation: practical project growth
+
+The 40-area follow-up review found three concrete growth issues in the existing
+starter tooling: cleanup enumerated four original package names, native packing
+could silently include a package without an installed consumer, and the CMS
+mapping treated the original two composition routes as the only possible ones.
+The bounded correction derives cleanup from adopted Library package roots,
+requires installed-consumer coverage, and retains the original CMS routes
+while checking additional FMS-declared composition through native layout.
+New positive/refusing controls cover growth, cleanup preflight and missing
+consumer registration; the additional root exercises the native CMS path.
+This is not yet a full second-feature installed qualification.
+No new resolver, generator, runtime framework, policy engine or owner registry.
+
 ### Required adoption steps
 
 1. Obtain the original successful provider artifact via authenticated normal

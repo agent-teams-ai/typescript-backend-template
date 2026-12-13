@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { packPackages, packedPackage, readObject, type PackedPackage } from "./artifacts.ts";
+import {
+  assertPackedConsumerCoverage,
+  packPackages,
+  packedPackage,
+  readObject,
+  type PackedPackage,
+} from "./artifacts.ts";
 import { qualifyConsumerInstall, repositoryRoot, runNode, runPnpm } from "./command.ts";
 
 function dependencyNames(report: unknown): readonly string[] {
@@ -191,33 +197,42 @@ try {
     }
     peers[name] = installed.version;
   }
-  await qualify(root, "contracts", [contracts], {}, true);
-  await qualify(root, "plain", [contracts, feature], {}, true);
-  await qualify(
-    root,
-    "gm-contracts",
-    [contracts, gmContracts],
-    {
-      "@get-modular/assembly": peers["@get-modular/assembly"] ?? "",
-      "@get-modular/core": peers["@get-modular/core"] ?? "",
-    },
-    false,
-  );
-  await qualify(root, "gm", [contracts, gmContracts, feature, gm], peers, false);
   const live = await readObject(
     join(repositoryRoot, "tests/fixtures/live-module-updates-provenance.json"),
   );
   assert.equal(typeof live.version, "string");
-  await qualify(
-    root,
-    "live",
-    [contracts, gmContracts, feature, gm],
+  const consumers: readonly {
+    readonly id: string;
+    readonly packages: readonly PackedPackage[];
+    readonly peers: Readonly<Record<string, string>>;
+    readonly portable: boolean;
+  }[] = [
+    { id: "contracts", packages: [contracts], peers: {}, portable: true },
+    { id: "plain", packages: [contracts, feature], peers: {}, portable: true },
     {
-      ...peers,
-      "live-module-updates": String(live.version),
+      id: "gm-contracts",
+      packages: [contracts, gmContracts],
+      peers: {
+        "@get-modular/assembly": peers["@get-modular/assembly"] ?? "",
+        "@get-modular/core": peers["@get-modular/core"] ?? "",
+      },
+      portable: false,
     },
-    false,
+    { id: "gm", packages: [contracts, gmContracts, feature, gm], peers, portable: false },
+    {
+      id: "live",
+      packages: [contracts, gmContracts, feature, gm],
+      peers: { ...peers, "live-module-updates": String(live.version) },
+      portable: false,
+    },
+  ];
+  assertPackedConsumerCoverage(
+    packages,
+    consumers.map((consumer) => consumer.packages),
   );
+  for (const consumer of consumers) {
+    await qualify(root, consumer.id, consumer.packages, consumer.peers, consumer.portable);
+  }
 } finally {
   await rm(root, { recursive: true, force: true });
 }

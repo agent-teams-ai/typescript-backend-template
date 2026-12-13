@@ -41,6 +41,38 @@ function ruleIds(value: unknown): readonly string[] {
   return rules;
 }
 
+/** A new declared composition root must use the same native CMS check. */
+async function qualifyAdditionalComposition(root: string, command: readonly string[]): Promise<void> {
+  const path = "packages/document-gm/src/composition/secondary.root.ts";
+  const fmsPath = join(root, "architecture/feature-module-standard.json");
+  const original = await readFile(fmsPath, "utf8");
+  const fms = await readObject(fmsPath);
+  assert.ok(Array.isArray(fms.modules));
+  const modules: readonly unknown[] = fms.modules;
+  const extended = modules.map((module) => {
+    assert.ok(typeof module === "object" && module !== null && "id" in module);
+    if (module.id !== "document-gm") {
+      return module;
+    }
+    assert.ok("moduleComposition" in module && Array.isArray(module.moduleComposition));
+    const composition: readonly unknown[] = module.moduleComposition;
+    return { ...module, moduleComposition: [...composition, path] };
+  });
+  const reference = await readFile(
+    join(root, "packages/document-gm/src/composition/document.root.ts"),
+    "utf8",
+  );
+  await writeFile(join(root, path), reference.replace("starter/node", "starter/node-secondary"));
+  await writeFile(fmsPath, JSON.stringify({ ...fms, modules: extended }));
+  try {
+    await runNode(command, root);
+    process.stdout.write("CMS: additional declared native composition root PASS\n");
+  } finally {
+    await writeFile(fmsPath, original);
+    await rm(join(root, path));
+  }
+}
+
 const root = await mkdtemp(join(tmpdir(), "starter-boundaries-"));
 const cli = join(repositoryRoot, "node_modules/@agent-teams/engineering-foundation/dist/cli.js");
 const command = [
@@ -181,6 +213,7 @@ try {
     }),
     "cms.chain.invalid",
   );
+  await qualifyAdditionalComposition(root, cmsCommand);
   await runNode(cmsCommand, root);
 } finally {
   await rm(root, { recursive: true, force: true });

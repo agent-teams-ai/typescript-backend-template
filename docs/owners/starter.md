@@ -198,8 +198,16 @@ contract while keeping format selection and delivery with its own owner:
    [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md)
    and this repository's Library profile; do not copy a second implementation
    or assume every architectural layer needs its own package.
-8. **Prove independent use.** Pack and install the new public surface in a clean
-   consumer without workspace source aliases. Exercise useful behavior, a real
+8. **Prove independent use.** Add a useful consumer source and an explicit
+   profile to the existing [installed-consumer route](../../scripts/packed-consumers.ts).
+   Every packed package must occur in at least one installed profile. Extend the
+   compiler project references, strict typecheck/lint scope and native topology
+   for the new source; a generated package by itself is not qualified. The
+   [cleanup route](../../scripts/clean.ts) follows the declared Library-profile
+   package roots. The CMS reference routes remain required; additional
+   composition roots are checked through the existing FMS mapping and native
+   layout. Pack and install the new public surface in a clean consumer without
+   workspace source aliases. Exercise useful behavior, a real
    refusal and applicable ownership/cleanup. A cross-Host claim needs the same
    artifact in independently wired Hosts for the claimed targets. Update the
    accepted profile and migration notes alongside the implementation.

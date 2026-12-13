@@ -47,6 +47,18 @@ export async function packPackages(destination: string): Promise<readonly Packed
   return packages;
 }
 
+/** Every delivered library must belong to an explicitly qualified installed profile. */
+export function assertPackedConsumerCoverage(
+  packages: readonly PackedPackage[],
+  consumers: readonly (readonly PackedPackage[])[],
+): void {
+  const covered = new Set(consumers.flatMap((group) => group.map(({ id }) => id)));
+  const missing = packages.filter(({ id }) => !covered.has(id)).map(({ id }) => id);
+  if (missing.length > 0) {
+    throw new Error(`Packed packages need an installed consumer: ${missing.join(", ")}`);
+  }
+}
+
 export function packedPackage(packages: readonly PackedPackage[], id: string): PackedPackage {
   const result = packages.find((candidate) => candidate.id === id);
   if (result === undefined) {

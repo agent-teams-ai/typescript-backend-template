@@ -62,8 +62,14 @@ function compositionPaths(
       "cms.static-layout.mapping",
     );
   }
-  assert.deepEqual(composition.toSorted(), [...expected].toSorted(), "cms.composition.mapping");
-  return [text(profile.staticComposition.declaration), ...composition];
+  assert.equal(new Set(composition).size, composition.length, "cms.mapping.duplicate");
+  // The reference static/live routes stay mandatory. Additional feature groups,
+  // modules and roots are owned by the FMS mapping and checked by native layout.
+  assert.ok(
+    composition.every((path) => expected.includes(path)),
+    "cms.composition.mapping",
+  );
+  return [...new Set([text(profile.staticComposition.declaration), ...expected])];
 }
 
 async function checkNativeLayout(root: string, roots: readonly string[]): Promise<void> {
