@@ -1,19 +1,19 @@
 {
   "profile": "review-authoring-kit-v1",
   "owner": "agent-teams-ai/extension-foundation",
-  "source": "e6de1d5727c1585e09694c6bdeefc90722acd4e6",
+  "source": "246fb4b1fd34623d2733ad72d7640e7318384c5d",
   "workflow": ".github/workflows/package-conformance.yml",
-  "run": 49007981385,
-  "artifact": 16630589485,
+  "run": 49047313705,
+  "artifact": 16647558246,
   "artifactName": "qualified-extension-packages",
-  "artifactZipSha256": "e7719766f8b03571bc0f3806b5f417fba63aa6dc4c6fd09e62b3368497ce2d3d",
+  "artifactZipSha256": "d642120ef34e6e9cc8cb7628792d7a3b844288aa638ec512dcad08d837c6a7b4",
   "archive": "review-authoring-kit.tgz",
-  "sha256": "816d20656f63550eef5622493e2e1086c386c4351fa9988f8c207b3ef34f83cb",
-  "kitManifestSha256": "7b17d34384bdeb4f4f0500545867830ccaf90f3374f20a8535bd0e46491e8721",
+  "sha256": "3818f9dd9211b588f7962839669c584bc602be932597a2cf7043d1b99497cbe0",
+  "kitManifestSha256": "a9b1b81f4f827f4eb285f1511de461fa51c70ca58f539e109b465f69a87db8a2",
   "contract": {
     "name": "@ef-qualification/document-review-contract",
     "archive": "ef-qualification-document-review-contract-0.0.0.tgz",
-    "sha256": "e9f33b60b7259f22155494359639b642579fa11f128f21902b57fd0229f5b970"
+    "sha256": "fab6518b74c93677d34553efc870188dde6df178fa9d7f80620af0ad6acf1f08"
   },
   "toolchain": {
     "platform": "linux",

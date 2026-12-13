@@ -223,6 +223,18 @@ also rejects a changed UTF-16 semantic implementation. Read the kit's actual man
 [owner instructions](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author)
 for its platform, source limits and retained evidence.
 
+Semantic exports and callbacks use `this: void`: use standalone functions,
+closures or explicitly bound methods when implementation state is needed. The
+selected executable ABI/GM descriptor is `document/review-rule@2`, and the Host
+facade is `fixture/review-invocation@2`. The EF point and settings payload retain
+their separate `document/review@1` / `document/review-rule@1` revisions; use the
+[owner's revision matrix](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#integrate-the-selected-review-host-profile)
+when evolving them. This Host captures flat `title` and `publish` inputs before
+the first suspension; that guarantee does not imply a general deep-copy mechanism.
+Adopt private `0.0.0` archives as one qualified kit with its matching contract
+image and provenance. The extra `project/` packet retained inside the original
+archive has its own adoption route and is not executed by this author exercise.
+
 The root development dependency is the unchanged workspace image of that
 retained contract in `fixtures/ef-document-review-contract`. Its package manifest,
 JavaScript and declarations are native artifact bytes; update them from the
