@@ -24,9 +24,6 @@ async function copyRenameEntrypoint(root: string): Promise<void> {
     "scripts/managed-copy-source.ts",
     "scripts/copy-consumer.ts",
     "scripts/command.ts",
-    "scripts/growth-consumer.ts",
-    "scripts/artifacts.ts",
-    "scripts/feature-profile.ts",
   ]) {
     await cp(join(repositoryRoot, path), join(root, path));
   }
