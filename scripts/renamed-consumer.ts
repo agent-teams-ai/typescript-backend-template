@@ -17,7 +17,6 @@ import { docsInfoV2, docsInitApply, docsInitPlan } from "@agent-teams/docs-proto
 import { assertCopyPath, prepareConsumerCopy, prepareConsumerIdentity } from "./copy-consumer.ts";
 import { qualifyConsumerInstall, repositoryRoot, runGit, runNode, runPnpm } from "./command.ts";
 import { inspectManagedCopySource } from "./managed-copy-source.ts";
-import { qualifyGrowth } from "./growth-consumer.ts";
 
 /** The adopted CMS port-property rule must run in the independent copy. */
 async function qualifyPortSignatureLint(root: string): Promise<void> {
@@ -351,6 +350,7 @@ try {
   );
   if (qualifyStarter) {
     cancellation.signal.throwIfAborted();
+    const { qualifyGrowth } = await import("./growth-consumer.ts");
     await qualifyGrowth(root, scope, projectId);
     cancellation.signal.throwIfAborted();
   }
