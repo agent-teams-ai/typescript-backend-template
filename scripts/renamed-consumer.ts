@@ -18,6 +18,24 @@ import { assertCopyPath, prepareConsumerCopy, prepareConsumerIdentity } from "./
 import { qualifyConsumerInstall, repositoryRoot, runGit, runNode, runPnpm } from "./command.ts";
 import { inspectManagedCopySource } from "./managed-copy-source.ts";
 
+/** The adopted CMS port-property rule must run in the independent copy. */
+async function qualifyPortSignatureLint(root: string): Promise<void> {
+  const relativePath = "packages/document-contracts/src/features/document/application/api.ts";
+  await assertCopyPath(root, relativePath);
+  const path = join(root, relativePath);
+  const original = await readFile(path, "utf8");
+  const property = "readonly load: () => Promise<ReadDocumentResult>;";
+  assert.ok(original.includes(property));
+  await writeFile(path, original.replace(property, "load(): Promise<ReadDocumentResult>;"));
+  try {
+    const rejected = await runPnpm(["lint"], root, [1]);
+    assert.match(`${rejected.stdout}\n${rejected.stderr}`, /method-signature-style/u);
+    process.stdout.write("CMS: unsafe method signature rejected by native lint\n");
+  } finally {
+    await writeFile(path, original);
+  }
+}
+
 const copyArguments = process.argv.slice(2);
 const persistent = copyArguments[0] === "--persistent";
 if (persistent) {
@@ -50,6 +68,9 @@ assert.ok(
     sourceInfo.envelope.diagnostics.length === 0,
   "Portable Docs source must have valid native authority before rename.",
 );
+const qualifyStarter =
+  destination === undefined &&
+  sourceInfo.envelope.result.projectId === "agent-teams-ai/typescript-foundation-template";
 const sourcePlan = await docsInitPlan({
   consumerRoot: repositoryRoot,
   projectId: sourceInfo.envelope.result.projectId,
@@ -314,6 +335,10 @@ try {
   cancellation.signal.throwIfAborted();
   await runPnpm(["check:fast"], root);
   cancellation.signal.throwIfAborted();
+  if (qualifyStarter) {
+    await qualifyPortSignatureLint(root);
+  }
+  cancellation.signal.throwIfAborted();
   await runPnpm(["test"], root);
   cancellation.signal.throwIfAborted();
   await runPnpm(["foundation:check"], root);
@@ -329,6 +354,12 @@ try {
   process.stdout.write(
     `${projectId} ${scope}: native Docs init, lock, frozen install, full source checks and installed consumers PASS\n`,
   );
+  if (qualifyStarter) {
+    cancellation.signal.throwIfAborted();
+    const { qualifyGrowth } = await import("./growth-consumer.ts");
+    await qualifyGrowth(root, scope, projectId);
+    cancellation.signal.throwIfAborted();
+  }
   completed = true;
   if (destination !== undefined) {
     process.stdout.write(`Portable project retained at ${root}\n`);

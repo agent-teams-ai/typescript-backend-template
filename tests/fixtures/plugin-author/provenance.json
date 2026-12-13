@@ -1,15 +1,15 @@
 {
   "profile": "review-authoring-kit-v1",
   "owner": "agent-teams-ai/extension-foundation",
-  "source": "246fb4b1fd34623d2733ad72d7640e7318384c5d",
+  "source": "7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d",
   "workflow": ".github/workflows/package-conformance.yml",
-  "run": 49047313705,
-  "artifact": 16647558246,
+  "run": 49129526105,
+  "artifact": 16683276057,
   "artifactName": "qualified-extension-packages",
-  "artifactZipSha256": "d642120ef34e6e9cc8cb7628792d7a3b844288aa638ec512dcad08d837c6a7b4",
+  "artifactZipSha256": "5d25ab8198da8b32b30cae73b6312ff1bd7764a328273a6a24f35455dbf0ebc4",
   "archive": "review-authoring-kit.tgz",
-  "sha256": "3818f9dd9211b588f7962839669c584bc602be932597a2cf7043d1b99497cbe0",
-  "kitManifestSha256": "a9b1b81f4f827f4eb285f1511de461fa51c70ca58f539e109b465f69a87db8a2",
+  "sha256": "581510b9c468b5df9e73c6817af3413ad4b04500f8ef3d6abae5d9a19367415f",
+  "kitManifestSha256": "ff5300715f48c04b4e71e79fabe36714129a0b0058bdaf045a941750e99ac912",
   "contract": {
     "name": "@ef-qualification/document-review-contract",
     "archive": "ef-qualification-document-review-contract-0.0.0.tgz",
@@ -21,16 +21,16 @@
     "node": "v26.12.1",
     "pnpm": "11.20.0"
   },
-  "support": "Private Review/Quota author and editable project qualification for cooperative Node/ESM. Separate retained LMU 0.2 Host and LMU 0.4 project profiles. No stable public SPI, production Host, hostile-code isolation, browser/Desktop or crash recovery claim.",
-  "documentation": "https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#build-a-contract-only-review-author",
+  "support": "Private Review/Quota author and editable project qualification for cooperative Node/ESM, independent domains and the opt-in strip-ansi-v1 dependency profile. Separate retained LMU 0.2 Host and LMU 0.4 project profiles. No stable public SPI, production Host, hostile-code isolation, browser/Desktop or template crash recovery claim.",
+  "documentation": "https://github.com/agent-teams-ai/extension-foundation/blob/7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d/packages/README.md#build-a-contract-only-review-author",
   "project": {
     "profile": "project-review-integration-v1",
-    "manifestSha256": "3f94313a6a183e326ad016aab908335599cf175d417602a5eae1b24a47d0f2ef",
+    "manifestSha256": "afc98953e41d6a2060aca9da2cd26786cce6dfdb750449c83d9908ba609bd735",
     "lmu": {
       "version": "0.4.0",
       "sha256": "4c9b29448d1ebeb76c2c48b4a8008c06e8348b8afbe768e42121adb0c49aadb8"
     },
     "lockSha256": "e022943eac27abfdb7eb622d04cedeb556784da15c393cc5216f0cbb81f267e9",
-    "documentation": "https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration"
+    "documentation": "https://github.com/agent-teams-ai/extension-foundation/blob/7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d/packages/README.md#start-a-project-owned-plugin-integration"
   }
 }

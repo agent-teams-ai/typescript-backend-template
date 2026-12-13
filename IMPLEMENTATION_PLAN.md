@@ -1,5 +1,179 @@
 # TypeScript Foundation starter — implementation plan
 
+## Current EF multi-plugin adoption — 13 December 2026
+
+**Status: OPEN — matched successor and native executable acceptance passed on
+the recorded code checkpoint; final documentation-head checks and merge remain.**
+The historical baseline is [Template #8](https://github.com/agent-teams-ai/typescript-foundation-template/pull/8)
+at `9607f88c953e607d1a61fabf6ed307898ee99ceb`. Its provenance selected EF
+`246fb4b1fd34623d2733ad72d7640e7318384c5d`, which includes EF #96 and #98.
+Do not discard that successful one-executable-domain evidence or mix private
+`0.0.0` archives from different cohorts.
+
+### Selected successor: EF #100
+
+The owner merged [#100](https://github.com/agent-teams-ai/extension-foundation/pull/100)
+at `7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d`. Its actual-main CI, Package
+conformance, Plugin qualification and Docs workflows all succeeded.
+The [source-bound package run](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49129526105)
+produced artifact `16683276057`, ZIP SHA-256
+`5d25ab8198da8b32b30cae73b6312ff1bd7764a328273a6a24f35455dbf0ebc4`.
+The original ZIP and retained kit were verified; 39 manifest-listed
+archive/file digests match. A read-only GitHub transfer independently verified
+both digests; the resulting Git blob matches the original local kit.
+The [new exact provenance](tests/fixtures/plugin-author/provenance.json) binds
+the retained kit and unchanged contract image. Provider PostgreSQL
+reconstruction and scale results remain provider-only observations.
+
+The implemented acceptance now observes both independent domains, the original
+old archive/contract identity with a newly signed envelope, the exact
+dependency closure and a forbidden runtime-import refusal. The disposable
+copy also exercises native Foundation Plan/review/Apply, two new package
+boundaries, the Export read port and the independent CSV library.
+
+### Executed template qualification — 13 December 2026
+
+At exact source `319b09ff38b1bada5f7b59163bbf58f868f78c6f`, the
+[completed CI 49141247903](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49141247903)
+passed both Node 24.22.3 and Node 26.12.1. Each lane ran 50 tests with no
+failures, native Foundation checks, baseline archive consumers, rejecting
+CMS controls, independent renamed copy and actual native Plan/Apply of two
+new library boundaries. Both lanes reported the completed Export/CSV
+architecture, build and installed-consumer journey. The scaffold transaction
+workspace retains its native evidence until the disposable operation ends;
+the new development copy verifies the original files, Plan and Receipt,
+then registers both source and suppression-policy roots. Earlier red runs
+identified invalid JSON cleanup arguments, package formatting and orphaned
+native retirement evidence; none is counted as success.
+
+Node 26 additionally passed the independent EF #100 gate with 28 semantic
+cases, five receiver controls, two independent domains, exact historical
+executable compatibility, locked `strip-ansi-v1` authoring and native
+negative controls. The [retained evidence artifact](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49141247903/artifacts/16687965739)
+has ZIP digest
+`sha256:b2299ee5993ca41572a3bb998d76ca04a32c4796a904404a9978bf5c6bec30b0`.
+The earlier actual EF execution at `01712ba8` also passed; its original
+[artifact 16686479497](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49139070404/artifacts/16686479497)
+was independently downloaded and both produced archive digests checked.
+
+The [managed Docs run 49141248103](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49141248103),
+repository admission and dependency review succeeded on the same code
+checkpoint. The original historical receipts remain unchanged. The final
+documentation successor and actual main still require their own checks.
+
+### Historical #99 observation and scope
+
+EF [#99](https://github.com/agent-teams-ai/extension-foundation/pull/99) merged at
+`4e094b3437f9c585a8447b9b43cb8974374570f9`. Its actual-main
+[Package conformance](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674181),
+[Plugin qualification](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674111) and
+[CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674117) succeeded. The package run reports the
+nonexpired artifact `16679091837` (`qualified-extension-packages`),
+ZIP digest `sha256:e28c0ffd7a16815a467c3613e6224576e1be011ca981f0cb1ad5b82374972f18`.
+The original provider ZIP was downloaded and its SHA-256 matched GitHub.
+The previous original ZIP (artifact `16647558246`) was also downloaded and
+matched its retained provenance. At this earlier observation the template still referenced that older kit. The new provider
+[reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project) adds two useful owner domains
+and a shared inert artifact, preserved old artifact compatibility evidence
+and an opt-in pinned dependency authoring profile. It does not qualify a
+generic Host, all npm packages or multi-domain transactions.
+EF release [#97](https://github.com/agent-teams-ai/extension-foundation/pull/97) remains separate and open at this observation.
+
+### Exact artifact comparison (read-only, 13 December 2026)
+
+48 manifest, source, lock, archive and receipt identity comparisons passed
+against the actual downloaded #99 kit. The original old and new contract and
+reference-author archives are byte-identical; the embedded old reference
+archive also matches both. The kit itself changed. The new producer reports:
+
+- Kit SHA-256 `9c14c91e90704545bfc27e1af714a0bcfa8ea760e5bdf5d86fdcd699e1325935`.
+- Kit manifest SHA-256 `4956f784e92c317204fd21f80231b10775339c2814159f65aef74499ca1bfc7c`.
+- Project manifest SHA-256 `e2a8e8c034dab39d52c769120ed73dee198659f4b6d3492bc4b49a90a01f9b7b`.
+- Project lock remains byte-identical to the existing selected lock; the
+  outer kit lock changed. The semantic contract archive remains byte-identical
+  to the existing template's recorded contract digest.
+
+The native `project-review-journey.json` reports two Review evaluations,
+one Quota evaluation, unchanged Quota head, retained Quota resource,
+drained Quota, useful Review after removal and three released owned files.
+The `compatibility` record reports `oldBytesUsed: true`; the old archive and
+semantic declarations are retained, while the signed envelope is reissued for
+the new single/multi-domain selection. This is executable/contract compatibility,
+not a claim that the previous signed envelope's digest remained unchanged.
+The `dependency-authoring-evidence.json` reports `passed`, 28 semantic cases,
+the exact dependency closure and license digests and orderly restart.
+These are inspected producer observations, not an executed new template run.
+
+### Review continuation: practical project growth
+
+The 40-area follow-up review found three concrete growth issues in the existing
+starter tooling: cleanup enumerated four original package names, native packing
+could silently include a package without an installed consumer, and the CMS
+mapping treated the original two composition routes as the only possible ones.
+The bounded correction derives cleanup from adopted Library package roots,
+requires installed-consumer coverage, and retains the original CMS routes
+while checking additional FMS-declared composition through native layout.
+New positive/refusing controls cover growth, cleanup preflight and missing
+consumer registration; the additional root exercises the native CMS path.
+The later growth increment adds the real second feature/library scenario; its exact-head execution is recorded separately.
+No new resolver, generator, runtime framework, policy engine or owner registry.
+
+### Required adoption steps
+
+1. Obtain the original successful provider artifact via authenticated normal
+   delivery. Verify source closure, ZIP digest, all native archive digests,
+   manifests, locks and toolchain. Compare the contract bytes and provenance;
+   update the complete matching cohort (including retained contract image)
+   together only after verification. If the release or source changes, review
+   the new owner receipt before selecting it. Never reconstruct a supposedly
+   original old signed artifact or edit its historical receipt.
+2. Preserve the existing independent author and one-domain E2E. Add explicit
+   native observations for two useful domains, one shared inert requirement,
+   late addition, Review A-to-B with admitted A and unaffected Quota, removal
+   of Quota without restarting Review, independently owned cleanup and
+   current-authority refusal. Confirm exact selected descriptors, unchanged
+   sibling closure/head and native lifecycle, not just final booleans.
+   Use the existing EF kit/GM/Effect/LMU APIs, not a new registry or coordinator.
+3. Consume the producer's unchanged old executable/declarations and compatibility
+   witness in the new installed cohort. Assert the original archive and executable
+   identity separately from the reissued signed envelope and its new identity;
+   retain actual rejection of unsupported revisions. Keep EF payload, executable
+   ABI, GM descriptor, LMU facade and generation identity distinct.
+4. Qualify the producer's opt-in dependency author path via its existing
+   `strip-ansi-v1` option, with the exact reviewed lock, bundled closure,
+   declarations, integrity and license notices and the owner's negative
+   controls. Keep the default semantic-only author free of runtime
+   dependencies. Expose the supported option through the existing template
+   command only if the installed kit contract provides it; no generic package
+   manager or duplicated authoring engine.
+5. Exercise the maintained feature-to-library recipe on a disposable renamed
+   consumer: add a genuinely useful sibling feature, narrow public dependency,
+   and one reusable package with independent installed consumer. Update FMS
+   graph/ownership, CMS, quality topology and native package checks through
+   their existing mechanisms. This is a recipe qualification, not permanent
+   product behavior or another template application.
+6. Distinguish the old exact packet instructions from current owner guidance.
+   Keep the short AGENTS route and original FMS/CMS/library-first links.
+   Run Docs authority checks, the complete ordinary gate on both Node lanes,
+   the separate native plugin gate, and actual renamed/installed consumers.
+   Review exact HEAD and repeat affected hosted gates after permitted merge.
+   Record results only when executed, with original source and artifact IDs.
+
+**Estimates (handwritten, provisional):** 80–200 LOC adapter/provenance,
+150–350 LOC native plugin acceptance, 150–300 LOC disposable growth
+qualification, 60–120 LOC guidance. Provider archive bytes are separate.
+Complexity 6/10, expected reliability after qualification 9/10, confidence 7/10.
+If the existing owner runner already exposes a required observation, consume
+it rather than duplicate its test implementation.
+
+**Out of scope:** EF public release #97, new generic SDK/registry/updater,
+product state or permissions service, new FMS or CMS rules, unrelated
+repository migrations. LMU 0.5.0 browser support is a separate published-cohort
+adoption once registry bytes and appropriate consumer evidence exist.
+EF/GM/PostgreSQL combined crash recovery, browser/desktop execution and
+hostile-code containment remain target-specific qualification. The executed
+template evidence above is bounded to its exact source, runtime and kit.
+
 ## Current modularity and plugin refresh — 13 December 2026
 
 Owner request: recheck current organization rules, FMS/CMS, reusable libraries,

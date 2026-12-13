@@ -62,12 +62,24 @@ function compositionPaths(
       "cms.static-layout.mapping",
     );
   }
-  assert.deepEqual(composition.toSorted(), [...expected].toSorted(), "cms.composition.mapping");
-  return [text(profile.staticComposition.declaration), ...composition];
+  assert.equal(new Set(composition).size, composition.length, "cms.mapping.duplicate");
+  // The reference static/live routes stay mandatory. Additional feature groups,
+  // modules and roots are owned by the FMS mapping and checked by native layout.
+  const referenceMapped = composition.every((path) => expected.includes(path));
+  assert.ok(referenceMapped, "cms.composition.mapping");
+  return [...new Set([text(profile.staticComposition.declaration), ...expected])];
 }
 
-async function checkNativeLayout(root: string, roots: readonly string[]): Promise<void> {
+async function checkNativeLayout(
+  root: string,
+  roots: readonly string[],
+  composition: readonly string[],
+): Promise<void> {
   const graph = await observeSourceGraph({ consumerRoot: root, roots });
+  assert.ok(
+    composition.every((path) => graph.files.includes(path)),
+    "cms.layout.unobserved-mapping",
+  );
   assert.deepEqual(graph.parseFailures, [], "cms.layout.parse-failure");
   assert.deepEqual(graph.unresolved, [], "cms.layout.unresolved");
   assert.deepEqual(graph.unresolvedRuntimeReferences, [], "cms.layout.runtime-reference");
@@ -225,6 +237,14 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
     fms.modules.flatMap((module) => module.publicApi).toSorted(),
     "cms.contract.mapping",
   );
+  for (const module of boundaries) {
+    for (const path of [...module.compositionSurfaces, ...module.moduleComposition]) {
+      assert.ok(
+        path.startsWith(`${module.sourceRoot}/`) && !path.split(/[\\/]/u).includes(".."),
+        "cms.composition.outside-owner",
+      );
+    }
+  }
   const composition = compositionPaths(
     profile,
     boundaries.flatMap((module) => [...module.compositionSurfaces, ...module.moduleComposition]),
@@ -252,7 +272,7 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
   ]) {
     assert.ok((await stat(local(path))).isFile(), "cms.path.missing");
   }
-  await checkNativeLayout(root, paths(profile.roots));
+  await checkNativeLayout(root, paths(profile.roots), composition);
   await checkCommands(root, profile.checks);
 }
 

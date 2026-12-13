@@ -111,12 +111,16 @@ export async function runGit(args: readonly string[], cwd = repositoryRoot) {
   return runNative("git", args, cwd);
 }
 
-export async function runPnpm(args: readonly string[], cwd = repositoryRoot) {
+export async function runPnpm(
+  args: readonly string[],
+  cwd = repositoryRoot,
+  acceptedCodes: readonly number[] = [0],
+) {
   const executable = process.env.npm_execpath;
   if (executable === undefined || !executable.includes("pnpm")) {
     throw new Error("Run this qualification through the pinned pnpm package script.");
   }
-  return runNode([executable, ...args], cwd);
+  return runNode([executable, ...args], cwd, acceptedCodes);
 }
 
 /** Resolve a fresh consumer online, then verify its exact native lock offline. */

@@ -181,12 +181,24 @@ cd /absolute/new-plugin-host
 ```
 
 Edit its ordinary `src/` and connect the project-owned selection, configuration,
-state, authority and resource ports. The [packet guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md)
-explains the exact supported graph and where to extend it. `check` and `build`
+state, authority and resource ports. The [retained packet's exact guide](https://github.com/agent-teams-ai/extension-foundation/blob/7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d/fixtures/composed-review-consumer/README.md)
+explains the graph actually supplied by this template. `check` and `build`
 compile that source; its executed selected-plan/update/custody journey is recorded
-separately by `test:plugin-author`. The graph executes Review; Quota metadata is
-checked, while scheduler behavior remains in the separate author conformance.
-Use the supplied packet rather than copying the compiled qualification Host.
+separately by `test:plugin-author`. The selected EF #100 packet contains independent
+Review and Quota domains and a shared inert dependency. The native gate checks
+sibling independence, old executable/declaration compatibility with a reissued
+signed envelope, and the opt-in locked `strip-ansi-v1` dependency profile.
+The default template author stays semantic-contract-only. For the optional
+dependency profile use the retained kit's native `review-author.mjs` command with
+`--dependency-profile strip-ansi-v1`; the exact owner guide owns its flags and
+scope. Do not add another plugin coordinator or general npm loader.
+
+The [current EF two-domain guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project)
+is a separate moving owner reference. EF #100 also has a provider-only PostgreSQL
+reconstruction qualification; the template's Node journey does not establish
+that production durability guarantee. See the
+[cohort adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
+for source-bound evidence and delivery status.
 
 The [owner guide](docs/owners/starter.md#use-the-complete-supported-lifecycle)
 explains state, grants, effects, cancellation, resource custody and migrations.
@@ -205,9 +217,9 @@ reduced facade would hide the operation and recovery contracts agents need.
 | `pnpm test:plugin-author` | The independent semantic author and exact private EF author-kit journey |
 | `pnpm plugin:author --output PATH --node PATH --pnpm PATH` | Retain an editable independent author project, its isolated kit and newly executed artifact evidence |
 | `pnpm test:boundaries` | Native source policy rejects forbidden portable/root imports and missing source/package ownership |
-| `pnpm test:rename` | Disposable native managed-to-portable or portable copy, real runtime checks and a damaged managed-asset refusal |
-| `pnpm template:copy -- DESTINATION PROJECT_ID @scope/` | The same native copy path, retaining a successful permanent project at an absent absolute destination |
-| `pnpm check` / `pnpm sdk:check` | The complete local qualification route |
+| `pnpm test:rename` | Native disposable copy, managed-asset refusal and starter-only native scaffold and feature/library growth |
+| `pnpm template:copy -- DESTINATION PROJECT_ID @scope/` | Native copy and baseline checks, retaining a permanent project without the disposable growth fixture |
+| `pnpm check` / `pnpm sdk:check` | Complete ordinary source/consumer/copy route; the isolated plugin author gate is separate |
 | `pnpm sdk:pack` | Clean compiler output and actual native package archives |
 | `pnpm docs:find -- --text document` | Portable Docs discovery before reading or changing an owned document |
 | `pnpm docs:protocol:check` | The fixed repository semantic Docs gate; hosted admission and enforcement require their own owner evidence |

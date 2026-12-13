@@ -176,9 +176,10 @@ contract while keeping format selection and delivery with its own owner:
    when moving files; a path move alone does not change a contract revision.
 4. **Update native architecture inputs.** Extend the existing FMS module/feature
    and layer mapping, curated surfaces, declared `useEdges` and `republications`
-   where used. Update the source-dependency policy and regenerate quality topology
-   through its existing mapper. Forward the facts to native FMS; adding a field
-   that the adapter drops does not enforce that rule.
+   where used. Update the source-dependency and suppression-governance roots,
+   then regenerate quality topology through its existing mapper. Forward the
+   facts to native FMS; adding a field that the adapter drops does not enforce
+   that rule.
 5. **Classify tests by ownership.** `module.testRoots` remains the complete test
    census for quality coverage. `module.featureTests` explicitly selects native
    FMS `testRoots` and, when needed, `testFeaturesRoot` for feature-owned tests.
@@ -198,11 +199,33 @@ contract while keeping format selection and delivery with its own owner:
    [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md)
    and this repository's Library profile; do not copy a second implementation
    or assume every architectural layer needs its own package.
-8. **Prove independent use.** Pack and install the new public surface in a clean
-   consumer without workspace source aliases. Exercise useful behavior, a real
+8. **Prove independent use.** Add a useful consumer source and an explicit
+   profile to the existing [installed-consumer route](../../scripts/packed-consumers.ts).
+   Every packed package must occur in at least one installed profile. Extend the
+   compiler project references, strict typecheck/lint scope and native topology
+   for the new source; a generated package by itself is not qualified. The
+   [cleanup route](../../scripts/clean.ts) follows the declared Library-profile
+   package roots. The CMS reference routes remain required; additional
+   composition roots are checked through the existing FMS mapping and native
+   layout. Pack and install the new public surface in a clean consumer without
+   workspace source aliases. Exercise useful behavior, a real
    refusal and applicable ownership/cleanup. A cross-Host claim needs the same
    artifact in independently wired Hosts for the claimed targets. Update the
    accepted profile and migration notes alongside the implementation.
+
+**Native scaffold handoff (Foundation 4.3.3).** Use the existing native
+Plan/review/Apply route for new library boundaries. After an applied, committed
+receipt, retain the exact Plan, Receipt and original transaction workspace.
+Develop from a clean Git-selected source copy containing the created files and
+receipts, not by editing the native owner's retained hardlinks. Replacing a
+generated file in that original workspace can leave a terminal evidence file
+without its canonical counterpart; the native source census correctly refuses
+unrecognized files. Keep the original private retirement and recovery evidence,
+do not broaden source exclusions, and do not proceed from a pending or unknown
+transaction. The [disposable growth qualification](../../scripts/growth-consumer.ts)
+demonstrates the handoff and verifies copied output bytes before development.
+Follow the [owner's recovery contract](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/scaffolding-recovery.md)
+for unresolved transactions.
 
 When an independent adapter consumer needs the store contract suite, provide an
 owned development/testing entrypoint instead of copying these tests into that
@@ -331,16 +354,35 @@ for its platform, source limits and retained evidence.
 The retained kit also supplies an editable `project/` source packet. Copy it to
 an independent installation before adapting its project-owned selection,
 configuration, state, authority and resource ports; follow the
-[project integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration).
+[exact retained project integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/7cbfc64d16f4fbffd4330a05eb9249a7b0243b3d/fixtures/composed-review-consumer/README.md).
 Its own frozen lock selects LMU 0.4.0 and actual public EF/GM/Effect imports.
 The compiled TEST Host keeps its separate LMU 0.2.0 qualification; neither
 installation supplies imports for the other. The native author command compiles
 and executes `project-review-integration-v1`, recording its own LMU binding and
-runtime observations under `project`. Its graph executes Review and checks Quota
-metadata; scheduler behavior remains in the separate author conformance.
-This selected private kit profile retains the owner's integration and qualification
-requirements when adopted into a product Host.
+runtime observations under `project`. The selected packet exercises independently
+owned Review and Quota domains, a shared inert requirement, separate replacement
+and retirement, and old executable/contract compatibility. The dependency-backed
+author route is limited to the owner's locked `strip-ansi-v1` profile. This
+private packet retains the owner's integration and qualification requirements
+when adopted into a product Host.
 Retain each profile's original evidence and the [single provenance record](../../tests/fixtures/plugin-author/provenance.json).
+
+For a project with several independent extensions, read the owner's current
+[two-domain reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project).
+Choose a coherent replacement closure for connected capabilities; choose
+separate LMU domains when canonical heads, resources and lifetime really are
+independent. A shared inert artifact does not create a callable GM dependency
+or an authority grant. Keep extension-point contracts with their semantic
+owners, and reuse common preparation/custody mechanics only at a demonstrated
+shared boundary. EF owns selection, GM owns explicit composition, Effect owns
+the acquired scope, LMU owns generation lifetime, and the project owns the
+configuration, state and actual effect authorization. The new owner's
+reference is not an automatic partitioner, global transaction or general
+plugin Host. EF #100 additionally qualified PostgreSQL reconstruction at the
+provider boundary. That result does not certify a target product or this
+template's in-memory project for durable recovery. See the
+[adoption plan](../../IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
+for the exact retained cohort and independently executed evidence.
 
 Keep the selected executable ABI/GM descriptor `document/review-rule@2` and Host
 facade `fixture/review-invocation@2` separate from the EF point/settings payload

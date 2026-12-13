@@ -54,6 +54,123 @@ void [ordinary, boundReview, boundFormat, closureReceiver, receiverReview, recei
   }
 }
 
+function checkInstalledJourney(evidence: Record<string, unknown>): void {
+  assert.ok(isRecord(evidence.installed) && isRecord(evidence.restart));
+  assert.notEqual(evidence.installed.processId, evidence.restart.processId);
+  assert.equal(evidence.installed.checkpoint, evidence.restart.checkpoint);
+  assert.ok(isRecord(evidence.installed.conformance));
+  assert.equal(evidence.installed.conformance.totalCases, 28);
+  assert.ok(isRecord(evidence.installed.lifecycle));
+  assert.equal(evidence.installed.lifecycle.receipt, "committed");
+  assert.equal(evidence.installed.lifecycle.incompatible, "unsupported-required-revision");
+  assert.equal(evidence.installed.lifecycle.replacementDigest, evidence.signedArtifact);
+  assert.ok(isRecord(evidence.restart.restart));
+  assert.equal(evidence.restart.restart.originalReceiptReplayed, true);
+  assert.equal(evidence.restart.restart.stagingEmpty, true);
+}
+
+function evidenceRecords(values: unknown): readonly Record<string, unknown>[] {
+  assert.ok(Array.isArray(values));
+  const entries: readonly unknown[] = values;
+  return entries.map((entry) => {
+    assert.ok(isRecord(entry));
+    return entry;
+  });
+}
+
+function assertDigest(value: unknown): asserts value is string {
+  assert.ok(typeof value === "string");
+  assert.match(value, /^sha256:[0-9a-f]{64}$/u);
+}
+
+function checkMultiDomainSelection(observed: Record<string, unknown>): string {
+  const selection = observed.multiSelection;
+  assert.ok(isRecord(selection));
+  const initial = evidenceRecords(selection.initial);
+  const replacement = evidenceRecords(selection.replacement);
+  const ids = ["publisher/fixture/a", "publisher/fixture/b", "publisher/fixture/c"];
+  assert.deepEqual(
+    initial.map((entry) => entry.id),
+    ids,
+  );
+  assert.deepEqual(
+    replacement.map((entry) => entry.id),
+    ids,
+  );
+  const [shared, review, quota] = initial;
+  const [nextShared, nextReview, nextQuota] = replacement;
+  assert.ok(shared !== undefined && review !== undefined && quota !== undefined);
+  assert.ok(nextShared !== undefined && nextReview !== undefined && nextQuota !== undefined);
+  for (const entry of [...initial, ...replacement]) {
+    assert.equal(entry.publisher, "publisher/fixture");
+    assert.equal(entry.target, "node/linux/x64");
+    assertDigest(entry.digest);
+  }
+  assert.deepEqual(nextShared, shared);
+  assert.deepEqual(nextQuota, quota);
+  assert.equal(review.version, "1.0.0");
+  assert.equal(nextReview.version, "2.0.0");
+  assert.notEqual(review.digest, nextReview.digest);
+  assert.deepEqual(selection.delta, [{ id: review.id, action: "replace" }]);
+  assert.equal(selection.independentClosurePreserved, true);
+  assert.equal(selection.sharedArtifact, shared.digest);
+  assert.deepEqual(selection.lifecycle, {
+    reviewEvaluations: 2,
+    quotaEvaluations: 1,
+    quotaHeadUnchanged: true,
+    quotaResourceRetained: true,
+    quotaDrained: true,
+    reviewUsefulAfterRemoval: true,
+    releasedFiles: 3,
+  });
+  assert.deepEqual(selection.refusedBeforeCapture, ["duplicate-domain", "outdated-basis"]);
+  assertDigest(review.digest);
+  return review.digest;
+}
+
+async function checkCompatibility(
+  profile: AuthorProfile,
+  observed: Record<string, unknown>,
+): Promise<void> {
+  const originalReview = checkMultiDomainSelection(observed);
+  const compatibility = observed.compatibility;
+  assert.ok(isRecord(compatibility) && isRecord(compatibility.baseline));
+  const baseline = compatibility.baseline;
+  assert.equal(baseline.source, "246fb4b1fd34623d2733ad72d7640e7318384c5d");
+  assert.equal(baseline.run, 49047313705);
+  assert.equal(baseline.artifact, 16647558246);
+  assert.equal(
+    baseline.authorArchive,
+    "sha256:d364aeb0c7ee5f22470064cf2288d23f2c3a3e09d0645d05dbfcbd9c496ba640",
+  );
+  assert.equal(
+    digest(
+      await readFile(
+        join(profile.kit, "archives", "ef-qualification-document-review-author-0.0.0.tgz"),
+      ),
+    ),
+    baseline.authorArchive,
+  );
+  assert.equal(
+    baseline.semanticContractArchive,
+    "sha256:" + pluginAuthorProvenance.contract.sha256,
+  );
+  assert.equal(
+    baseline.executable,
+    "sha256:3646459cf41b2c44e7bf81904ca8e71e3181eb7d586d37101a698c2a987885a9",
+  );
+  assert.equal(baseline.currentAuthoredReference, baseline.executable);
+  assert.equal(
+    baseline.declarations,
+    "sha256:11ca6c44f5e5edb73d704dfdd54c59e1ae853880b19b4d2d39e11162933f6c5b",
+  );
+  assert.equal(compatibility.oldBytesUsed, true);
+  assertDigest(baseline.previousSignedArtifact);
+  assertDigest(compatibility.newSignedDigest);
+  assert.notEqual(compatibility.newSignedDigest, baseline.previousSignedArtifact);
+  assert.equal(compatibility.newMultiSignedDigest, originalReview);
+}
+
 async function checkProjectJourney(profile: AuthorProfile): Promise<void> {
   const project = profile.evidence.project;
   assert.ok(isRecord(project) && isRecord(project.journey));
@@ -96,6 +213,92 @@ async function checkProjectJourney(profile: AuthorProfile): Promise<void> {
   assert.equal(observed.initialFailure.retainedDescriptor, true);
   assert.equal(observed.initialFailure.closeAttempts, 1);
   assert.equal(observed.initialFailure.emergencyPhysicalCloseOnly, true);
+  await checkCompatibility(profile, observed);
+}
+
+async function checkDependencyClosure(
+  profile: AuthorProfile,
+  evidence: Record<string, unknown>,
+  output: string,
+): Promise<void> {
+  assert.equal(evidence.status, "passed");
+  assert.equal(evidence.kitManifest, "sha256:" + pluginAuthorProvenance.kitManifestSha256);
+  assert.ok(isRecord(evidence.dependencies));
+  assert.equal(evidence.dependencies.profile, "strip-ansi-v1");
+  assertDigest(evidence.dependencies.lock);
+  const packages = {
+    "strip-ansi": {
+      version: "7.2.0",
+      integrity:
+        "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==",
+    },
+    "ansi-regex": {
+      version: "6.3.0",
+      integrity:
+        "sha512-WpDfL7NO6j7tH88IDBNVdUJxDh9nmCteAVW9dsep846XdwF4naCBK+/tGLX3KJgcpgMRXCFlTM2hKGoK9FsdrQ==",
+    },
+  };
+  const notice = "sha256:5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3";
+  assert.deepEqual(evidence.dependencies.packages, packages);
+  assert.deepEqual(evidence.dependencies.licenses, { "strip-ansi": notice, "ansi-regex": notice });
+  assert.deepEqual(evidence.dependencies.inputs, [
+    {
+      path: "ansi-regex/index.js",
+      digest: "sha256:2a559673ea6761000b019f83b538a6912cc11d62c72c192c8edea0ced9c77973",
+    },
+    {
+      path: "strip-ansi/index.js",
+      digest: "sha256:9ff7e1abf2727fbf9854a9dfcc1e69d1f9a0b23ccc0649269fc1c4fa8e44bd79",
+    },
+  ]);
+  assert.equal(
+    digest(await readFile(join(output, "ef-qualification-external-review-author-0.0.0.tgz"))),
+    evidence.archive,
+  );
+  assertDigest(evidence.executable);
+  assert.notEqual(evidence.executable, profile.evidence.executable);
+  checkInstalledJourney(evidence);
+  await checkProjectJourney({ ...profile, evidence });
+}
+
+async function checkDependencyAuthor(profile: AuthorProfile): Promise<void> {
+  const source = join(profile.output, "dependency-source");
+  const output = join(profile.output, "dependency-result");
+  await mkdir(source);
+  await copyFile(join(profile.project, "src/title-finding.ts"), join(source, "title-finding.ts"));
+  const index = await readFile(join(profile.project, "src/index.ts"), "utf8");
+  const membership = "settings.queues.includes(queue)";
+  assert.ok(index.includes(membership));
+  const authored =
+    'import stripAnsi from "strip-ansi";\n' +
+    index.replace(membership, "stripAnsi(queue) === queue && " + membership);
+  await writeFile(join(source, "index.ts"), authored);
+  const command = (target: string) => [
+    profile.cli,
+    "--source",
+    source,
+    "--output",
+    target,
+    "--tools",
+    profile.tools,
+    "--dependency-profile",
+    "strip-ansi-v1",
+  ];
+  await runNode(command(output), profile.project, [0], profile.node, profile.options);
+  const evidence = await readRecord(join(output, "authoring-evidence.json"));
+  await checkDependencyClosure(profile, evidence, output);
+
+  // The dependency profile must not silently expand the allowed runtime imports.
+  const refused = join(profile.output, "dependency-refused");
+  await writeFile(
+    join(source, "index.ts"),
+    authored + '\nexport { reviewSettings } from "' + pluginAuthorProvenance.contract.name + '";\n',
+  );
+  await runNode(command(refused), profile.project, [1], profile.node, profile.options);
+  const failure = await readRecord(join(refused, "authoring-failure.json"));
+  assert.equal(failure.status, "failed");
+  assert.equal(failure.reason, "runtime-import");
+  assert.deepEqual(await readdir(refused), ["authoring-failure.json"]);
 }
 
 async function retainAvailableEvidence(output: string, retained: string): Promise<void> {
@@ -108,6 +311,13 @@ async function retainAvailableEvidence(output: string, retained: string): Promis
     ],
     ["result/authoring-failure.json", "initial-authoring-failure.json"],
     ["refused-result/authoring-failure.json", "authoring-failure.json"],
+    ["dependency-result/authoring-evidence.json", "dependency-authoring-evidence.json"],
+    [
+      "dependency-result/ef-qualification-external-review-author-0.0.0.tgz",
+      "dependency-author.tgz",
+    ],
+    ["dependency-result/authoring-failure.json", "dependency-authoring-failure.json"],
+    ["dependency-refused/authoring-failure.json", "dependency-runtime-import-refusal.json"],
     ["provenance.json", "provenance.json"],
   ] as const) {
     try {
@@ -209,20 +419,10 @@ await test(
       ),
       evidence.archive,
     );
-    assert.ok(isRecord(evidence.installed) && isRecord(evidence.restart));
-    assert.notEqual(evidence.installed.processId, evidence.restart.processId);
-    assert.equal(evidence.installed.checkpoint, evidence.restart.checkpoint);
-    assert.ok(isRecord(evidence.installed.conformance));
-    assert.equal(evidence.installed.conformance.totalCases, 28);
-    assert.ok(isRecord(evidence.installed.lifecycle));
-    assert.equal(evidence.installed.lifecycle.receipt, "committed");
-    assert.equal(evidence.installed.lifecycle.incompatible, "unsupported-required-revision");
-    assert.equal(evidence.installed.lifecycle.replacementDigest, evidence.signedArtifact);
-    assert.ok(isRecord(evidence.restart.restart));
-    assert.equal(evidence.restart.restart.originalReceiptReplayed, true);
-    assert.equal(evidence.restart.restart.stagingEmpty, true);
+    checkInstalledJourney(evidence);
     await checkReceiverContract(profile);
     await checkProjectJourney(profile);
+    await checkDependencyAuthor(profile);
 
     const helper = join(profile.project, "src/title-finding.ts");
     const original = await readFile(helper, "utf8");
@@ -255,6 +455,9 @@ await test(
         kit: pluginAuthorProvenance.sha256,
         totalCases: 28,
         receiverTypeControls: 5,
+        independentDomains: 2,
+        oldExecutableCompatibility: true,
+        dependencyProfile: "strip-ansi-v1",
         projectProfile: pluginAuthorProvenance.project.profile,
         projectLmu: pluginAuthorProvenance.project.lmu.version,
         knownBadControl: failure.contractCase,

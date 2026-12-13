@@ -34,6 +34,12 @@
           }
         ]
       }
+    },
+    {
+      "files": ["packages/*/src/**/application/**", "packages/*/src/**/contracts/**"],
+      "rules": {
+        "typescript/method-signature-style": ["error", "property"]
+      }
     }
   ],
   "options": {

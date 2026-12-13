@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
 import { checkFeatureProfileModule, readFeatureProfile } from "../../scripts/feature-profile.ts";
+import { cleanPackages } from "../../scripts/clean.ts";
+import { assertPackedConsumerCoverage, readObject } from "../../scripts/artifacts.ts";
 
 const orders = "src/features/orders";
 const billing = "src/features/billing";
@@ -165,4 +167,50 @@ await test("composition contracts stay unavailable to application code", async (
   const refused = await f.check();
   assert.equal(refused.ok, false);
   assert.ok(refused.diagnostics.some(({ code }) => code === "composition-contract-layer"));
+});
+
+await test("declared library growth uses the same cleanup and installed-consumer ownership", async (t) => {
+  const f = await fixture(t);
+  await f.read();
+  const path = "architecture/feature-module-standard.json";
+  const profile = await readObject(join(f.root, path));
+  const packages = ["packages/first", "packages/second"];
+  const modules = packages.map((root, index) => ({
+    ...f.module,
+    id: `library-${index}`,
+    root,
+  }));
+  await f.write(path, JSON.stringify({ ...profile, modules }));
+  for (const root of packages) {
+    await f.write(`${root}/package.json`, "{}");
+    await f.write(`${root}/src/index.ts`, "export const value = 42;\n");
+    await f.write(`${root}/dist/stale.js`, "stale");
+    await f.write(`${root}/.cache/stale`, "stale");
+  }
+  await f.write("unowned/dist/keep.js", "keep");
+  // A bad later root must not cause partially completed cleanup.
+  await f.write(
+    path,
+    JSON.stringify({ ...profile, modules: [...modules, { ...f.module, root: "unowned" }] }),
+  );
+  await assert.rejects(cleanPackages(f.root));
+  assert.equal(await readFile(join(f.root, "packages/first/dist/stale.js"), "utf8"), "stale");
+  await f.write(path, JSON.stringify({ ...profile, modules }));
+  await cleanPackages(f.root);
+  for (const root of packages) {
+    await assert.rejects(lstat(join(f.root, root, "dist")), { code: "ENOENT" });
+    await assert.rejects(lstat(join(f.root, root, ".cache")), { code: "ENOENT" });
+    assert.equal(
+      await readFile(join(f.root, root, "src/index.ts"), "utf8"),
+      "export const value = 42;\n",
+    );
+  }
+  assert.equal(await readFile(join(f.root, "unowned/dist/keep.js"), "utf8"), "keep");
+  const first = { id: "first", name: "@example/first", archive: "first.tgz" };
+  const second = { id: "second", name: "@example/second", archive: "second.tgz" };
+  const missingConsumer = () => {
+    assertPackedConsumerCoverage([first, second], [[first]]);
+  };
+  assert.throws(missingConsumer, /Packed packages need an installed consumer: second/u);
+  assertPackedConsumerCoverage([first, second], [[first], [first, second]]);
 });

@@ -1,4 +1,5 @@
 import type { DocumentSnapshot, DocumentStore } from "@starter/document-contracts";
+import { nextRevision } from "../domain/revision.js";
 
 export function createMemoryDocumentStore(): DocumentStore {
   let document: DocumentSnapshot | undefined;
@@ -10,14 +11,11 @@ export function createMemoryDocumentStore(): DocumentStore {
           : { status: "found", document: { ...document } },
       ),
     renameIfRevision: ({ title, expectedRevision }) => {
-      const actualRevision = document?.revision ?? 0;
-      if (actualRevision !== expectedRevision) {
-        return Promise.resolve({ status: "conflict", actualRevision });
+      const next = nextRevision(document?.revision ?? 0, expectedRevision);
+      if (next.status !== "next") {
+        return Promise.resolve(next);
       }
-      if (actualRevision === Number.MAX_SAFE_INTEGER) {
-        return Promise.resolve({ status: "unavailable" });
-      }
-      document = { title, revision: actualRevision + 1 };
+      document = { title, revision: next.revision };
       return Promise.resolve({ status: "saved", document: { ...document } });
     },
   };
