@@ -318,7 +318,13 @@ try {
   cancellation.signal.throwIfAborted();
   await runPnpm(["foundation:check"], root);
   cancellation.signal.throwIfAborted();
+  await runPnpm(["foundation:assert-dev-only"], root);
+  cancellation.signal.throwIfAborted();
+  await runPnpm(["foundation:assert-registry"], root);
+  cancellation.signal.throwIfAborted();
   await runPnpm(["test:packed"], root);
+  cancellation.signal.throwIfAborted();
+  await runPnpm(["test:boundaries"], root);
   cancellation.signal.throwIfAborted();
   process.stdout.write(
     `${projectId} ${scope}: native Docs init, lock, frozen install, full source checks and installed consumers PASS\n`,
