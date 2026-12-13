@@ -219,12 +219,20 @@ async function addPackage(root: string, scope: string, feature: GrowthFeature) {
           ),
         }),
   };
-  const compiler = await readObject(join(root, path, "tsconfig.json"));
+  // Reuse the maintained portable compiler profile; the native scaffold has
+  // already created and qualified this package's initial boundary.
+  const compiler = await readObject(join(root, "packages/document-contracts/tsconfig.json"));
   if (feature.dependencies.length > 0) {
     compiler.references = feature.dependencies.map((id) => ({ path: "../" + id }));
   }
   await updateText(root, path + "/package.json", () => JSON.stringify(manifest, null, 2) + "\n");
-  await updateText(root, path + "/tsconfig.json", () => JSON.stringify(compiler, null, 2) + "\n");
+  await updateText(root, path + "/tsconfig.json", () =>
+    replaceOnce(
+      JSON.stringify(compiler, null, 2) + "\n",
+      '"include": [\n    "src/**/*.ts"\n  ]',
+      '"include": ["src/**/*.ts"]',
+    ),
+  );
   await writeFile(join(root, apiPath(feature)), feature.source, { flag: "wx" });
   await writeFile(join(root, consumerPath(feature.id)), feature.consumer, { flag: "wx" });
 }
@@ -295,10 +303,13 @@ async function addBuildScope(root: string, scope: string, features: readonly Gro
       ...features.map((f) => sourceRoot(f.id) + "/**/*.ts"),
     ];
   });
-  await updateJson(root, "toolchain.config.json", (value) => {
-    const lint = object(value.lint);
-    lint.paths = [...items(lint.paths), ...features.map((f) => sourceRoot(f.id))];
-    value.lint = lint;
+  await updateText(root, "toolchain.config.json", (bytes) => {
+    const anchor = '      "packages/document-gm/src",\n';
+    return replaceOnce(
+      bytes,
+      anchor,
+      anchor + features.map((f) => "      " + JSON.stringify(sourceRoot(f.id)) + ",\n").join(""),
+    );
   });
   await updateJson(root, ".oxlintrc.type-aware.json", (value) => {
     value.overrides = items(value.overrides).map((entry) => {
@@ -437,13 +448,7 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
       "fix",
       "--",
       "scripts/packed-consumers.ts",
-      "toolchain.config.json",
-      ...features.flatMap((f) => [
-        apiPath(f),
-        consumerPath(f.id),
-        packageRoot(f.id) + "/package.json",
-        packageRoot(f.id) + "/tsconfig.json",
-      ]),
+      ...features.flatMap((f) => [apiPath(f), consumerPath(f.id)]),
     ],
     root,
   );
