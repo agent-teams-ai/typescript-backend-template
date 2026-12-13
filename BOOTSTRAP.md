@@ -407,15 +407,26 @@ TEMPLATE_DOCS_NODE26_EXECUTABLE=/absolute/node-26.12.1/bin/node pnpm template:co
 ```
 
 The destination parent must exist. The destination must be absolute, absent and
-outside the source after resolving parent symlinks. An existing file, directory
-or symlink is refused; exclusive directory creation prevents overwriting a racing
-entry. Use a lowercase project ID of at most 63 letters, digits and hyphens, starting
-with a letter, and a lowercase npm scope such as `@my-org/`. Missing persistent
-arguments produce a usage error. The same implementation serves `pnpm test:rename`,
-which supplies a disposable unique identity. Persistent copies survive only after
-all their checks succeed. On failure, the command removes only its own exclusively
-created destination; it never removes an existing user entry. Source files and
-native historical evidence remain in the source checkout.
+outside the source after resolving parent symlinks. Initial inspection and exclusive
+directory creation refuse a file, directory or symlink already present at either
+step. Copying requires cooperative filesystem ownership: the caller must retain
+exclusive control of the destination and its canonical parent/ancestor path until
+completion. Other processes must not rename, replace or otherwise mutate the
+destination or its access path while the command runs.
+
+Use a lowercase project ID of at most 63 letters, digits and hyphens, starting with
+a letter, and a lowercase npm scope such as `@my-org/`. Missing persistent arguments
+produce a usage error. The same implementation serves `pnpm test:rename`, which
+supplies a disposable unique identity. Persistent copies are retained after all
+their checks succeed.
+
+Under that ownership precondition, ordinary failure or handled SIGINT/SIGTERM
+removes the created destination after the current awaited work settles.
+Uncatchable termination can leave incomplete output; directory existence alone
+does not prove success. Require a successful exit and the final
+`installed consumers PASS` and `Portable project retained at ...` messages for a
+persistent copy. Source files and native historical evidence remain in the source
+checkout.
 
 Choose a scope that is not used by an external dependency in the root or workspace
 manifests. For example, `@agent-teams/` and `@get-modular/` are already dependency
