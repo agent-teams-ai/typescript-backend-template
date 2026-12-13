@@ -2,8 +2,8 @@
 
 ## Current EF multi-plugin adoption — 13 December 2026
 
-**Status: OPEN — matched successor and executable acceptance implemented;
-exact native template qualification and merge remain required.**
+**Status: OPEN — matched successor and native executable acceptance passed on
+the recorded code checkpoint; final documentation-head checks and merge remain.**
 The historical baseline is [Template #8](https://github.com/agent-teams-ai/typescript-foundation-template/pull/8)
 at `9607f88c953e607d1a61fabf6ed307898ee99ceb`. Its provenance selected EF
 `246fb4b1fd34623d2733ad72d7640e7318384c5d`, which includes EF #96 and #98.
@@ -29,8 +29,37 @@ The implemented acceptance now observes both independent domains, the original
 old archive/contract identity with a newly signed envelope, the exact
 dependency closure and a forbidden runtime-import refusal. The disposable
 copy also exercises native Foundation Plan/review/Apply, two new package
-boundaries, the Export read port and the independent CSV library. These are
-source changes until the native exact-head runs succeed.
+boundaries, the Export read port and the independent CSV library.
+
+### Executed template qualification — 13 December 2026
+
+At exact source `319b09ff38b1bada5f7b59163bbf58f868f78c6f`, the
+[completed CI 49141247903](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49141247903)
+passed both Node 24.22.3 and Node 26.12.1. Each lane ran 50 tests with no
+failures, native Foundation checks, baseline archive consumers, rejecting
+CMS controls, independent renamed copy and actual native Plan/Apply of two
+new library boundaries. Both lanes reported the completed Export/CSV
+architecture, build and installed-consumer journey. The scaffold transaction
+workspace retains its native evidence until the disposable operation ends;
+the new development copy verifies the original files, Plan and Receipt,
+then registers both source and suppression-policy roots. Earlier red runs
+identified invalid JSON cleanup arguments, package formatting and orphaned
+native retirement evidence; none is counted as success.
+
+Node 26 additionally passed the independent EF #100 gate with 28 semantic
+cases, five receiver controls, two independent domains, exact historical
+executable compatibility, locked `strip-ansi-v1` authoring and native
+negative controls. The [retained evidence artifact](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49141247903/artifacts/16687965739)
+has ZIP digest
+`sha256:b2299ee5993ca41572a3bb998d76ca04a32c4796a904404a9978bf5c6bec30b0`.
+The earlier actual EF execution at `01712ba8` also passed; its original
+[artifact 16686479497](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49139070404/artifacts/16686479497)
+was independently downloaded and both produced archive digests checked.
+
+The [managed Docs run 49141248103](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49141248103),
+repository admission and dependency review succeeded on the same code
+checkpoint. The original historical receipts remain unchanged. The final
+documentation successor and actual main still require their own checks.
 
 ### Historical #99 observation and scope
 
@@ -142,8 +171,8 @@ product state or permissions service, new FMS or CMS rules, unrelated
 repository migrations. LMU 0.5.0 browser support is a separate published-cohort
 adoption once registry bytes and appropriate consumer evidence exist.
 EF/GM/PostgreSQL combined crash recovery, browser/desktop execution and
-hostile-code containment remain target-specific qualification. This draft
-does not claim that any of the new acceptance cases ran in the template.
+hostile-code containment remain target-specific qualification. The executed
+template evidence above is bounded to its exact source, runtime and kit.
 
 ## Current modularity and plugin refresh — 13 December 2026
 
