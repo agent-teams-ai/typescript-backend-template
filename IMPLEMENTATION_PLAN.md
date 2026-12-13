@@ -1,5 +1,86 @@
 # TypeScript Foundation starter — implementation plan
 
+## Current EF multi-plugin adoption — 13 December 2026
+
+**Status: OPEN — source impact review, not template execution evidence.**
+The retained baseline is [Template #8](https://github.com/agent-teams-ai/typescript-foundation-template/pull/8)
+at `9607f88c953e607d1a61fabf6ed307898ee99ceb`. Its existing provenance selects EF
+`246fb4b1fd34623d2733ad72d7640e7318384c5d`, which includes EF #96 and #98.
+Do not discard that successful one-executable-domain evidence or mix private
+`0.0.0` archives from different cohorts.
+
+### Observed delta and scope
+
+EF [#99](https://github.com/agent-teams-ai/extension-foundation/pull/99) merged at
+`4e094b3437f9c585a8447b9b43cb8974374570f9`. Its actual-main
+[Package conformance](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674181),
+[Plugin qualification](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674111) and
+[CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/49119674117) succeeded. The package run reports the
+nonexpired artifact `16679091837` (`qualified-extension-packages`),
+ZIP digest `sha256:e28c0ffd7a16815a467c3613e6224576e1be011ca981f0cb1ad5b82374972f18`.
+This is provider evidence, not a downloaded or validated local kit.
+The template still references artifact `16647558246`. The new provider
+[reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project) adds two useful owner domains
+and a shared inert artifact, preserved old artifact compatibility evidence
+and an opt-in pinned dependency authoring profile. It does not qualify a
+generic Host, all npm packages or multi-domain transactions.
+EF release [#97](https://github.com/agent-teams-ai/extension-foundation/pull/97) remains separate and open at this observation.
+
+### Required adoption steps
+
+1. Obtain the original successful provider artifact via authenticated normal
+   delivery. Verify source closure, ZIP digest, all native archive digests,
+   manifests, locks and toolchain. Compare the contract bytes and provenance;
+   update the complete matching cohort (including retained contract image)
+   together only after verification. If the release or source changes, review
+   the new owner receipt before selecting it. Never reconstruct a supposedly
+   original old signed artifact or edit its historical receipt.
+2. Preserve the existing independent author and one-domain E2E. Add explicit
+   native observations for two useful domains, one shared inert requirement,
+   late addition, Review A-to-B with admitted A and unaffected Quota, removal
+   of Quota without restarting Review, independently owned cleanup and
+   current-authority refusal. Confirm exact selected descriptors, unchanged
+   sibling closure/head and native lifecycle, not just final booleans.
+   Use the existing EF kit/GM/Effect/LMU APIs, not a new registry or coordinator.
+3. Consume the producer's unchanged old artifact/declarations and compatibility
+   witness in the new installed cohort, preserving exact artifact identity
+   and actual rejection of unsupported revisions. Keep EF payload, executable
+   ABI, GM descriptor, LMU facade and generation identity distinct.
+4. Qualify the producer's opt-in dependency author path via its existing
+   `strip-ansi-v1` option, with the exact reviewed lock, bundled closure,
+   declarations, integrity and license notices and the owner's negative
+   controls. Keep the default semantic-only author free of runtime
+   dependencies. Expose the supported option through the existing template
+   command only if the installed kit contract provides it; no generic package
+   manager or duplicated authoring engine.
+5. Exercise the maintained feature-to-library recipe on a disposable renamed
+   consumer: add a genuinely useful sibling feature, narrow public dependency,
+   and one reusable package with independent installed consumer. Update FMS
+   graph/ownership, CMS, quality topology and native package checks through
+   their existing mechanisms. This is a recipe qualification, not permanent
+   product behavior or another template application.
+6. Distinguish the old exact packet instructions from current owner guidance.
+   Keep the short AGENTS route and original FMS/CMS/library-first links.
+   Run Docs authority checks, the complete ordinary gate on both Node lanes,
+   the separate native plugin gate, and actual renamed/installed consumers.
+   Review exact HEAD and repeat affected hosted gates after permitted merge.
+   Record results only when executed, with original source and artifact IDs.
+
+**Estimates (handwritten, provisional):** 80–200 LOC adapter/provenance,
+150–350 LOC native plugin acceptance, 150–300 LOC disposable growth
+qualification, 60–120 LOC guidance. Provider archive bytes are separate.
+Complexity 6/10, expected reliability after qualification 9/10, confidence 7/10.
+If the existing owner runner already exposes a required observation, consume
+it rather than duplicate its test implementation.
+
+**Out of scope:** EF public release #97, new generic SDK/registry/updater,
+product state or permissions service, new FMS or CMS rules, unrelated
+repository migrations. LMU 0.5.0 browser support is a separate published-cohort
+adoption once registry bytes and appropriate consumer evidence exist.
+EF/GM/PostgreSQL combined crash recovery, browser/desktop execution and
+hostile-code containment remain target-specific qualification. This draft
+does not claim that any of the new acceptance cases ran in the template.
+
 ## Current modularity and plugin refresh — 13 December 2026
 
 Owner request: recheck current organization rules, FMS/CMS, reusable libraries,

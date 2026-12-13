@@ -56,7 +56,12 @@ Manifests, the catalog and native locks own versions. Keep private qualification
 archives and isolated author-tool cohorts within their declared profiles.
 
 While editing run `pnpm check:changed`; before handoff run `pnpm check:fast`;
-before delivery run the complete `pnpm check`. Do not infer success from a
+before delivery run the complete `pnpm check`. For changes to plugin examples,
+contracts, kit/provenance, integration guidance or the plugin execution path,
+also run the separate `pnpm test:plugin-author` with the kit's exact Node/pnpm
+profile. The ordinary check does not execute it. Consult the current
+[EF cohort adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
+before selecting new plugin features. Do not infer success from a
 preview, skipped check, template copy or package installation. Read the maintained
 upgrade route before changing exact pins, policies or qualification evidence.
 

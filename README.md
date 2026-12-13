@@ -181,12 +181,20 @@ cd /absolute/new-plugin-host
 ```
 
 Edit its ordinary `src/` and connect the project-owned selection, configuration,
-state, authority and resource ports. The [packet guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md)
-explains the exact supported graph and where to extend it. `check` and `build`
+state, authority and resource ports. The [retained packet's exact guide](https://github.com/agent-teams-ai/extension-foundation/blob/246fb4b1fd34623d2733ad72d7640e7318384c5d/fixtures/composed-review-consumer/README.md)
+explains the graph actually supplied by this template. `check` and `build`
 compile that source; its executed selected-plan/update/custody journey is recorded
 separately by `test:plugin-author`. The graph executes Review; Quota metadata is
 checked, while scheduler behavior remains in the separate author conformance.
 Use the supplied packet rather than copying the compiled qualification Host.
+
+The [current EF two-domain guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project)
+now describes independent Review and Quota execution. The retained kit above
+predates that increment; its single-Review project evidence does not qualify
+multi-domain execution, old-artifact compatibility in the new graph or the
+new optional npm dependency authoring profile. Follow the
+[open cohort adoption plan](IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026)
+before selecting that newer packet. Do not add a second plugin coordinator.
 
 The [owner guide](docs/owners/starter.md#use-the-complete-supported-lifecycle)
 explains state, grants, effects, cancellation, resource custody and migrations.
@@ -207,7 +215,7 @@ reduced facade would hide the operation and recovery contracts agents need.
 | `pnpm test:boundaries` | Native source policy rejects forbidden portable/root imports and missing source/package ownership |
 | `pnpm test:rename` | Disposable native managed-to-portable or portable copy, real runtime checks and a damaged managed-asset refusal |
 | `pnpm template:copy -- DESTINATION PROJECT_ID @scope/` | The same native copy path, retaining a successful permanent project at an absent absolute destination |
-| `pnpm check` / `pnpm sdk:check` | The complete local qualification route |
+| `pnpm check` / `pnpm sdk:check` | Complete ordinary source/consumer/copy route; the isolated plugin author gate is separate |
 | `pnpm sdk:pack` | Clean compiler output and actual native package archives |
 | `pnpm docs:find -- --text document` | Portable Docs discovery before reading or changing an owned document |
 | `pnpm docs:protocol:check` | The fixed repository semantic Docs gate; hosted admission and enforcement require their own owner evidence |

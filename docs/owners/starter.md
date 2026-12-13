@@ -331,7 +331,7 @@ for its platform, source limits and retained evidence.
 The retained kit also supplies an editable `project/` source packet. Copy it to
 an independent installation before adapting its project-owned selection,
 configuration, state, authority and resource ports; follow the
-[project integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/main/packages/README.md#start-a-project-owned-plugin-integration).
+[exact retained project integration guide](https://github.com/agent-teams-ai/extension-foundation/blob/246fb4b1fd34623d2733ad72d7640e7318384c5d/fixtures/composed-review-consumer/README.md).
 Its own frozen lock selects LMU 0.4.0 and actual public EF/GM/Effect imports.
 The compiled TEST Host keeps its separate LMU 0.2.0 qualification; neither
 installation supplies imports for the other. The native author command compiles
@@ -341,6 +341,20 @@ metadata; scheduler behavior remains in the separate author conformance.
 This selected private kit profile retains the owner's integration and qualification
 requirements when adopted into a product Host.
 Retain each profile's original evidence and the [single provenance record](../../tests/fixtures/plugin-author/provenance.json).
+
+For a project with several independent extensions, read the owner's current
+[two-domain reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/fixtures/composed-review-consumer/README.md#compose-independent-domains-in-one-project).
+Choose a coherent replacement closure for connected capabilities; choose
+separate LMU domains when canonical heads, resources and lifetime really are
+independent. A shared inert artifact does not create a callable GM dependency
+or an authority grant. Keep extension-point contracts with their semantic
+owners, and reuse common preparation/custody mechanics only at a demonstrated
+shared boundary. EF owns selection, GM owns explicit composition, Effect owns
+the acquired scope, LMU owns generation lifetime, and the project owns the
+configuration, state and actual effect authorization. The new owner's
+reference is not an automatic partitioner, global transaction or general
+plugin Host. This template's retained profile has not yet adopted #99; see
+[the adoption plan](../../IMPLEMENTATION_PLAN.md#current-ef-multi-plugin-adoption--13-december-2026).
 
 Keep the selected executable ABI/GM descriptor `document/review-rule@2` and Host
 facade `fixture/review-invocation@2` separate from the EF point/settings payload
