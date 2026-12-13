@@ -176,9 +176,10 @@ contract while keeping format selection and delivery with its own owner:
    when moving files; a path move alone does not change a contract revision.
 4. **Update native architecture inputs.** Extend the existing FMS module/feature
    and layer mapping, curated surfaces, declared `useEdges` and `republications`
-   where used. Update the source-dependency policy and regenerate quality topology
-   through its existing mapper. Forward the facts to native FMS; adding a field
-   that the adapter drops does not enforce that rule.
+   where used. Update the source-dependency and suppression-governance roots,
+   then regenerate quality topology through its existing mapper. Forward the
+   facts to native FMS; adding a field that the adapter drops does not enforce
+   that rule.
 5. **Classify tests by ownership.** `module.testRoots` remains the complete test
    census for quality coverage. `module.featureTests` explicitly selects native
    FMS `testRoots` and, when needed, `testFeaturesRoot` for feature-owned tests.
@@ -211,6 +212,20 @@ contract while keeping format selection and delivery with its own owner:
    refusal and applicable ownership/cleanup. A cross-Host claim needs the same
    artifact in independently wired Hosts for the claimed targets. Update the
    accepted profile and migration notes alongside the implementation.
+
+**Native scaffold handoff (Foundation 4.3.3).** Use the existing native
+Plan/review/Apply route for new library boundaries. After an applied, committed
+receipt, retain the exact Plan, Receipt and original transaction workspace.
+Develop from a clean Git-selected source copy containing the created files and
+receipts, not by editing the native owner's retained hardlinks. Replacing a
+generated file in that original workspace can leave a terminal evidence file
+without its canonical counterpart; the native source census correctly refuses
+unrecognized files. Keep the original private retirement and recovery evidence,
+do not broaden source exclusions, and do not proceed from a pending or unknown
+transaction. The [disposable growth qualification](../../scripts/growth-consumer.ts)
+demonstrates the handoff and verifies copied output bytes before development.
+Follow the [owner's recovery contract](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/scaffolding-recovery.md)
+for unresolved transactions.
 
 When an independent adapter consumer needs the store contract suite, provide an
 owned development/testing entrypoint instead of copying these tests into that
