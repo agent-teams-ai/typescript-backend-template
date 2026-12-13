@@ -46,6 +46,12 @@ pnpm demo file 0 "Persisted title" .qualification/document.json
 pnpm demo file 1 "After restart" .qualification/document.json
 ```
 
+The Node profile records an explicit build decision for Stack's optional
+`bun@1.4.3` dependency in `pnpm-workspace.yaml`: its installer is not needed by
+this profile. This also permits the ordinary frozen installation used by the
+hosted Docs gate without approving unrelated dependency lifecycle scripts.
+Reassess that exact decision when updating Stack or adopting a Bun runtime.
+
 The two file commands start separate Node processes. The second command updates
 the retained document to revision two. A repeated expected revision returns a
 typed conflict and exit code two. The file adapter demonstrates sequential

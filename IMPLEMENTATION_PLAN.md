@@ -291,6 +291,23 @@ checks, complete copy and installed-consumer checks, and real hosted Docs plus
 the existing EF author lifecycle. The local lock validator proves metadata
 compatibility only; it cannot replace hosted authorization or receipts.
 
+### Explicit optional-runtime build decision
+
+On source `ab91bbfb5ea850f7cc884c8f363233b97c778ebe`, real Docs run
+`49051402595` passed authorization, structure and generation-3 qualification.
+The semantic job's ordinary frozen install then rejected the undecided build
+script of Stack 0.6.0's optional `bun@1.4.3`; this result remains a failure.
+The Node profile uses the selected external Node binary and does not require
+Bun's installer. Record the exact native pnpm `allowBuilds` decision as false
+for `bun@1.4.3`, preserving strict decisions for all other lifecycle scripts.
+Do not change the shared workflow, dependency tuple or lockfile.
+
+Scope: two configuration lines and a short setup explanation; complexity 1/10,
+expected reliability 9/10, confidence 9/10. Verify a fresh native frozen install
+without `--ignore-scripts`, the semantic command, unchanged managed metadata and
+the complete existing hosted checks. No alternate installer or new test harness
+is required.
+
 ## Scope
 
 Create a public Apache-2.0 GitHub template for Node/TypeScript projects using the
