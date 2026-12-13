@@ -208,11 +208,9 @@ await test("declared library growth uses the same cleanup and installed-consumer
   assert.equal(await readFile(join(f.root, "unowned/dist/keep.js"), "utf8"), "keep");
   const first = { id: "first", name: "@example/first", archive: "first.tgz" };
   const second = { id: "second", name: "@example/second", archive: "second.tgz" };
-  assert.throws(
-    () => {
-      assertPackedConsumerCoverage([first, second], [[first]]);
-    },
-    /Packed packages need an installed consumer: second/u,
-  );
+  const missingConsumer = () => {
+    assertPackedConsumerCoverage([first, second], [[first]]);
+  };
+  assert.throws(missingConsumer, /Packed packages need an installed consumer: second/u);
   assertPackedConsumerCoverage([first, second], [[first], [first, second]]);
 });
