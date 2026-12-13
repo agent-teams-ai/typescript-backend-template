@@ -14,7 +14,7 @@ guidance uses owner links; executed evidence binds immutable source and artifact
 | Author a plugin or start its project Host | [Two independent authoring routes](README.md#live-modules-and-independently-authored-plugins): pure semantic author and editable project source from the qualified owner kit |
 | Create a permanent project | [Starting another project](#starting-another-project): clean source, separate destination, native identity and checks, then attach the new repository's history |
 | Update shared tools or the example | [Maintaining the template](#maintaining-the-template): released versions, owner qualification and fresh installed consumers |
-| Finish this template's organization onboarding | [Hosted setup](#hosted-setup-and-pending-authority) and [first managed Docs admission](#first-managed-docs-adoption-and-hosted-admission) |
+| Inspect organization onboarding and remote settings | [Hosted setup](#hosted-setup-and-pending-authority) and [first managed Docs admission](#first-managed-docs-adoption-and-hosted-admission), with the dated readbacks below |
 
 The module/plugin extension is recorded in
 [ADR-0002](docs/decisions/0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md)
@@ -29,10 +29,13 @@ The delivered baseline at `8527179c373237981e805ab771e22079809329f6` passed
 [both Node lanes](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49052702545)
 and all four [main Docs roles](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/49052702813).
 [Central #611](https://github.com/agent-teams-ai/.github/pull/611) then recorded its
-actual `admitted/bound` state. The 13 December settings readback also found Docs
-already required in ruleset 29361986; identity enforcement and native Actions
-permissions still need their separate owner readbacks. These are observations
-of that baseline, not qualification inherited by later source changes or copies.
+actual `admitted/bound` state. The 13 December settings readback found Docs
+already required in [Protect main](https://github.com/agent-teams-ai/typescript-foundation-template/rules/29361986).
+The separate [Commit author identity ruleset](https://github.com/agent-teams-ai/typescript-foundation-template/rules/29411768)
+also requires `commit-author-identity` from GitHub Actions App `15368`. Both rulesets
+enforce the default branch with strict required checks and no bypass actors.
+Native Actions permissions were not included in this readback. These observations
+do not transfer qualification or settings to later source changes or new copies.
 
 ## Identity and profile
 

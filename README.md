@@ -7,15 +7,15 @@ tools. The examples use private packages and explicitly selected profiles. A
 copied project owns its product scope, authority and runtime qualification.
 
 **Maintained public template:** GitHub's **Use this template** setting is enabled.
-The published Foundation scaffold correction and portable copy route passed the
-complete hosted Node 24/26 checks after [PR #5](https://github.com/agent-teams-ai/typescript-foundation-template/pull/5)
-and [PR #6](https://github.com/agent-teams-ai/typescript-foundation-template/pull/6).
-This source now adopts its genuinely qualified managed Docs cohort through native
-Plan/Apply. The [qualification record](BOOTSTRAP.md#qualification-record) preserves
-the exact earlier source and native operation evidence. Central census, hosted
-managed admission and remote required-check enforcement remain separate gates.
-The profiles below have distinct runtime and trust contracts; the qualification
-record identifies the exact source, artifacts and executed results.
+The modular starter and native managed Docs adoption were delivered through
+[PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+and admitted through [Central #611](https://github.com/agent-teams-ai/.github/pull/611).
+[PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+updated the qualified EF author cohort. The [qualification record](BOOTSTRAP.md#qualification-record)
+retains exact source, artifact and execution evidence. A new project follows the
+[copy route](BOOTSTRAP.md#starting-another-project) for its own identity and portable
+Docs, then completes its own registration and remote settings. Select the actual
+runtime and trust profile below; copying source does not transfer qualification.
 
 ## Start here
 
