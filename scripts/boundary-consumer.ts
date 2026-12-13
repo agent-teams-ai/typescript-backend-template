@@ -71,6 +71,19 @@ async function qualifyAdditionalComposition(
   try {
     await runNode(command, root);
     process.stdout.write("CMS: additional declared native composition root PASS\n");
+    const outside = extended.map((module) => {
+      assert.ok(typeof module === "object" && module !== null && "id" in module);
+      if (module.id !== "document-gm") {
+        return module;
+      }
+      assert.ok("moduleComposition" in module && Array.isArray(module.moduleComposition));
+      const composition: readonly unknown[] = module.moduleComposition;
+      return { ...module, moduleComposition: [...composition, "scripts/command.ts"] };
+    });
+    await writeFile(fmsPath, JSON.stringify({ ...fms, modules: outside }));
+    const refused = await runNode(command, root, [1]);
+    assert.match(refused.stderr, /cms\.composition\.outside-owner/u);
+    process.stdout.write("CMS: outside-owner composition mapping rejected\n");
   } finally {
     await writeFile(fmsPath, original);
     await rm(join(root, path));

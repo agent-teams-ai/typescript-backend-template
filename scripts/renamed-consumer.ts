@@ -20,7 +20,9 @@ import { inspectManagedCopySource } from "./managed-copy-source.ts";
 
 /** The adopted CMS port-property rule must run in the independent copy. */
 async function qualifyPortSignatureLint(root: string): Promise<void> {
-  const path = join(root, "packages/document-contracts/src/features/document/application/api.ts");
+  const relativePath = "packages/document-contracts/src/features/document/application/api.ts";
+  await assertCopyPath(root, relativePath);
+  const path = join(root, relativePath);
   const original = await readFile(path, "utf8");
   const property = "readonly load: () => Promise<ReadDocumentResult>;";
   assert.ok(original.includes(property));

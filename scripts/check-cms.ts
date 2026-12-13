@@ -229,6 +229,14 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
     fms.modules.flatMap((module) => module.publicApi).toSorted(),
     "cms.contract.mapping",
   );
+  for (const module of boundaries) {
+    for (const path of [...module.compositionSurfaces, ...module.moduleComposition]) {
+      assert.ok(
+        path.startsWith(`${module.sourceRoot}/`) && !path.split(/[\\/]/u).includes(".."),
+        "cms.composition.outside-owner",
+      );
+    }
+  }
   const composition = compositionPaths(
     profile,
     boundaries.flatMap((module) => [...module.compositionSurfaces, ...module.moduleComposition]),
