@@ -206,8 +206,12 @@ async function addPackage(root: string, scope: string, feature: GrowthFeature) {
   const template = await readObject(join(root, path, "package.json"));
   const entry = "./dist/features/" + feature.feature + "/application/api";
   const manifest = {
-    ...template,
+    name: template.name,
+    version: template.version,
+    private: template.private,
     license: reference.license,
+    files: template.files,
+    type: template.type,
     sideEffects: false,
     exports: { ".": { types: entry + ".d.ts", import: entry + ".js" } },
     scripts: reference.scripts,
@@ -215,9 +219,10 @@ async function addPackage(root: string, scope: string, feature: GrowthFeature) {
       ? {}
       : {
           dependencies: Object.fromEntries(
-            feature.dependencies.map((id) => [scope + id, "workspace:*"]),
+            feature.dependencies.toSorted().map((id) => [scope + id, "workspace:*"]),
           ),
         }),
+    agentTeamsArchitecture: template.agentTeamsArchitecture,
   };
   // Reuse the maintained portable compiler profile; the native scaffold has
   // already created and qualified this package's initial boundary.
