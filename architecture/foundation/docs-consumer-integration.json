@@ -3,7 +3,7 @@
   "repository": {
     "provider": "github",
     "id": "1493257728",
-    "nameWithOwner": "agent-teams-ai/typescript-foundation-template"
+    "nameWithOwner": "agent-teams-ai/typescript-backend-template"
   },
   "integrationRoot": ".",
   "packageManager": "pnpm",
