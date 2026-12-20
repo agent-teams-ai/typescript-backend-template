@@ -1,5 +1,5 @@
 schemaVersion: 3
-projectId: "agent-teams-ai/typescript-foundation-template"
+projectId: "agent-teams-ai/typescript-backend-template"
 catalog:
   metadataSchemaPath: .docs-protocol/metadata.schema.json
   ownerCatalog: {path: .docs-protocol/owners.yaml, contract: foundation.owner-map/v1}

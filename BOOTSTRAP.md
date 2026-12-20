@@ -39,7 +39,7 @@ do not transfer qualification or settings to later source changes or new copies.
 
 ## Identity and profile
 
-- Repository: `agent-teams-ai/typescript-foundation-template` (GitHub ID `1493257728`).
+- Repository: `agent-teams-ai/typescript-backend-template` (GitHub ID `1493257728`).
 - Accountable owner: `777genius`; documentation/source owner: `architecture`.
 - Repository role: development-tooling consumer and reusable starter reference.
 - Visibility/default branch/license: public / `main` / Apache-2.0.

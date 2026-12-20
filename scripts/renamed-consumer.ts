@@ -70,7 +70,7 @@ assert.ok(
 );
 const qualifyStarter =
   destination === undefined &&
-  sourceInfo.envelope.result.projectId === "agent-teams-ai/typescript-foundation-template";
+  sourceInfo.envelope.result.projectId === "agent-teams-ai/typescript-backend-template";
 const sourcePlan = await docsInitPlan({
   consumerRoot: repositoryRoot,
   projectId: sourceInfo.envelope.result.projectId,

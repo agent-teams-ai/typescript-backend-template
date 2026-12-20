@@ -1,4 +1,9 @@
-# TypeScript Foundation template
+# TypeScript backend template
+
+This is the Node/TypeScript **backend and library** profile (formerly
+`typescript-foundation-template`). A browser, React Native and Electron profile
+is planned as a separate `typescript-frontend-template`; shared concerns come from
+owned libraries, not from copying files between the two templates.
 
 A maintained Node/TypeScript starting point with one useful headless feature,
 replaceable storage, Get Modular composition, a live-update preparation adapter,
@@ -8,9 +13,9 @@ copied project owns its product scope, authority and runtime qualification.
 
 **Maintained public template:** GitHub's **Use this template** setting is enabled.
 The modular starter and native managed Docs adoption were delivered through
-[PR #7](https://github.com/agent-teams-ai/typescript-foundation-template/pull/7)
+[PR #7](https://github.com/agent-teams-ai/typescript-backend-template/pull/7)
 and admitted through [Central #611](https://github.com/agent-teams-ai/.github/pull/611).
-[PR #9](https://github.com/agent-teams-ai/typescript-foundation-template/pull/9)
+[PR #9](https://github.com/agent-teams-ai/typescript-backend-template/pull/9)
 updated the qualified EF author cohort. The [qualification record](BOOTSTRAP.md#qualification-record)
 retains exact source, artifact and execution evidence. A new project follows the
 [copy route](BOOTSTRAP.md#starting-another-project) for its own identity and portable

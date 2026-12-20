@@ -44,7 +44,7 @@ await test("managed Docs source refuses rename before filesystem mutation", asyn
     const profile = join(root, "architecture/foundation/docs-consumer-integration.json");
     const profileBytes = "Managed identity rejecting control; never parse or rewrite.\n";
     const unrelated = join(root, "architecture/foundation/unselected-copy-control.json");
-    const unrelatedBytes = '{"controlOnly":true,"source":"typescript-foundation-template"}\n';
+    const unrelatedBytes = '{"controlOnly":true,"source":"typescript-backend-template"}\n';
     await writeFile(profile, profileBytes);
     await writeFile(unrelated, unrelatedBytes);
 

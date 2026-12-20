@@ -1,6 +1,6 @@
 schemaVersion: 3
 project:
-  id: typescript-foundation-template
+  id: typescript-backend-template
 capabilities:
   architecture.source-dependencies:
     configPath: architecture/foundation/source-dependencies.yaml
