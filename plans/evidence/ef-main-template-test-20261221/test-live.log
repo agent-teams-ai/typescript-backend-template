@@ -1,0 +1,21 @@
+$ node --test tests/document-gm/live-document.test.ts
+✔ live GM Document preserves held A, publishes useful B and releases each original native owner (18.424157ms)
+✔ incompatible candidates never acquire; failed preparation closes its captured owner and A stays useful (5.094465ms)
+✔ failed runtime construction leaves the initial native owner with its Host (2.209922ms)
+✔ lost publication acknowledgement reconciles the original attempt without rewriting its first observation (2.77159ms)
+✔ Document Host authority law: detached-read (0.208801ms)
+✔ Document Host authority law: canonical-publication (0.211385ms)
+✔ Document Host authority law: original-payload (0.249198ms)
+✔ Document Host authority law: stale-head (0.11022ms)
+✔ Document Host authority law: stale-basis (0.115688ms)
+✔ Document Host authority law: pending-original (0.112283ms)
+✔ Document Host authority law: lost-acknowledgement (0.092355ms)
+✔ Document Host authority law: immutable-receipt (0.085982ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.502741

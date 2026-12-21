@@ -1,0 +1,69 @@
+{
+  "kind": "disposable-test-evidence",
+  "recordedAtUtc": "2026-12-21T08:43:10Z",
+  "scope": "TEST only; no permanent template adoption, production qualification or release claim",
+  "template": {
+    "repository": "agent-teams-ai/typescript-backend-template",
+    "revision": "e2b7b45fd959da32a6dee8f30ea7cc781ed8660b"
+  },
+  "extensionFoundation": {
+    "repository": "agent-teams-ai/extension-foundation",
+    "revision": "b5ede37ed5b3158d3a7b4776e233fc9e6591819c",
+    "workflow": ".github/workflows/package-conformance.yml",
+    "run": 50688011600,
+    "runUrl": "https://github.com/agent-teams-ai/extension-foundation/actions/runs/50688011600",
+    "artifact": 17392196326,
+    "artifactName": "qualified-extension-packages",
+    "githubReportedArtifactZipSha256": "65050c8981b400655b6a1a474a01ff0bbf6c6696ac997b3d150825ca0bb44399",
+    "kit": "review-authoring-kit.tgz",
+    "kitSha256": "3a7d533294dd03fd3bb4e7fb4a471526f5ebfa74c366e1c0e79ea16f08f23a2d",
+    "kitManifestSha256": "acdf3443e69f75ec808cc04f97ee1de96fceb6d4cbdc5866be16a5e92fd857a9",
+    "projectManifestSha256": "13cbb95bb19b4aecd7623dd17cc7d0ba926ed11be77898789ffa603f4855f4b9",
+    "projectLockSha256": "a543cfe439e51021f660f62fa391d84271e6d5ef270cce7163cd956c11288478"
+  },
+  "environment": {
+    "platform": "linux-x64",
+    "node": "v26.12.1",
+    "templatePnpm": "11.28.10",
+    "authorKitPnpm": "11.20.0",
+    "retainedLogs": "plans/evidence/ef-main-template-test-20261221/"
+  },
+  "reproduction": [
+    "Use a disposable checkout at the recorded template revision and download the named CI artifact from the recorded run. Verify the kit, kit.json, project/project.json and project/pnpm-lock.yaml digests before use.",
+    "Replace only tests/fixtures/plugin-author/review-authoring-kit.tgz and the corresponding source, run, artifact, archive and manifest fields in tests/fixtures/plugin-author/provenance.json with the recorded candidate identities. The exact resulting provenance SHA-256 was 4aeec514bcf4d5fb6432df371f38b43a56053b627f6c1b8c25f453db385ef3a3. This temporary edit is not an approved permanent source.",
+    "Install in each disposable copy with pnpm install --frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies. In a full Git clone run pnpm check. In the separate Git archive copy run pnpm build before pnpm test:live, and run pnpm test:plugin-author with the kit's exact Node and pnpm via TEMPLATE_PLUGIN_NODE and TEMPLATE_PLUGIN_PNPM and qualified native tools via TEMPLATE_PLUGIN_TOOLS."
+  ],
+  "observations": [
+    {
+      "command": "pnpm check",
+      "source": "full Git clone with candidate fixture and provenance",
+      "exit": 0,
+      "logSha256": "f968d0b6bb4c2584d55808b17ecabaef4fed4ac38cbe45a7aac10918e9372185",
+      "log": "plans/evidence/ef-main-template-test-20261221/check-git.log"
+    },
+    {
+      "command": "pnpm test:live",
+      "source": "Git archive export with identical candidate fixture and provenance; built by the initial check before it failed later",
+      "exit": 0,
+      "logSha256": "d2b46ba1726e70ec76050aaf2023060503135719e4abecf0e4ffa71553be8b21",
+      "summary": "12 tests passed",
+      "log": "plans/evidence/ef-main-template-test-20261221/test-live.log"
+    },
+    {
+      "command": "pnpm test:plugin-author",
+      "source": "Git archive export with identical candidate fixture and provenance",
+      "exit": 0,
+      "logSha256": "5684874b15c5c751aa0e20f99e3c566eda20e1b037c0208b6a1730a59d512c4d",
+      "summary": "Independent author and editable project passed; 28 contract cases, two domains, old executable compatibility and known-bad control.",
+      "log": "plans/evidence/ef-main-template-test-20261221/test-plugin-author.log"
+    }
+  ],
+  "initialFailure": {
+    "command": "pnpm check",
+    "exit": 1,
+    "logSha256": "59f50fbee6ccb84e6bc5f349f9761a68a5ac3bcf7d4f31cd9d3771a02c7fd311",
+    "cause": "The initial check built the Git archive export successfully but later failed renamed-consumer qualification at git rev-parse because the export lacked .git. The built archive was then used for test:live. The complete check was subsequently rerun on a full Git clone. The original failure remains a failure.",
+    "log": "plans/evidence/ef-main-template-test-20261221/check.log"
+  },
+  "remaining": "RELEASE and migration to the permanent source remain pending. Repeat qualification against the actual final published bytes; this CI artifact trial cannot establish final release readiness."
+}
