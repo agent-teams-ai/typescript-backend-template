@@ -1,0 +1,11 @@
+$ node --test tests/plugin-author.e2e.ts
+✔ the template author works from a retained standalone kit with an independent editable project (77262.824456ms)
+ℹ {"profile":"review-authoring-kit-v1","kit":"3a7d533294dd03fd3bb4e7fb4a471526f5ebfa74c366e1c0e79ea16f08f23a2d","totalCases":28,"receiverTypeControls":5,"independentDomains":2,"oldExecutableCompatibility":true,"dependencyProfile":"strip-ansi-v1","projectProfile":"project-review-integration-v1","projectLmu":"0.4.0","knownBadControl":"utf16-over-limit"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77333.142983

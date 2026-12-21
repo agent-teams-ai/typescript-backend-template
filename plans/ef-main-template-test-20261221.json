@@ -26,40 +26,44 @@
     "node": "v26.12.1",
     "templatePnpm": "11.28.10",
     "authorKitPnpm": "11.20.0",
-    "retainedLogs": "/srv/workers/manual-tests/ef-plugin-20261220-01a292bb/template-main-b5ede37"
+    "retainedLogs": "plans/evidence/ef-main-template-test-20261221/"
   },
   "reproduction": [
     "Use a disposable checkout at the recorded template revision and download the named CI artifact from the recorded run. Verify the kit, kit.json, project/project.json and project/pnpm-lock.yaml digests before use.",
     "Replace only tests/fixtures/plugin-author/review-authoring-kit.tgz and the corresponding source, run, artifact, archive and manifest fields in tests/fixtures/plugin-author/provenance.json with the recorded candidate identities. The exact resulting provenance SHA-256 was 4aeec514bcf4d5fb6432df371f38b43a56053b627f6c1b8c25f453db385ef3a3. This temporary edit is not an approved permanent source.",
-    "Install with pnpm install --frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies. Supply the kit's exact Node and pnpm via TEMPLATE_PLUGIN_NODE and TEMPLATE_PLUGIN_PNPM and qualified native tools via TEMPLATE_PLUGIN_TOOLS. Run pnpm check, pnpm test:live and pnpm test:plugin-author. The live test requires the build completed by check."
+    "Install in each disposable copy with pnpm install --frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies. In a full Git clone run pnpm check. In the separate Git archive copy run pnpm build before pnpm test:live, and run pnpm test:plugin-author with the kit's exact Node and pnpm via TEMPLATE_PLUGIN_NODE and TEMPLATE_PLUGIN_PNPM and qualified native tools via TEMPLATE_PLUGIN_TOOLS."
   ],
   "observations": [
     {
       "command": "pnpm check",
       "source": "full Git clone with candidate fixture and provenance",
       "exit": 0,
-      "logSha256": "f968d0b6bb4c2584d55808b17ecabaef4fed4ac38cbe45a7aac10918e9372185"
+      "logSha256": "f968d0b6bb4c2584d55808b17ecabaef4fed4ac38cbe45a7aac10918e9372185",
+      "log": "plans/evidence/ef-main-template-test-20261221/check-git.log"
     },
     {
       "command": "pnpm test:live",
-      "source": "Git archive export with identical candidate fixture and provenance; after build",
+      "source": "Git archive export with identical candidate fixture and provenance; built by the initial check before it failed later",
       "exit": 0,
       "logSha256": "d2b46ba1726e70ec76050aaf2023060503135719e4abecf0e4ffa71553be8b21",
-      "summary": "12 tests passed"
+      "summary": "12 tests passed",
+      "log": "plans/evidence/ef-main-template-test-20261221/test-live.log"
     },
     {
       "command": "pnpm test:plugin-author",
       "source": "Git archive export with identical candidate fixture and provenance",
       "exit": 0,
       "logSha256": "5684874b15c5c751aa0e20f99e3c566eda20e1b037c0208b6a1730a59d512c4d",
-      "summary": "Independent author and editable project passed; 28 contract cases, two domains, old executable compatibility and known-bad control."
+      "summary": "Independent author and editable project passed; 28 contract cases, two domains, old executable compatibility and known-bad control.",
+      "log": "plans/evidence/ef-main-template-test-20261221/test-plugin-author.log"
     }
   ],
   "initialFailure": {
     "command": "pnpm check",
     "exit": 1,
     "logSha256": "59f50fbee6ccb84e6bc5f349f9761a68a5ac3bcf7d4f31cd9d3771a02c7fd311",
-    "cause": "The initial git archive export lacked .git; renamed-consumer qualification failed at git rev-parse. The complete check was subsequently rerun on a full Git clone. The original failure remains a failure."
+    "cause": "The initial check built the Git archive export successfully but later failed renamed-consumer qualification at git rev-parse because the export lacked .git. The built archive was then used for test:live. The complete check was subsequently rerun on a full Git clone. The original failure remains a failure.",
+    "log": "plans/evidence/ef-main-template-test-20261221/check.log"
   },
   "remaining": "RELEASE and migration to the permanent source remain pending. Repeat qualification against the actual final published bytes; this CI artifact trial cannot establish final release readiness."
 }
