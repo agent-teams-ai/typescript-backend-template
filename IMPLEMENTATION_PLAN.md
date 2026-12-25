@@ -2,12 +2,15 @@
 
 ## Published EF 0.2.0 archives — 25 December 2026
 
+**Status: CLOSED. This is the current kit cohort.**
+
 The plugin-author kit now comes from the EF release commit
 `d05149a0074198504dd24edbc02f24c008098deb`
 ([package run](https://github.com/agent-teams-ai/extension-foundation/actions/runs/51730168549),
 artifact `17828480407`). Its Core `0.2.0`, node-artifact `0.2.0` and
 artifact-planner `0.2.0` archives have the same SHA-256 as the npm tarballs, so
-the template no longer depends on unpublished EF bytes. The
+the template no longer depends on unpublished bytes of those three libraries.
+The kit still carries its private `0.0.0` TEST packages. The
 [provenance record](tests/fixtures/plugin-author/provenance.json) owns the exact
 identities. The kit keeps local `file:` references because its frozen lock and
 digests are part of the qualification. The semantic contract image is unchanged.
@@ -17,7 +20,8 @@ below are the history of the earlier private cohorts.
 
 ## Current EF multi-plugin adoption — 13 December 2026
 
-**Status: OPEN — matched successor and native executable acceptance passed on
+**Historical record, superseded by the 0.2.0 section above. Status at that time:
+OPEN — matched successor and native executable acceptance passed on
 the recorded code checkpoint; final documentation-head checks and merge remain.**
 The historical baseline is [Template #8](https://github.com/agent-teams-ai/typescript-foundation-template/pull/8)
 at `9607f88c953e607d1a61fabf6ed307898ee99ceb`. Its provenance selected EF
