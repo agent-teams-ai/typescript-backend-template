@@ -167,6 +167,55 @@ await test("failed runtime construction leaves the initial native owner with its
   assert.deepEqual(host.released, ["A"]);
 });
 
+await test(
+  "LMU 0.4.0 close retains pending GM construction until its actual settlement",
+  { timeout: 30_000 },
+  async (context) => {
+    const directory = await mkdtemp(join(tmpdir(), "starter-live-pending-construction-"));
+    const host = createLiveDocumentHost(directory, "B");
+    context.after(async () => {
+      await host.close();
+      await rm(directory, { recursive: true, force: true });
+    });
+    const runtime = await host.start();
+    const update = started(
+      runtime.startUpdate({
+        attemptId: "close-during-construction",
+        candidate: documentCandidate("B"),
+      }),
+    );
+    await host.constructing.promise;
+    const signal = host.constructionSignals.get("B");
+    assert.ok(signal);
+    assert.equal(signal, host.ownerSignals.get("B"), "GM receives the native preparation signal");
+    const owner = host.owners.get("B");
+    assert.ok(owner);
+    const closing = runtime.close();
+    assert.equal(runtime.inspect().ownershipReleased, false);
+    assert.equal(update.inspect().preparation.status, "pending");
+    assert.equal(signal.aborted, false, "this LMU version does not cancel pending preparation");
+    assert.equal(
+      isOwnerOpen(owner),
+      true,
+      "closing ingress cannot dispose a running factory's resource",
+    );
+    assert.equal(host.released.includes("B"), false);
+    host.finishConstruction.resolve();
+    const result = await update.completion;
+    assert.equal(result.preparation.status, "failed");
+    assert.equal(result.publication.status, "not-requested");
+    assert.equal((await closing).complete, true);
+    assert.equal(signal.aborted, true);
+    assert.equal(isOwnerOpen(owner), false);
+    assert.equal(host.released.filter((generation) => generation === "B").length, 1);
+    assert.deepEqual(
+      await host.store.load(),
+      { status: "empty" },
+      "borrowed store outlives the preparation owner",
+    );
+  },
+);
+
 await test("lost publication acknowledgement reconciles the original attempt without rewriting its first observation", async (context) => {
   const { host, runtime } = await hostFor(context);
   host.native.loseAcknowledgement();

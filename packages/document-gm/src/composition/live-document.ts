@@ -39,6 +39,7 @@ export function createDocumentPreparation(
       throw new Error("Document generation composition was refused.", { cause: preparation });
     }
     const result = await preparation.prepared.run({
+      signal: resources.signal,
       scope: resources,
       inputs: { store: { [StoreCapability.id]: store } },
     });
