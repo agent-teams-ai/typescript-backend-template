@@ -44,16 +44,21 @@ export function isOwnerOpen(owner: NativeOwner): boolean {
 }
 
 /** Native, finite TEST Host. Its state and publication authority outlive individual generations. */
-export function createLiveDocumentHost(directory: string) {
+export function createLiveDocumentHost(directory: string, holdConstructionOf?: string) {
   const native = createLiveAuthority("starter/document-test");
   const store = createMemoryDocumentStore();
   const entered = Promise.withResolvers<void>();
   const resume = Promise.withResolvers<void>();
+  const constructing = Promise.withResolvers<void>();
+  const finishConstruction = Promise.withResolvers<void>();
+  const constructionSignals = new Map<string, AbortSignal>();
+  const ownerSignals = new Map<string, AbortSignal>();
   const owners = new Map<string, NativeOwner>();
   const released: string[] = [];
   const invoked: string[] = [];
-  const preparation = createDocumentPreparation(store, (candidate) => {
+  const preparation = createDocumentPreparation(store, (candidate, ownerResources) => {
     const generation = candidate.generationId;
+    ownerSignals.set(generation, ownerResources.signal);
     if (
       candidate.closureId !== `starter/document/${generation}` ||
       !["A", "B", "C", "broken"].includes(generation)
@@ -71,7 +76,11 @@ export function createLiveDocumentHost(directory: string) {
       declaration,
       scoped(
         declaration.implementationId,
-        async ({ store: borrowedStore }: { readonly store: DocumentStore }, { resources }) => {
+        async (
+          { store: borrowedStore }: { readonly store: DocumentStore },
+          { resources, signal },
+        ) => {
+          constructionSignals.set(generation, signal);
           const file = await resources.setup({
             name: "document-provider",
             setup: () => open(join(directory, `${generation}.txt`), "w+"),
@@ -87,6 +96,11 @@ export function createLiveDocumentHost(directory: string) {
             inode: identity.ino,
           });
           await file.writeFile(generation);
+          if (generation === holdConstructionOf) {
+            constructing.resolve();
+            await finishConstruction.promise;
+            await file.stat();
+          }
           if (generation === "broken") {
             throw new Error("Selected provider failed after native acquisition.");
           }
@@ -141,6 +155,10 @@ export function createLiveDocumentHost(directory: string) {
     store,
     entered,
     resume,
+    constructing,
+    finishConstruction,
+    constructionSignals,
+    ownerSignals,
     owners,
     released,
     invoked,
@@ -159,6 +177,7 @@ export function createLiveDocumentHost(directory: string) {
     },
     close: async () => {
       resume.resolve();
+      finishConstruction.resolve();
       const report = runtime === undefined ? await initial.close() : await runtime.close();
       if (!report.complete || (runtime !== undefined && !runtime.inspect().ownershipReleased)) {
         throw new Error("Native Document Host still owns cleanup or authority work.", {

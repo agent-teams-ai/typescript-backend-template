@@ -1,5 +1,35 @@
 # TypeScript Foundation starter — implementation plan
 
+## Construction signal and CMS review — 26 December 2026
+
+The current pin moves from `0a7d5ed2b0a95d517ffcd3dac94373d1164a5f64` to
+`053f0577e363ffce7dfd0375d5aefe8824ab6ec5`, retaining complete upstream bytes
+with SHA-256 `10ab5f59997da8163b24fdab534d73782ef3bfe0af6365f110f99ad1b8a2de4c`.
+The reviewed delta adds the aggregate diagnostic candidate-reference allocation
+ceiling and its early refusal; it changes no construction or cleanup ownership.
+The current profile, origin and owner guide use that pin. Existing CMS retained-
+byte/pin rejecting controls remain required through `test:boundaries`.
+The pin review does not qualify the registry Assembly 0.8.0 artifact at the newly
+documented diagnostic ceiling: that source-versus-registry qualification remains
+with the GM provider. This starter's one implementation and one borrowed input
+stay far below it; no upper-bound package claim follows from the consumer test.
+
+Both the native preparation owner and Assembly construction now use the same
+signal. The focused live test checks that exact signal and holds a real file
+while construction is pending, then observes LMU 0.4.0 shutdown, failed late
+preparation, no publication and actual cleanup after settlement. Existing failed
+preparation and held-invocation tests remain part of the same route. This is
+version-bound observation, not a permanent requirement that LMU lack cancellation.
+
+The reusable gap belongs to LMU's preparation/custody contract: a stop request
+must reach a construction-only signal before pending `prepare()` settles while
+native cleanup still waits for that settlement. A consumer-local stop manager or
+wrapper would duplicate that owner. The two consumer changes are one argument
+each; no shared wrapper is warranted. Native Effect and the existing LMU/lifecycle
+ownership choice are recorded in the [owner guide](docs/owners/starter.md#use-the-complete-supported-lifecycle).
+The ordinary Promise/Resources profile stays selected; real cooperative
+construction cancellation awaits the upstream contract and installed qualification.
+
 ## Published EF 0.2.0 archives — 25 December 2026
 
 **Status: CLOSED. This is the current kit cohort.**

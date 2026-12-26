@@ -83,7 +83,7 @@ at these concrete Document boundaries:
 
 Read the [original FMS v1.1](https://github.com/agent-teams-ai/.github/blob/f5653f5630057524a4ee44e50c16e138442a9b42/docs/architecture/feature-module-standard/v1.1.md)
 with the [local mapping](../../architecture/feature-module-standard.json), the
-[adopted CMS](https://github.com/agent-teams-ai/get-modular/blob/0a7d5ed2b0a95d517ffcd3dac94373d1164a5f64/docs/architecture/common-assembly.md#consumer-module-standard)
+[adopted CMS](https://github.com/agent-teams-ai/get-modular/blob/053f0577e363ffce7dfd0375d5aefe8824ab6ec5/docs/architecture/common-assembly.md#consumer-module-standard)
 and its [local scope](../../architecture/consumer-module-standard.json).
 The current [feature design](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#2-designing-a-feature)
 and [split recipes](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#8-when-and-how-to-split)
@@ -283,6 +283,25 @@ Canonical Document state stays in the borrowed store. The
 [memory authority fixture](../../tests/fixtures/live-authority.ts) teaches the
 publication contract with finite retained receipts; a real authority requires
 its own storage and recovery evidence.
+
+The Promise adapter passes the native preparation owner's `resources.signal` to
+Assembly construction. With the selected LMU 0.4.0, `runtime.close()` seals new
+work and waits for pending preparation; it does not cancel a running factory.
+The pending-construction test observes this dependency version, including a real
+file retained through factory settlement and the borrowed store remaining usable.
+An uncooperative factory can therefore keep shutdown pending. Do not call the
+preparation owner's `close()` early to simulate cancellation: the CMS requires
+construction to settle before cleanup. Cooperative construction cancellation
+needs an upstream LMU stop request and a separate construction signal, without
+closing Resources early; that integration remains pending qualification.
+
+Native `@get-modular/effect` was evaluated for this seam. Its typed failures,
+interruption and scoped acquisition fit a native Effect Host, but the selected
+LMU adapter owns a Promise/Resources lifetime. This adapter retains that one
+owner instead of opening a second Effect Scope for the same acquisitions.
+Portable Document contracts stay independent of either executor. LMU already
+owns generation retention; adding a second lifecycle-kernel owner here would
+duplicate its responsibility.
 
 The [FMS profile](../../architecture/feature-module-standard.json) maps this file
 as a Host `moduleComposition` adapter, using the accepted CMS placement precedence.
