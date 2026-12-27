@@ -329,7 +329,10 @@ try {
   cancellation.signal.throwIfAborted();
   await runPnpm(["clean"], root);
   cancellation.signal.throwIfAborted();
-  await runPnpm(["exec", "stack-toolchain", "fix", "--", ...rewrittenSources], root);
+  await runPnpm(
+    ["exec", "stack-toolchain", "fix", "--", "toolchain.config.json", ...rewrittenSources],
+    root,
+  );
   cancellation.signal.throwIfAborted();
   await assertCopyPath(root, topologyPath);
   await runPnpm(["quality:topology:write"], root);
