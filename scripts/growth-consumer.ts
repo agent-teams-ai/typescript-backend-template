@@ -491,6 +491,28 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
         ),
       );
     }
+    const probeFeature = features.find((candidate) => candidate.id === "document-export");
+    assert.ok(probeFeature);
+    const probePath = apiPath(probeFeature);
+    const probeTarget = join(grown, probePath);
+    const original = await readFile(probeTarget, "utf8");
+    try {
+      await writeFile(
+        probeTarget,
+        original + '\nexport const growthTypeError: number = "not a number";\n',
+      );
+      const rejected = await runPnpm(["check"], grown, [1, 2]);
+      const diagnostics = `${rejected.stdout}\n${rejected.stderr}`.split("\n");
+      assert.ok(
+        diagnostics.some(
+          (line) => line.startsWith(probePath + "(") && line.includes(": error TS2322:"),
+        ),
+        diagnostics.join("\n"),
+      );
+    } finally {
+      await writeFile(probeTarget, original);
+    }
+    process.stdout.write("Growth: ordinary pnpm check rejects " + probePath + " with TS2322\n");
     process.stdout.write(
       "Growth: Document Export and independent CSV library, architecture, build and installed consumers PASS\n",
     );
