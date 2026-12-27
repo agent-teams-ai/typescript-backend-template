@@ -250,6 +250,7 @@ await test("permanent CLI refuses linked rewrite and generated topology targets 
       await mkdir(join(source, "architecture/foundation"), { recursive: true });
       for (const path of [
         "pnpm-workspace.yaml",
+        "toolchain.config.json",
         "foundation.config.yaml",
         "architecture/package-catalog.yaml",
         "architecture/foundation/scaffolding.yaml",
@@ -322,6 +323,7 @@ await test("canonical destination preserves a different lexical path after a bou
     const files = {
       "packages/feature/package.json": '{"name":"@source/feature"}',
       "pnpm-workspace.yaml": "packages: [packages/*]\n",
+      "toolchain.config.json": "{}\n",
       "foundation.config.yaml": "project:\n  id: template-rename-guard\n",
       "architecture/package-catalog.yaml": "packages: {}\n",
       "architecture/foundation/scaffolding.yaml": "projectId: template-rename-guard\n",

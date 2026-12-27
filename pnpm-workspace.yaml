@@ -17,3 +17,4 @@ minimumReleaseAgeExclude:
   - '@agent-teams/engineering-foundation@4.3.3'
   - '@agent-teams/feature-module-standard@0.4.16'
   - live-module-updates@0.4.0
+  - stack-toolchain@0.7.0

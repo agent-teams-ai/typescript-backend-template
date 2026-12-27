@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { readObject } from "./artifacts.ts";
 import { qualifyConsumerInstall, runGit, runPnpm } from "./command.ts";
 import { assertCopyPath, prepareConsumerCopy } from "./copy-consumer.ts";
+import { addInstalledProfiles, assertNativeGrowthConsumers } from "./growth-consumers.ts";
 
 interface GrowthFeature {
   readonly id: string;
@@ -408,30 +409,6 @@ async function addCatalog(root: string, scope: string, features: readonly Growth
   );
 }
 
-async function addInstalledProfiles(root: string) {
-  await updateText(root, "scripts/packed-consumers.ts", (bytes) => {
-    const anchor = '    { id: "contracts", packages: [contracts], peers: {}, portable: true },';
-    const profiles = [
-      anchor,
-      "    {",
-      '      id: "csv-format",',
-      '      packages: [packedPackage(packages, "csv-format")],',
-      "      peers: {},",
-      "      portable: true,",
-      '      source: "tests/csv-format/consumer.ts",',
-      "    },",
-      "    {",
-      '      id: "document-export",',
-      '      packages: [contracts, feature, packedPackage(packages, "csv-format"), packedPackage(packages, "document-export")],',
-      "      peers: {},",
-      "      portable: true,",
-      '      source: "tests/document-export/consumer.ts",',
-      "    },",
-    ].join("\n");
-    return replaceOnce(bytes, anchor, profiles);
-  });
-}
-
 /** Extend only the disposable, already qualified copy; never change a retained project. */
 export async function qualifyGrowth(root: string, scope: string, projectId: string): Promise<void> {
   await assertCopyPath(root, "packages", "directory");
@@ -466,7 +443,7 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
     await addArchitecture(grown, features);
     await addBuildScope(grown, scope, features);
     await addSourcePolicy(grown, scope, features);
-    await addInstalledProfiles(grown);
+    await addInstalledProfiles(grown, scope);
     await qualifyConsumerInstall(grown);
     await runPnpm(["clean"], grown);
     await runPnpm(
@@ -476,6 +453,7 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
         "fix",
         "--",
         "scripts/packed-consumers.ts",
+        "toolchain.config.json",
         ...features.flatMap((f) => [apiPath(f), consumerPath(f.id)]),
       ],
       grown,
@@ -483,7 +461,12 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
     await runPnpm(["quality:topology:write"], grown);
     await runPnpm(["check:fast"], grown);
     await runPnpm(["foundation:check"], grown);
-    const packed = await runPnpm(["test:packed"], grown);
+    const packed = await runPnpm(["test:packed"], grown, [0], { timeoutMs: 300_000 });
+    assertNativeGrowthConsumers(
+      packed.stdout,
+      scope,
+      features.map((feature) => feature.id),
+    );
     for (const feature of features) {
       assert.ok(
         packed.stdout.includes(

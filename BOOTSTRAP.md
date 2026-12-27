@@ -73,7 +73,7 @@ policy for subsequent hosted admission, then obtain actual settings readbacks.
 | --- | --- | --- |
 | Repository creation | Read the actual numeric repository ID, full name, organization ownership, default branch, visibility, template flag and first source head | Repository created: ID `1493257728`, public, `main`; the [GitHub repository API](https://api.github.com/repos/agent-teams-ai/typescript-foundation-template) reported `is_template: true` on 12 December 2026 |
 | Central inventory | Register a source-bound record with that actual ID through the existing registration owner | [Central #603](https://github.com/agent-teams-ai/.github/pull/603) delivered pending classification at `c4d1e9ebd998cfebf8a783828d392ddd84e1ef1f`; that supplement grants no Docs admission or complete census |
-| Engineering admission | Render `.github/workflows/repository-admission.yml` with `node scripts/check-repository-admission.ts render QUALIFIED_PROTECTED_MAIN_SHA`; run the Central inert inspector against this source | This source adopts the canonical caller rendered from qualified protected Central main `3be67a0523e4217999a052e8842393785f8e3300`, which admits the published tool tuple. The latest completed [inspection 48934127744](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127744) passed on PR #6 main `91a75ad997008478355958a745a7ff3f30049`; this managed increment requires its own hosted inspection. Structural success remains `configured_not_qualified` |
+| Engineering admission | Render `.github/workflows/repository-admission.yml` with `node scripts/check-repository-admission.ts render QUALIFIED_PROTECTED_MAIN_SHA`; run the Central inert inspector against this source | This source adopts the canonical caller rendered from qualified protected Central main `279e401def9aba5e47577b657f382ea12b3860df` ([Central #642](https://github.com/agent-teams-ai/.github/pull/642)), which admits the exact Foundation 4.3.3/FMS 0.4.16/Stack 0.7.0 tuple. The latest completed [inspection 48934127744](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127744) passed on PR #6 main `91a75ad997008478355958a745a7ff3f30049`; this managed increment requires its own hosted inspection. Structural success remains `configured_not_qualified` |
 | Commit identity | Render `.github/workflows/commit-author-identity.yml` through the existing identity onboarding command at `77a0f46cbfc7688cbabbe12ee819e50ba6f64234`; complete the separate [public repository event policy prerequisite](#public-repository-identity-event-policy) | The retained canonical implementation executed successfully for PR #4 head `738ddb851a7aecc8c6cc2571a41a12402aca8b01` in [run 48918302543](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48918302543); the exact-head `commit-author-identity` status passed through App `15368`. Administrative policy readback and required-check enforcement remain separate pending observations |
 | Ordinary Docs registration | Existing Central Docs policy binds the real ID/name, active organization ownership, `docs_role: consumer`, `protocol_required: true`, admitted status and active profile `architecture/foundation/docs-protocol.yaml` | Pending first hosted repository admission; the local managed snapshot grants no remote status |
 | Managed Docs caller | Native managed Plan/Apply owns `.github/workflows/docs-protocol.yml`, with retained Central revision `3be67a0523e4217999a052e8842393785f8e3300` selected by the qualified cohort | Installed by the actual native Apply; the existing authorizer must still accept a source-bound census/policy candidate and observe successful hosted execution |
@@ -753,3 +753,51 @@ portable Plan/Apply in a distinct renamed project. The
 [engineering inspector 48934127744](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127744)
 passed on that exact source. These dated runs establish the delivered portable
 baseline; this managed source increment requires its own final hosted checks.
+
+
+### Shared installed-consumer admission with Stack 0.7.0
+
+The template selects the released `stack-toolchain@0.7.0` from
+[Foundation #553](https://github.com/agent-teams-ai/engineering-foundation/pull/553),
+merged at `0ff2e136560dedde2a86ec8da240be07bbf8fa86`. The native lock retains
+registry integrity
+`sha512-wwUwh1GHIQaeYUKKZlPV4uGRPhi5pyuN8ZZT8Lo4vY3tduqtqEKKFgTGmoO276UocBvcqpoSEddQJkbKlisvog==`;
+the public archive was independently checked against that SHA-512. Other
+Foundation, FMS, Docs, compiler and runtime selections remain unchanged.
+
+`pnpm test:packed` first runs `stack-toolchain consumer:check --json` with the
+five declared profiles in `toolchain.config.json`, then the existing repository
+runner. The shared command owns isolated packing, strict installation, complete
+package coverage, exact production closure and public type/runtime consumption.
+The retained runner still proves frozen online/offline replay, runtime portable
+imports, exact LMU lock provenance and contract variance rejection. No parity or
+full-replacement claim is made for checks the shared CLI does not perform.
+
+The copy route rewrites the explicit package identities in the Stack config.
+The disposable growth route extends both profile sets for CSV and Document
+Export, requires their native JSON admission evidence and retains the existing
+ordinary-`pnpm check` TS2322 rejection. The command guard rejects omitting either
+packed-consumer command, replacing it with a no-op or recursing into `pnpm check`.
+Nested packed checks have a five-minute process budget; the existing hosted
+Node 24/26 lanes retain their fifteen-minute job limit. Qualification remains
+serial and uses no application or device launch.
+
+Local source preparation verified native lock generation and frozen/offline
+lock-only consistency on Node 26.12.1 with pnpm 11.28.10. Full installed and
+managed-copy qualification belongs to the exact-source hosted `pnpm check` on
+the existing Linux Node 24/26 lanes; lock-only validation is not an installed
+consumer result. The external local package materialization was stopped after
+persistent store IO delays, without changing any shared store data.
+
+
+The current admission caller is rendered by the unchanged owner CLI from the
+immutable [Central #642](https://github.com/agent-teams-ai/.github/pull/642)
+source `279e401def9aba5e47577b657f382ea12b3860df`. Its successor admits only the
+exact `4.3.3` / `0.4.16` / `0.7.0` development graph alongside retained reviewed
+choices; neighboring versions, ranges, missing tools and production dependency
+placement remain rejected. Identity, Docs and other workflow pins are unchanged.
+The backend's separate [source qualification](https://github.com/agent-teams-ai/typescript-backend-template/actions/runs/52093230305)
+on `66e8795385365adab4fff35fe8b2f9c832d5cbb6` passed the complete Node 24/26
+route, including all five shared and retained consumer profiles, exact command
+refusals, renamed/grown consumers and the ordinary TS2322 growth probe. That
+source run does not replace the final caller revision's required checks.

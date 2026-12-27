@@ -211,6 +211,18 @@ try {
     JSON.stringify({ ...packageManifest, scripts: { ...scripts, test: "echo pass" } }),
     "cms.command.changed",
   );
+  for (const packed of [
+    "stack-toolchain consumer:check --json",
+    "node scripts/packed-consumers.ts",
+    "echo pass",
+    "pnpm check",
+  ]) {
+    await rejectCmsFile(
+      packagePath,
+      JSON.stringify({ ...packageManifest, scripts: { ...scripts, "test:packed": packed } }),
+      "cms.command.changed",
+    );
+  }
   assert.ok(typeof scripts.check === "string");
   const unchecked = scripts.check
     .split(" && ")

@@ -115,12 +115,13 @@ export async function runPnpm(
   args: readonly string[],
   cwd = repositoryRoot,
   acceptedCodes: readonly number[] = [0],
+  options: CommandOptions = {},
 ) {
   const executable = process.env.npm_execpath;
   if (executable === undefined || !executable.includes("pnpm")) {
     throw new Error("Run this qualification through the pinned pnpm package script.");
   }
-  return runNode([executable, ...args], cwd, acceptedCodes);
+  return runNode([executable, ...args], cwd, acceptedCodes, process.execPath, options);
 }
 
 /** Resolve a fresh consumer online, then verify its exact native lock offline. */
