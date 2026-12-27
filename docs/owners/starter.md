@@ -83,7 +83,7 @@ at these concrete Document boundaries:
 
 Read the [original FMS v1.1](https://github.com/agent-teams-ai/.github/blob/f5653f5630057524a4ee44e50c16e138442a9b42/docs/architecture/feature-module-standard/v1.1.md)
 with the [local mapping](../../architecture/feature-module-standard.json), the
-[adopted CMS](https://github.com/agent-teams-ai/get-modular/blob/053f0577e363ffce7dfd0375d5aefe8824ab6ec5/docs/architecture/common-assembly.md#consumer-module-standard)
+[adopted CMS](https://github.com/agent-teams-ai/get-modular/blob/f9b4a0e679505540c019cfe4a518c3af19698269/docs/architecture/common-assembly.md#consumer-module-standard)
 and its [local scope](../../architecture/consumer-module-standard.json).
 The current [feature design](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#2-designing-a-feature)
 and [split recipes](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md#8-when-and-how-to-split)
@@ -288,7 +288,7 @@ publication contract with finite retained receipts; a real authority requires
 its own storage and recovery evidence.
 
 The Promise adapter passes the native preparation owner's `resources.signal` to
-Assembly construction. With the selected LMU 0.4.0, `runtime.close()` seals new
+Assembly construction. With the selected LMU 0.6.0, `runtime.close()` seals new
 work and waits for pending preparation; it does not cancel a running factory.
 The pending-construction test observes this dependency version, including a real
 file retained through factory settlement and the borrowed store remaining usable.
@@ -297,6 +297,15 @@ preparation owner's `close()` early to simulate cancellation: the CMS requires
 construction to settle before cleanup. Cooperative construction cancellation
 needs an upstream LMU stop request and a separate construction signal, without
 closing Resources early; that integration remains pending qualification.
+
+The reviewed CMS successor adds ADR-0047 scope admission. The selected Core/Assembly 0.9.0,
+Resources 0.3.0, Conformance 0.7.0 and LMU 0.6.0 cohort captures the raw owning factory
+and passes `scoped` separately to `implement`. Missing, cloned, closed and closing scopes
+fail before any selected factory; pure entries remain scope-free. The
+[retained comparison](../../architecture/standards/get-modular-cms-053f057-f9b4a0e.review.tar.gz)
+keeps both accepted source documents and their canonical diffs. The
+[admission controls](../../tests/document-gm/scope-admission.test.ts) exercise the actual
+run and native file cleanup. Historical ADR and prior package receipts remain unchanged.
 
 Native `@get-modular/effect` was evaluated for this seam. Its typed failures,
 interruption and scoped acquisition fit a native Effect Host, but the selected
@@ -535,7 +544,7 @@ LMU's source-qualified 0.5.0 adds the
 [`live-module-updates/browser` authority](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority):
 native IndexedDB plus one held Web Lock per activation domain, using the same
 durable-coordination contract as the PostgreSQL adapter. Check the owner's [publication status](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/status.md)
-and select the providing artifact before adoption; this starter's public 0.4.0
+and select the providing artifact before adoption; this starter's public 0.6.0
 does not export `/browser`. The source-qualified targets are Chromium 159.0.8154.6
 and a sandboxed Electron 45.5.0 renderer on Linux x64. Persistence permission UX,
 stable origin/session identity, artifact availability and business data remain

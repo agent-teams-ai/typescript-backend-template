@@ -1,4 +1,4 @@
-import { assemblyFor, type ModuleEntry } from "@get-modular/assembly";
+import { assemblyFor, type ModuleEntry, type NoScope } from "@get-modular/assembly";
 import type { ModuleDeclaration } from "@get-modular/core";
 import type { Resources } from "@get-modular/resources";
 import type {
@@ -12,7 +12,9 @@ import type { CandidateDescription, PreparationPort } from "live-module-updates"
 import { createResourcesPreparation } from "live-module-updates/resources";
 import { liveStoreInput } from "./live-host-store.inputs.js";
 
-export type LiveDocumentEntry = ModuleEntry<DocumentCapabilities, ModuleDeclaration, DocumentApi>;
+export type LiveDocumentEntry =
+  | ModuleEntry<DocumentCapabilities, ModuleDeclaration, DocumentApi, NoScope>
+  | ModuleEntry<DocumentCapabilities, ModuleDeclaration, DocumentApi, Resources>;
 
 /**
  * Trusted, owner-admitted Document preparation for the existing rename use case.
