@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { readObject } from "./artifacts.ts";
 import { assertCopyPath } from "./copy-consumer.ts";
 
 function object(value: unknown): Record<string, unknown> {
