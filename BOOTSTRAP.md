@@ -753,3 +753,38 @@ portable Plan/Apply in a distinct renamed project. The
 [engineering inspector 48934127744](https://github.com/agent-teams-ai/typescript-foundation-template/actions/runs/48934127744)
 passed on that exact source. These dated runs establish the delivered portable
 baseline; this managed source increment requires its own final hosted checks.
+
+
+### Shared installed-consumer admission with Stack 0.7.0
+
+The template selects the released `stack-toolchain@0.7.0` from
+[Foundation #553](https://github.com/agent-teams-ai/engineering-foundation/pull/553),
+merged at `0ff2e136560dedde2a86ec8da240be07bbf8fa86`. The native lock retains
+registry integrity
+`sha512-wwUwh1GHIQaeYUKKZlPV4uGRPhi5pyuN8ZZT8Lo4vY3tduqtqEKKFgTGmoO276UocBvcqpoSEddQJkbKlisvog==`;
+the public archive was independently checked against that SHA-512. Other
+Foundation, FMS, Docs, compiler and runtime selections remain unchanged.
+
+`pnpm test:packed` first runs `stack-toolchain consumer:check --json` with the
+five declared profiles in `toolchain.config.json`, then the existing repository
+runner. The shared command owns isolated packing, strict installation, complete
+package coverage, exact production closure and public type/runtime consumption.
+The retained runner still proves frozen online/offline replay, runtime portable
+imports, exact LMU lock provenance and contract variance rejection. No parity or
+full-replacement claim is made for checks the shared CLI does not perform.
+
+The copy route rewrites the explicit package identities in the Stack config.
+The disposable growth route extends both profile sets for CSV and Document
+Export, requires their native JSON admission evidence and retains the existing
+ordinary-`pnpm check` TS2322 rejection. The command guard rejects omitting either
+packed-consumer command, replacing it with a no-op or recursing into `pnpm check`.
+Nested packed checks have a five-minute process budget; the existing hosted
+Node 24/26 lanes retain their fifteen-minute job limit. Qualification remains
+serial and uses no application or device launch.
+
+Local source preparation verified native lock generation and frozen/offline
+lock-only consistency on Node 26.12.1 with pnpm 11.28.10. Full installed and
+managed-copy qualification belongs to the exact-source hosted `pnpm check` on
+the existing Linux Node 24/26 lanes; lock-only validation is not an installed
+consumer result. The external local package materialization was stopped after
+persistent store IO delays, without changing any shared store data.

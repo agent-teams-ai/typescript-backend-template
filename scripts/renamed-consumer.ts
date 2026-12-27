@@ -134,6 +134,7 @@ const copySelection = await prepareConsumerCopy(destination !== undefined);
 const rewritePaths = [
   "package.json",
   "pnpm-workspace.yaml",
+  "toolchain.config.json",
   "foundation.config.yaml",
   "architecture/package-catalog.yaml",
   "architecture/foundation/scaffolding.yaml",
@@ -347,7 +348,7 @@ try {
   cancellation.signal.throwIfAborted();
   await runPnpm(["foundation:assert-registry"], root);
   cancellation.signal.throwIfAborted();
-  await runPnpm(["test:packed"], root);
+  await runPnpm(["test:packed"], root, [0], { timeoutMs: 300_000 });
   cancellation.signal.throwIfAborted();
   await runPnpm(["test:boundaries"], root);
   cancellation.signal.throwIfAborted();

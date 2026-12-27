@@ -217,7 +217,7 @@ reduced facade would hide the operation and recovery contracts agents need.
 | `pnpm check:changed` | The Foundation agent workflow selects the native route for changed files |
 | `pnpm check:fast` | Build, strict typing, formatting, FMS, coverage, typed lint and Docs authority |
 | `pnpm test` | Shared store semantics, persistence/restart and actual GM preparation/activation |
-| `pnpm test:packed` | Isolated archive installations, frozen locks, public declarations, runtime behavior and dependency closure |
+| `pnpm test:packed` | Native Stack installed-consumer admission, followed by retained frozen replay, portability, provenance and variance probes |
 | `pnpm test:live` | The actual GM/LMU live Host profile, retained work, refusal and native resource observations |
 | `pnpm test:plugin-author` | The independent semantic author and exact private EF author-kit journey |
 | `pnpm plugin:author --output PATH --node PATH --pnpm PATH` | Retain an editable independent author project, its isolated kit and newly executed artifact evidence |
@@ -228,6 +228,13 @@ reduced facade would hide the operation and recovery contracts agents need.
 | `pnpm sdk:pack` | Clean compiler output and actual native package archives |
 | `pnpm docs:find -- --text document` | Portable Docs discovery before reading or changing an owned document |
 | `pnpm docs:protocol:check` | The fixed repository semantic Docs gate; hosted admission and enforcement require their own owner evidence |
+
+Stack `0.7.0` owns `consumer:check`; the five installed profiles live in
+`toolchain.config.json`. The existing repository runner follows it to retain
+checks beyond the shared command: online/offline frozen lock replay, the runtime
+portable-import guard, exact LMU provenance and the rejected contract variance
+assignment. Both commands are mandatory. This is shared admission adoption,
+not a claim that the local runner has been completely replaced.
 
 Foundation, FMS, Stack, Docs and `node-or-bun` remain development dependencies.
 Source policy v3 includes both production packages and root development tooling.

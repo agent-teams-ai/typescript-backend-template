@@ -200,8 +200,11 @@ contract while keeping format selection and delivery with its own owner:
    and this repository's Library profile; do not copy a second implementation
    or assume every architectural layer needs its own package.
 8. **Prove independent use.** Add a useful consumer source and an explicit
-   profile to the existing [installed-consumer route](../../scripts/packed-consumers.ts).
-   Every packed package must occur in at least one installed profile. Extend the
+   profile to `consumers` in [the Stack configuration](../../toolchain.config.json)
+   and the retained [specialized checks](../../scripts/packed-consumers.ts).
+   `pnpm test:packed` executes the shared native command before the existing
+   frozen-replay, portability, exact-provenance and variance probes. Every packed
+   package must occur in at least one installed profile in each route. Extend the
    compiler project references, strict typecheck/lint scope and native topology
    for the new source; a generated package by itself is not qualified. The
    [cleanup route](../../scripts/clean.ts) follows the declared Library-profile

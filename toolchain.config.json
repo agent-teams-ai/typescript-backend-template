@@ -27,5 +27,56 @@
   },
   "format": {
     "paths": ["packages", "scripts", "tests", "toolchain.config.json", "examples/plugin-author"]
+  },
+  "consumers": {
+    "packageRoots": ["packages"],
+    "profiles": [
+      {
+        "id": "contracts",
+        "packages": ["@starter/document-contracts"],
+        "entry": "tests/consumers/contracts.ts",
+        "portable": true
+      },
+      {
+        "id": "plain",
+        "packages": ["@starter/document-contracts", "@starter/document"],
+        "entry": "tests/consumers/plain.ts",
+        "portable": true
+      },
+      {
+        "id": "gm-contracts",
+        "packages": ["@starter/document-contracts", "@starter/document-gm-contracts"],
+        "install": ["@get-modular/assembly", "@get-modular/core"],
+        "entry": "tests/consumers/gm-contracts.ts"
+      },
+      {
+        "id": "gm",
+        "packages": [
+          "@starter/document-contracts",
+          "@starter/document-gm-contracts",
+          "@starter/document",
+          "@starter/document-gm"
+        ],
+        "install": ["@get-modular/assembly", "@get-modular/core", "@get-modular/resources"],
+        "entry": "tests/consumers/gm.ts"
+      },
+      {
+        "id": "live",
+        "packages": [
+          "@starter/document-contracts",
+          "@starter/document-gm-contracts",
+          "@starter/document",
+          "@starter/document-gm"
+        ],
+        "install": [
+          "@get-modular/assembly",
+          "@get-modular/core",
+          "@get-modular/resources",
+          "live-module-updates"
+        ],
+        "entry": "tests/consumers/live.ts",
+        "files": ["tests/fixtures/live-authority.ts"]
+      }
+    ]
   }
 }
