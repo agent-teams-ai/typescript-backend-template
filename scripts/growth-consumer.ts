@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { readObject } from "./artifacts.ts";
 import { qualifyConsumerInstall, runGit, runPnpm } from "./command.ts";
 import { assertCopyPath, prepareConsumerCopy } from "./copy-consumer.ts";
+import { addInstalledProfiles, assertNativeGrowthConsumers } from "./growth-consumers.ts";
 
 interface GrowthFeature {
   readonly id: string;
@@ -408,54 +409,6 @@ async function addCatalog(root: string, scope: string, features: readonly Growth
   );
 }
 
-async function addInstalledProfiles(root: string, scope: string) {
-  await updateJson(root, "toolchain.config.json", (value) => {
-    const consumers = object(value.consumers);
-    consumers.profiles = [
-      ...items(consumers.profiles),
-      {
-        id: "csv-format",
-        packages: [scope + "csv-format"],
-        entry: consumerPath("csv-format"),
-        portable: true,
-      },
-      {
-        id: "document-export",
-        packages: [
-          scope + "document-contracts",
-          scope + "document",
-          scope + "csv-format",
-          scope + "document-export",
-        ],
-        entry: consumerPath("document-export"),
-        portable: true,
-      },
-    ];
-    value.consumers = consumers;
-  });
-  await updateText(root, "scripts/packed-consumers.ts", (bytes) => {
-    const anchor = '    { id: "contracts", packages: [contracts], peers: {}, portable: true },';
-    const profiles = [
-      anchor,
-      "    {",
-      '      id: "csv-format",',
-      '      packages: [packedPackage(packages, "csv-format")],',
-      "      peers: {},",
-      "      portable: true,",
-      '      source: "tests/csv-format/consumer.ts",',
-      "    },",
-      "    {",
-      '      id: "document-export",',
-      '      packages: [contracts, feature, packedPackage(packages, "csv-format"), packedPackage(packages, "document-export")],',
-      "      peers: {},",
-      "      portable: true,",
-      '      source: "tests/document-export/consumer.ts",',
-      "    },",
-    ].join("\n");
-    return replaceOnce(bytes, anchor, profiles);
-  });
-}
-
 /** Extend only the disposable, already qualified copy; never change a retained project. */
 export async function qualifyGrowth(root: string, scope: string, projectId: string): Promise<void> {
   await assertCopyPath(root, "packages", "directory");
@@ -509,18 +462,11 @@ export async function qualifyGrowth(root: string, scope: string, projectId: stri
     await runPnpm(["check:fast"], grown);
     await runPnpm(["foundation:check"], grown);
     const packed = await runPnpm(["test:packed"], grown, [0], { timeoutMs: 300_000 });
-    const nativeLine = packed.stdout
-      .split("\n")
-      .find((line) => line.startsWith('{"schemaVersion":1,"command":"consumer:check"'));
-    assert.ok(nativeLine, "Growth must execute the native installed-consumer gate.");
-    const native = object(JSON.parse(nativeLine) as unknown);
-    const details = object(native.details);
-    assert.equal(native.exitCode, 0);
-    assert.equal(native.status, "passed");
-    for (const feature of features) {
-      assert.ok(items(details.profiles).includes(feature.id));
-      assert.ok(items(details.packages).includes(scope + feature.id));
-    }
+    assertNativeGrowthConsumers(
+      packed.stdout,
+      scope,
+      features.map((feature) => feature.id),
+    );
     for (const feature of features) {
       assert.ok(
         packed.stdout.includes(
