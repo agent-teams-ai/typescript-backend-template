@@ -544,9 +544,11 @@ LMU's source-qualified 0.5.0 adds the
 [`live-module-updates/browser` authority](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority):
 native IndexedDB plus one held Web Lock per activation domain, using the same
 durable-coordination contract as the PostgreSQL adapter. Check the owner's [publication status](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/status.md)
-and select the providing artifact before adoption; this starter's public 0.6.0
-does not export `/browser`. The source-qualified targets are Chromium 159.0.8154.6
-and a sandboxed Electron 45.5.0 renderer on Linux x64. Persistence permission UX,
+and select the providing artifact before adoption. Public LMU 0.6.0 exports
+`/browser`. This starter's Document TEST qualifies the Node profile. Browser
+adoption and qualification remain pending for the starter. The source-qualified
+targets are Chromium 159.0.8154.6 and a sandboxed Electron 45.5.0 renderer on
+Linux x64. Persistence permission UX,
 stable origin/session identity, artifact availability and business data remain
 application-owned. Follow explicit create/reopen and complete session-close
 semantics; this navigation does not add a browser implementation to the starter.
