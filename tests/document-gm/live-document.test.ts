@@ -168,7 +168,7 @@ await test("failed runtime construction leaves the initial native owner with its
 });
 
 await test(
-  "LMU 0.4.0 close retains pending GM construction until its actual settlement",
+  "LMU 0.6.0 close retains pending GM construction until its actual settlement",
   { timeout: 30_000 },
   async (context) => {
     const directory = await mkdtemp(join(tmpdir(), "starter-live-pending-construction-"));

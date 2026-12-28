@@ -9,6 +9,38 @@ import { readObject } from "./artifacts.ts";
 import { repositoryRoot } from "./command.ts";
 import { readFeatureProfile } from "./feature-profile.ts";
 
+const reviewedStandard = {
+  repository: "agent-teams-ai/get-modular",
+  path: "docs/architecture/common-assembly.md",
+  anchor: "consumer-module-standard",
+  commit: "f9b4a0e679505540c019cfe4a518c3af19698269",
+  sha256: "2fd49347b46b6b32c57cf3c04021c66116bbfd21311ef7491e38601918920317",
+};
+const reviewedEvidence = {
+  path: "architecture/standards/get-modular-cms-053f057-f9b4a0e.review.tar.gz",
+  sha256: "7534f111dc17db1fbc9bd1cdfc346c07cbb36c7dbb293f089d2e729cccb224d5",
+};
+
+export function assertReviewedCmsPin(
+  origin: unknown,
+  standard: unknown,
+  retained: Uint8Array,
+  review: Uint8Array,
+): void {
+  assert.deepEqual(origin, reviewedStandard, "cms.origin.unreviewed");
+  assert.deepEqual(standard, origin, "cms.pin.drift");
+  assert.equal(
+    createHash("sha256").update(retained).digest("hex"),
+    reviewedStandard.sha256,
+    "cms.retained.digest",
+  );
+  assert.equal(
+    createHash("sha256").update(review).digest("hex"),
+    reviewedEvidence.sha256,
+    "cms.review.digest",
+  );
+}
+
 function record(value: unknown): asserts value is Record<string, unknown> {
   assert.ok(
     typeof value === "object" && value !== null && !Array.isArray(value),
@@ -169,6 +201,13 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
     "cms.retained.digest",
   );
   assert.deepEqual(profile.standard, origin, "cms.pin.drift");
+  assert.deepEqual(profile.standardReview, reviewedEvidence, "cms.review.unreviewed");
+  assertReviewedCmsPin(
+    origin,
+    profile.standard,
+    retained,
+    await readFile(join(root, reviewedEvidence.path)),
+  );
   assert.equal(profile.status, "adopted", "cms.adoption.required");
   assert.deepEqual(profile.exceptions, [], "cms.exception.unsupported");
   assert.equal(
@@ -255,6 +294,8 @@ export async function checkConsumerModuleStandard(root = repositoryRoot): Promis
     "tests/document-gm/composition.test.ts",
     "tests/document-gm/conformance.test.ts",
     "tests/document-gm/live-document.test.ts",
+    "tests/document-gm/scope-admission.test.ts",
+    "tests/qualification/cms-pin-admission.test.ts",
     "tests/document/store-contract.ts",
     "tests/document/store-contract.test.ts",
     "tests/consumers/gm-contracts.ts",

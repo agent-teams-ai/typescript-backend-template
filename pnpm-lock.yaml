@@ -7,20 +7,20 @@ settings:
 catalogs:
   default:
     '@get-modular/assembly':
-      specifier: 0.8.0
-      version: 0.8.0
+      specifier: 0.9.0
+      version: 0.9.0
     '@get-modular/conformance':
-      specifier: 0.5.3
-      version: 0.5.3
+      specifier: 0.7.0
+      version: 0.7.0
     '@get-modular/core':
-      specifier: 0.8.0
-      version: 0.8.0
+      specifier: 0.9.0
+      version: 0.9.0
     '@get-modular/resources':
-      specifier: 0.2.3
-      version: 0.2.3
+      specifier: 0.3.0
+      version: 0.3.0
     live-module-updates:
-      specifier: 0.4.0
-      version: 0.4.0
+      specifier: 0.6.0
+      version: 0.6.0
 
 importers:
 
@@ -43,16 +43,16 @@ importers:
         version: link:fixtures/ef-document-review-contract
       '@get-modular/assembly':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.9.0
       '@get-modular/conformance':
         specifier: 'catalog:'
-        version: 0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)
+        version: 0.7.0(@get-modular/assembly@0.9.0)(@get-modular/core@0.9.0)(@get-modular/resources@0.3.0)
       '@get-modular/core':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.9.0
       '@get-modular/resources':
         specifier: 'catalog:'
-        version: 0.2.3
+        version: 0.3.0
       '@starter/document':
         specifier: workspace:*
         version: link:packages/document
@@ -70,7 +70,7 @@ importers:
         version: 24.19.5
       live-module-updates:
         specifier: 'catalog:'
-        version: 0.4.0(@get-modular/resources@0.2.3)
+        version: 0.6.0(@get-modular/resources@0.3.0)
       node-or-bun:
         specifier: 0.3.0
         version: 0.3.0
@@ -95,13 +95,13 @@ importers:
     dependencies:
       '@get-modular/assembly':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.9.0
       '@get-modular/core':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.9.0
       '@get-modular/resources':
         specifier: 'catalog:'
-        version: 0.2.3
+        version: 0.3.0
       '@starter/document':
         specifier: workspace:*
         version: link:../document
@@ -113,16 +113,16 @@ importers:
         version: link:../document-gm-contracts
       live-module-updates:
         specifier: 'catalog:'
-        version: 0.4.0(@get-modular/resources@0.2.3)
+        version: 0.6.0(@get-modular/resources@0.3.0)
 
   packages/document-gm-contracts:
     dependencies:
       '@get-modular/assembly':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.9.0
       '@get-modular/core':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.9.0
       '@starter/document-contracts':
         specifier: workspace:*
         version: link:../document-contracts
@@ -206,24 +206,24 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@get-modular/assembly@0.8.0':
-    resolution: {integrity: sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==}
+  '@get-modular/assembly@0.9.0':
+    resolution: {integrity: sha512-LFjMMV6NdCcH4VqWymINdGtPYXLhsDEByyoplhkIhoxnKDgoLNDdG1LhWvMO96foEbWkF3dOrFg0UKl0OtraFg==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
-  '@get-modular/conformance@0.5.3':
-    resolution: {integrity: sha512-jY4PesoXSNjQcMUkAIsVWArYzwEEujBV/5P3RHcmTvaKhnxb3O+joFZNJ4j1Opmh2yrdL1mnPnHLgAYYMhUwjA==}
+  '@get-modular/conformance@0.7.0':
+    resolution: {integrity: sha512-nS/9ssr61nTlgSuBFCKx0Y4W1tagohbbnkBDEUkvOYzRjpveiQzwrtYuU6LFGLcs7kFKCRLnYScOnryDVlHUnQ==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
     peerDependencies:
-      '@get-modular/assembly': ^0.8.0
-      '@get-modular/core': ^0.8.0
-      '@get-modular/resources': ^0.2.3
+      '@get-modular/assembly': ^0.9.0
+      '@get-modular/core': ^0.9.0
+      '@get-modular/resources': ^0.3.0
 
-  '@get-modular/core@0.8.0':
-    resolution: {integrity: sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==}
+  '@get-modular/core@0.9.0':
+    resolution: {integrity: sha512-h2vQBCjA8qq9cg0NutO7+Yr5XCeV+8g7FV9x2NuCKasqwkazJVqZ5naw0PcywqUmxkCXenrygXCHIlkyFCN7pA==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
-  '@get-modular/resources@0.2.3':
-    resolution: {integrity: sha512-+xIC7t81AsDIzWQRcP1qLplnJE0BmGou+6y2LkHJoDyu5lrwbDNKQyCMLC5OALfxbotJp0hdp1oN3OA5ocftZw==}
+  '@get-modular/resources@0.3.0':
+    resolution: {integrity: sha512-+iYMhlWc+BdghulCrjQDyEZKwLam2lCM9/fMOiiLq6zVNlI7AYKUx/Rw0c14Xqx8oeTkbEp7dccdp0RJniD1vA==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
   '@humanfs/core@0.19.2':
@@ -1291,13 +1291,13 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  live-module-updates@0.4.0:
-    resolution: {integrity: sha512-n4tviCqFsPwKVGVKY2Zzddo8qwxousIxhbNH2UUyCE3oh4CFht4VgkAZYr5Lgx0nANmbhc7Pr1So7Ihg8s8Vdw==}
-    engines: {node: 24.22.3 || 26.12.1}
+  live-module-updates@0.6.0:
+    resolution: {integrity: sha512-8QmFeimPNSEwrHrfwMbZJfdOEyNUyMfxQUvkFT4D7Ufz/SPmK+XSKUgAuWMUK9lvMuxoqDAbvAPt7qng+SyBQQ==}
+    engines: {node: '>=24.22.3 <25 || >=26.12.1 <27'}
     peerDependencies:
-      '@get-modular/resources': ^0.2.2
-      '@mikro-orm/core': 7.2.13
-      '@mikro-orm/postgresql': 7.2.13
+      '@get-modular/resources': ^0.2.2 || ^0.3.0
+      '@mikro-orm/core': 7.2.14
+      '@mikro-orm/postgresql': 7.2.14
     peerDependenciesMeta:
       '@get-modular/resources':
         optional: true
@@ -1610,19 +1610,19 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@get-modular/assembly@0.8.0':
+  '@get-modular/assembly@0.9.0':
     dependencies:
-      '@get-modular/core': 0.8.0
+      '@get-modular/core': 0.9.0
 
-  '@get-modular/conformance@0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)':
+  '@get-modular/conformance@0.7.0(@get-modular/assembly@0.9.0)(@get-modular/core@0.9.0)(@get-modular/resources@0.3.0)':
     dependencies:
-      '@get-modular/assembly': 0.8.0
-      '@get-modular/core': 0.8.0
-      '@get-modular/resources': 0.2.3
+      '@get-modular/assembly': 0.9.0
+      '@get-modular/core': 0.9.0
+      '@get-modular/resources': 0.3.0
 
-  '@get-modular/core@0.8.0': {}
+  '@get-modular/core@0.9.0': {}
 
-  '@get-modular/resources@0.2.3': {}
+  '@get-modular/resources@0.3.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -2334,9 +2334,9 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  live-module-updates@0.4.0(@get-modular/resources@0.2.3):
+  live-module-updates@0.6.0(@get-modular/resources@0.3.0):
     optionalDependencies:
-      '@get-modular/resources': 0.2.3
+      '@get-modular/resources': 0.3.0
 
   locate-path@6.0.0:
     dependencies:

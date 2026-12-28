@@ -3,7 +3,7 @@ import { open } from "node:fs/promises";
 import { join } from "node:path";
 import { declareModule, implement } from "@get-modular/assembly";
 import { required } from "@get-modular/core";
-import { scoped } from "@get-modular/resources";
+import { scoped, type ModuleContext } from "@get-modular/resources";
 import { createDocument } from "@starter/document";
 import type {
   DocumentStore,
@@ -74,60 +74,58 @@ export function createLiveDocumentHost(directory: string, holdConstructionOf?: s
     });
     return implement<DocumentCapabilities>()(
       declaration,
-      scoped(
-        declaration.implementationId,
-        async (
-          { store: borrowedStore }: { readonly store: DocumentStore },
-          { resources, signal },
-        ) => {
-          constructionSignals.set(generation, signal);
-          const file = await resources.setup({
-            name: "document-provider",
-            setup: () => open(join(directory, `${generation}.txt`), "w+"),
-            cleanup: async (value) => {
-              await value.close();
-              released.push(generation);
-            },
-          });
-          const identity = await file.stat();
-          owners.set(generation, {
-            descriptor: file.fd,
-            device: identity.dev,
-            inode: identity.ino,
-          });
-          await file.writeFile(generation);
-          if (generation === holdConstructionOf) {
-            constructing.resolve();
-            await finishConstruction.promise;
-            await file.stat();
+      async (
+        { store: borrowedStore }: { readonly store: DocumentStore },
+        { resources, signal }: ModuleContext,
+      ) => {
+        constructionSignals.set(generation, signal);
+        const file = await resources.setup({
+          name: "document-provider",
+          setup: () => open(join(directory, `${generation}.txt`), "w+"),
+          cleanup: async (value) => {
+            await value.close();
+            released.push(generation);
+          },
+        });
+        const identity = await file.stat();
+        owners.set(generation, {
+          descriptor: file.fd,
+          device: identity.dev,
+          inode: identity.ino,
+        });
+        await file.writeFile(generation);
+        if (generation === holdConstructionOf) {
+          constructing.resolve();
+          await finishConstruction.promise;
+          await file.stat();
+        }
+        if (generation === "broken") {
+          throw new Error("Selected provider failed after native acquisition.");
+        }
+        const checkOriginalOwner = async () => {
+          const buffer = Buffer.alloc(generation.length);
+          await file.read(buffer, 0, buffer.byteLength, 0);
+          if (buffer.toString() !== generation) {
+            throw new Error("Document used another generation's native owner.");
           }
-          if (generation === "broken") {
-            throw new Error("Selected provider failed after native acquisition.");
-          }
-          const checkOriginalOwner = async () => {
-            const buffer = Buffer.alloc(generation.length);
-            await file.read(buffer, 0, buffer.byteLength, 0);
-            if (buffer.toString() !== generation) {
-              throw new Error("Document used another generation's native owner.");
-            }
-          };
-          const document = createDocument(borrowedStore);
-          const instance = {
-            read: document.read,
-            rename: async (command: RenameDocument) => {
+        };
+        const document = createDocument(borrowedStore);
+        const instance = {
+          read: document.read,
+          rename: async (command: RenameDocument) => {
+            await checkOriginalOwner();
+            invoked.push(generation);
+            if (generation === "A" && command.title === "Held A") {
+              entered.resolve();
+              await resume.promise;
               await checkOriginalOwner();
-              invoked.push(generation);
-              if (generation === "A" && command.title === "Held A") {
-                entered.resolve();
-                await resume.promise;
-                await checkOriginalOwner();
-              }
-              return await document.rename(command);
-            },
-          };
-          return { instance, capabilities: { [DocumentCapability.id]: instance } };
-        },
-      ),
+            }
+            return await document.rename(command);
+          },
+        };
+        return { instance, capabilities: { [DocumentCapability.id]: instance } };
+      },
+      scoped,
     );
   });
   const initialCandidate = documentCandidate("A");

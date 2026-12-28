@@ -5,8 +5,8 @@
     "repository": "agent-teams-ai/get-modular",
     "path": "docs/architecture/common-assembly.md",
     "anchor": "consumer-module-standard",
-    "commit": "053f0577e363ffce7dfd0375d5aefe8824ab6ec5",
-    "sha256": "10ab5f59997da8163b24fdab534d73782ef3bfe0af6365f110f99ad1b8a2de4c"
+    "commit": "f9b4a0e679505540c019cfe4a518c3af19698269",
+    "sha256": "2fd49347b46b6b32c57cf3c04021c66116bbfd21311ef7491e38601918920317"
   },
   "acceptingDecision": "ADR-0002",
   "decisionPath": "docs/decisions/0002-explicit-module-contracts-and-qualified-live-and-plugin-profiles.md",
@@ -78,7 +78,13 @@
     "tests/consumers/gm.ts",
     "tests/consumers/live.ts",
     "tests/document/store-contract.ts",
-    "tests/document/store-contract.test.ts"
+    "tests/document/store-contract.test.ts",
+    "tests/document-gm/scope-admission.test.ts",
+    "tests/qualification/cms-pin-admission.test.ts"
   ],
-  "qualificationBoundary": "Source inventory and native module layout/conformance cover the declared slice. checkModuleLayout uses observed files and import edges; it does not prove prepare-call AST semantics, artifact admission or a production dynamic Host. The live adapter remains TEST; production dynamic admission and G1 qualification remain separate Host obligations."
+  "qualificationBoundary": "Source inventory and native module layout/conformance cover the declared slice. checkModuleLayout uses observed files and import edges; it does not prove prepare-call AST semantics, artifact admission or a production dynamic Host. The live adapter remains TEST; production dynamic admission and G1 qualification remain separate Host obligations.",
+  "standardReview": {
+    "path": "architecture/standards/get-modular-cms-053f057-f9b4a0e.review.tar.gz",
+    "sha256": "7534f111dc17db1fbc9bd1cdfc346c07cbb36c7dbb293f089d2e729cccb224d5"
+  }
 }
