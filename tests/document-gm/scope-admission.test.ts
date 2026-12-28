@@ -4,7 +4,8 @@ import { mkdtemp, open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { assemblyFor, declareModule, implement, type AssemblyOutcome } from "@get-modular/assembly";
+import { assemblyFor, declareModule, implement } from "@get-modular/assembly";
+import { required } from "@get-modular/core";
 import { createScope, scoped, type ModuleContext } from "@get-modular/resources";
 import { createDocument } from "@starter/document";
 import { createMemoryDocumentStore } from "@starter/document/memory";
@@ -14,10 +15,11 @@ import {
   type DocumentCapabilities,
 } from "@starter/document-gm-contracts";
 import { borrowedStoreInput } from "@starter/document-gm/host";
-import { documentDeclaration } from "../../packages/document-gm/src/features/document/composition/document.declaration.ts";
 
-function refused<R>(outcome: AssemblyOutcome<R>) {
-  assert.ok(outcome.status === "failed");
+function refused(outcome: unknown) {
+  assert.ok(outcome !== null && typeof outcome === "object");
+  assert.ok("status" in outcome && outcome.status === "failed");
+  assert.ok("code" in outcome && "phase" in outcome && "created" in outcome);
   assert.equal(outcome.code, "assembly.run.invalid-context");
   assert.equal(outcome.phase, "context");
   assert.deepEqual(outcome.created, []);
@@ -44,7 +46,13 @@ await test("Document scope admission precedes every factory and pure entries nee
     },
   );
   const owned = implement<DocumentCapabilities>()(
-    documentDeclaration,
+    declareModule({
+      moduleId: "starter/scope-admission-document",
+      implementationId: "starter/scope-admission-document/file",
+      owner: { authority: "starter", path: ["scope-admission-document"] },
+      provides: [DocumentCapability.provide()],
+      slots: [StoreCapability.slot("store", required())],
+    }),
     async ({ store: borrowedStore }, { resources }: ModuleContext) => {
       ownerCalls += 1;
       const file = await resources.setup({
@@ -66,8 +74,12 @@ await test("Document scope admission precedes every factory and pure entries nee
   });
   assert.ok(preparation.status === "prepared");
   const inputs = { store: { [StoreCapability.id]: store } };
-  // @ts-expect-error Selected owning entries require their declared run scope.
-  refused(await preparation.prepared.run({ inputs }));
+  const { prepared } = preparation;
+  const requiresScope: { inputs: typeof inputs } extends Parameters<typeof prepared.run>[0]
+    ? false
+    : true = true;
+  assert.equal(requiresScope, true);
+  refused(await Reflect.apply(prepared.run, prepared, [{ inputs }]));
   const valid = createScope({ name: "valid-document-run" });
   await using control = valid.control;
   void control;
